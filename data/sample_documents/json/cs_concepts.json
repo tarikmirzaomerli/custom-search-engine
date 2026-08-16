@@ -1,0 +1,212 @@
+[
+  {
+    "title": "Binary Search Algorithm",
+    "content": "Binary search is an efficient search algorithm that finds the position of a target value within a sorted array. It works by repeatedly dividing the search interval in half. If the target value is less than the middle element, the search continues in the lower half; otherwise, it continues in the upper half. Binary search runs in logarithmic time complexity O(log N).",
+    "category": "Algorithms",
+    "metadata": {"author": "CS Core Team", "difficulty": "Easy", "tags": ["search", "binary_search", "divide_and_conquer", "logarithmic"]}
+  },
+  {
+    "title": "Quick Sort Algorithm",
+    "content": "Quick sort is a popular divide-and-conquer sorting algorithm. It selects a pivot element from the array and partitions the remaining elements into two sub-arrays according to whether they are less than or greater than the pivot. Quick sort has an average time complexity of O(N log N) and a worst-case complexity of O(N^2) when the pivot selection is poor.",
+    "category": "Algorithms",
+    "metadata": {"author": "CS Core Team", "difficulty": "Medium", "tags": ["sorting", "quick_sort", "divide_and_conquer", "pivot"]}
+  },
+  {
+    "title": "Merge Sort Algorithm",
+    "content": "Merge sort is a stable, comparison-based, divide-and-conquer sorting algorithm. It divides the unsorted list into N sub-lists until each contains one element, then repeatedly merges sub-lists to produce new sorted sub-lists until there is only one sorted list remaining. Merge sort guarantees O(N log N) time complexity in all cases but requires O(N) auxiliary space.",
+    "category": "Algorithms",
+    "metadata": {"author": "CS Core Team", "difficulty": "Medium", "tags": ["sorting", "merge_sort", "divide_and_conquer", "stable"]}
+  },
+  {
+    "title": "Dijkstra's Shortest Path Algorithm",
+    "content": "Dijkstra algorithm finds the shortest path between nodes in a weighted graph with non-negative edge weights. Using a priority queue or binary heap, it greedily selects the unvisited node with the smallest tentative distance and updates the distances to its neighbors. With a min-heap, Dijkstra runs in O((V + E) log V) time complexity.",
+    "category": "Algorithms",
+    "metadata": {"author": "CS Core Team", "difficulty": "Hard", "tags": ["graph", "shortest_path", "dijkstra", "greedy", "priority_queue"]}
+  },
+  {
+    "title": "Dynamic Programming Principles",
+    "content": "Dynamic programming is an algorithmic paradigm that solves complex problems by breaking them down into simpler overlapping subproblems. It stores the results of subproblems in a memory table (memoization or tabulation) to avoid redundant computations. Classic examples include the Fibonacci sequence, 0/1 Knapsack problem, and Longest Common Subsequence.",
+    "category": "Algorithms",
+    "metadata": {"author": "CS Core Team", "difficulty": "Hard", "tags": ["dynamic_programming", "memoization", "tabulation", "optimization"]}
+  },
+  {
+    "title": "Breadth First Search (BFS)",
+    "content": "Breadth First Search is a graph traversal algorithm that explores all vertices at the current depth before moving on to vertices at the next depth level. It utilizes a Queue data structure (FIFO) to keep track of nodes to visit. BFS is ideal for finding the unweighted shortest path in graphs and trees, running in O(V + E) time complexity.",
+    "category": "Algorithms",
+    "metadata": {"author": "CS Core Team", "difficulty": "Medium", "tags": ["graph", "bfs", "traversal", "queue", "shortest_path"]}
+  },
+  {
+    "title": "Depth First Search (DFS)",
+    "content": "Depth First Search is a graph exploration algorithm that progresses as far as possible along each branch before backtracking. It uses a Stack data structure or call stack recursion. DFS is widely used in topological sorting, detecting cycles in directed graphs, and solving mazes, with a time complexity of O(V + E).",
+    "category": "Algorithms",
+    "metadata": {"author": "CS Core Team", "difficulty": "Medium", "tags": ["graph", "dfs", "traversal", "stack", "recursion"]}
+  },
+  {
+    "title": "Array Data Structure",
+    "content": "An array is a linear data structure that stores elements of the same data type in contiguous memory locations. Elements are accessed via 0-based integer indexes. Accessing an element by index takes O(1) constant time, while searching for an unindexed value or inserting/deleting elements in the middle takes O(N) linear time.",
+    "category": "Data Structures",
+    "metadata": {"author": "CS Core Team", "difficulty": "Easy", "tags": ["array", "contiguous_memory", "indexing", "linear_data_structure"]}
+  },
+  {
+    "title": "Singly Linked List",
+    "content": "A singly linked list is a linear data structure consisting of nodes where each node contains data and a pointer to the next node in the sequence. Unlike arrays, linked lists do not require contiguous memory allocation. Insertion and deletion operations at known positions take O(1) time, but element lookup requires O(N) traversal time.",
+    "category": "Data Structures",
+    "metadata": {"author": "CS Core Team", "difficulty": "Easy", "tags": ["linked_list", "pointers", "node", "dynamic_memory"]}
+  },
+  {
+    "title": "Hash Table and Hash Map",
+    "content": "A Hash Table is a data structure that implements an associative array, mapping keys to values using a hash function. It computes an index into an array of buckets. When collisions occur, techniques like chaining (linked lists) or open addressing (linear probing) resolve them. Average search, insertion, and deletion time complexity is O(1).",
+    "category": "Data Structures",
+    "metadata": {"author": "CS Core Team", "difficulty": "Medium", "tags": ["hash_table", "hash_map", "hash_function", "collision_resolution", "constant_time"]}
+  },
+  {
+    "title": "Binary Search Tree (BST)",
+    "content": "A Binary Search Tree is a node-based binary tree data structure where the left subtree of a node contains only keys lesser than the node's key, and the right subtree contains only keys greater. Inorder traversal of a BST yields elements in sorted order. Search, insertion, and deletion take O(log N) average time, but degrade to O(N) in unbalanced trees.",
+    "category": "Data Structures",
+    "metadata": {"author": "CS Core Team", "difficulty": "Medium", "tags": ["tree", "binary_search_tree", "bst", "inorder_traversal"]}
+  },
+  {
+    "title": "Red-Black Tree Self-Balancing BST",
+    "content": "A Red-Black tree is a self-balancing binary search tree where each node has an extra color bit (red or black). The balancing rules ensure that no path from root to leaf is more than twice as long as any other path, guaranteeing O(log N) worst-case time complexity for insertion, deletion, and search operations.",
+    "category": "Data Structures",
+    "metadata": {"author": "CS Core Team", "difficulty": "Hard", "tags": ["tree", "red_black_tree", "self_balancing", "logarithmic"]}
+  },
+  {
+    "title": "Binary Heap and Priority Queue",
+    "content": "A Binary Heap is a complete binary tree that satisfies the heap property: in a max-heap, parent nodes are greater than or equal to children; in a min-heap, parents are less than or equal to children. Heaps are commonly used to implement Priority Queues, allowing insertion and extraction of the minimum/maximum element in O(log N) time.",
+    "category": "Data Structures",
+    "metadata": {"author": "CS Core Team", "difficulty": "Medium", "tags": ["heap", "priority_queue", "binary_heap", "min_heap", "max_heap"]}
+  },
+  {
+    "title": "Trie Prefix Tree Data Structure",
+    "content": "A Trie, or prefix tree, is a search tree used for storing associative data structures, often strings. Each node represents a common prefix of keys. Tries excel at autocomplete and prefix search queries, allowing string lookups in O(L) time where L is the length of the string, independent of the total number of stored keys.",
+    "category": "Data Structures",
+    "metadata": {"author": "CS Core Team", "difficulty": "Hard", "tags": ["trie", "prefix_tree", "autocomplete", "string_search"]}
+  },
+  {
+    "title": "Process vs Thread in Operating Systems",
+    "content": "A process is an executing instance of a program with its own independent memory address space, file handles, and security context. A thread is a lightweight unit of execution within a process that shares the parent process memory space, heap, and open resources. Context switching between threads is faster than between processes.",
+    "category": "Operating Systems",
+    "metadata": {"author": "CS Core Team", "difficulty": "Medium", "tags": ["operating_systems", "process", "thread", "concurrency", "context_switching"]}
+  },
+  {
+    "title": "CPU Scheduling Algorithms",
+    "content": "CPU scheduling determines which process in the ready queue receives the CPU for execution. Common algorithms include First-Come First-Served (FCFS), Shortest Job First (SJF), Priority Scheduling, and Round Robin (RR) with time slicing. The goal is to maximize CPU utilization and minimize turnaround and response times.",
+    "category": "Operating Systems",
+    "metadata": {"author": "CS Core Team", "difficulty": "Medium", "tags": ["operating_systems", "cpu_scheduling", "round_robin", "fcfs", "sjf"]}
+  },
+  {
+    "title": "Virtual Memory and Paging",
+    "content": "Virtual memory provides an abstraction of main memory, giving each process a large, uniform virtual address space. It uses fixed-size memory blocks called pages, mapped to physical frames via a Page Table. Page faults occur when a requested page is not in physical RAM and must be swapped in from disk storage.",
+    "category": "Operating Systems",
+    "metadata": {"author": "CS Core Team", "difficulty": "Hard", "tags": ["operating_systems", "virtual_memory", "paging", "page_fault", "ram"]}
+  },
+  {
+    "title": "Deadlock and Coffman Conditions",
+    "content": "A deadlock occurs in a concurrent system when a set of processes are blocked because each process holds a resource and waits for another resource held by another process. The four Coffman conditions required for deadlock are Mutual Exclusion, Hold and Wait, No Preemption, and Circular Wait.",
+    "category": "Operating Systems",
+    "metadata": {"author": "CS Core Team", "difficulty": "Hard", "tags": ["operating_systems", "deadlock", "coffman_conditions", "concurrency"]}
+  },
+  {
+    "title": "Mutex and Semaphore Synchronization",
+    "content": "Mutex (Mutual Exclusion object) is a locking mechanism used to synchronize access to shared resources by allowing only one thread to enter a critical section at a time. A Semaphore is a signaling mechanism that uses an integer counter to control access to finite resources by multiple concurrent threads.",
+    "category": "Operating Systems",
+    "metadata": {"author": "CS Core Team", "difficulty": "Medium", "tags": ["operating_systems", "mutex", "semaphore", "synchronization", "critical_section"]}
+  },
+  {
+    "title": "Relational Database Management Systems (RDBMS)",
+    "content": "Relational databases store structured data in tables composed of rows and columns with defined relationships. Structured Query Language (SQL) is used for defining, querying, and manipulating data. Tables maintain integrity using Primary Keys and Foreign Keys, following strict relational algebra principles.",
+    "category": "Databases",
+    "metadata": {"author": "CS Core Team", "difficulty": "Medium", "tags": ["databases", "relational_database", "rdbms", "sql", "tables"]}
+  },
+  {
+    "title": "NoSQL Database Categories",
+    "content": "NoSQL databases are non-relational database management systems designed for unstructured, high-volume, or rapidly changing data. Major categories include Document stores (MongoDB), Key-Value stores (Redis), Wide-column stores (Cassandra), and Graph databases (Neo4j). They prioritize horizontal scalability over rigid schemas.",
+    "category": "Databases",
+    "metadata": {"author": "CS Core Team", "difficulty": "Medium", "tags": ["databases", "nosql", "document_store", "key_value", "scalability"]}
+  },
+  {
+    "title": "Database Indexing and B-Tree Indexes",
+    "content": "A database index is a data structure that improves the speed of data retrieval operations on a database table at the cost of additional writes and storage space. B-Trees and B+ Trees are the predominant indexing structure because they keep data sorted and allow search, sequential access, insertion, and deletion in logarithmic time.",
+    "category": "Databases",
+    "metadata": {"author": "CS Core Team", "difficulty": "Hard", "tags": ["databases", "indexing", "b_tree", "query_optimization", "logarithmic"]}
+  },
+  {
+    "title": "ACID Properties in Database Transactions",
+    "content": "ACID stands for Atomicity, Consistency, Isolation, and Durability. Atomicity guarantees all operations in a transaction complete or none do. Consistency ensures data meets constraints. Isolation keeps concurrent transactions separated. Durability guarantees committed changes survive system crashes.",
+    "category": "Databases",
+    "metadata": {"author": "CS Core Team", "difficulty": "Hard", "tags": ["databases", "acid", "transactions", "atomicity", "consistency"]}
+  },
+  {
+    "title": "TCP/IP Protocol Suite Architecture",
+    "content": "The TCP/IP model is a four-layer networking framework: Application Layer (HTTP, FTP, DNS), Transport Layer (TCP, UDP), Internet Layer (IP, ICMP), and Link/Network Access Layer (Ethernet, Wi-Fi). Transmission Control Protocol (TCP) ensures reliable, ordered, error-checked delivery of byte streams.",
+    "category": "Networking",
+    "metadata": {"author": "CS Core Team", "difficulty": "Medium", "tags": ["networking", "tcp_ip", "protocol_suite", "layers", "internet"]}
+  },
+  {
+    "title": "Domain Name System (DNS) Resolution Process",
+    "content": "The Domain Name System translates human-readable domain names (like google.com) into numerical IP addresses needed to locate computer services. The resolution process involves a DNS Recursive Resolver, Root Nameservers, TLD Nameservers, and Authoritative Nameservers using UDP port 53.",
+    "category": "Networking",
+    "metadata": {"author": "CS Core Team", "difficulty": "Medium", "tags": ["networking", "dns", "domain_name", "ip_address", "resolution"]}
+  },
+  {
+    "title": "UDP vs TCP Protocols Comparison",
+    "content": "TCP is a connection-oriented, reliable protocol that provides sequence numbers, acknowledgments, and flow control at the cost of higher latency. UDP (User Datagram Protocol) is a connectionless, lightweight protocol with no delivery guarantees, ideal for real-time applications like video streaming and gaming.",
+    "category": "Networking",
+    "metadata": {"author": "CS Core Team", "difficulty": "Easy", "tags": ["networking", "tcp", "udp", "transport_layer", "protocols"]}
+  },
+  {
+    "title": "Object-Oriented Programming (OOP) Principles",
+    "content": "Object-Oriented Programming is a paradigm centered around objects containing data fields and procedures (methods). The four core principles are Encapsulation (hiding internal state), Abstraction (exposing simple interfaces), Inheritance (reusing parent class code), and Polymorphism (overriding method implementations).",
+    "category": "Programming",
+    "metadata": {"author": "CS Core Team", "difficulty": "Easy", "tags": ["programming", "oop", "encapsulation", "polymorphism", "inheritance"]}
+  },
+  {
+    "title": "Functional Programming Principles",
+    "content": "Functional programming treats computation as the evaluation of mathematical functions, avoiding mutable state and side effects. Key concepts include First-Class Functions, Pure Functions (deterministic outputs), Immutability, Higher-Order Functions (map, filter, reduce), and Recursion over iterative loops.",
+    "category": "Programming",
+    "metadata": {"author": "CS Core Team", "difficulty": "Medium", "tags": ["programming", "functional_programming", "immutability", "pure_functions", "map_reduce"]}
+  },
+  {
+    "title": "Garbage Collection and Memory Management",
+    "content": "Garbage Collection (GC) is an automated memory management feature in runtime environments like Java, Python, and Go. It identifies and deallocates memory occupied by objects that are no longer reachable by the application. Common GC strategies include Reference Counting and Mark-and-Sweep algorithms.",
+    "category": "Programming",
+    "metadata": {"author": "CS Core Team", "difficulty": "Medium", "tags": ["programming", "garbage_collection", "memory_management", "heap", "mark_and_sweep"]}
+  },
+  {
+    "title": "REST API Architectural Style",
+    "content": "Representational State Transfer (REST) is an architectural style for designing networked applications. REST APIs use standard HTTP verbs (GET, POST, PUT, DELETE) to manipulate resources identified by URIs. RESTful services are stateless, cacheable, and communicate via structured formats like JSON.",
+    "category": "Software Engineering",
+    "metadata": {"author": "CS Core Team", "difficulty": "Easy", "tags": ["software_engineering", "rest_api", "http", "json", "web_services"]}
+  },
+  {
+    "title": "SOLID Design Principles",
+    "content": "SOLID is an acronym for five object-oriented design principles: Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, and Dependency Inversion. Adhering to SOLID principles creates software architectures that are easier to maintain, extend, and test over time.",
+    "category": "Software Engineering",
+    "metadata": {"author": "CS Core Team", "difficulty": "Medium", "tags": ["software_engineering", "solid_principles", "design_patterns", "clean_code"]}
+  },
+  {
+    "title": "Microservices vs Monolithic Architecture",
+    "content": "A monolithic architecture builds an application as a single unified code unit and deployment artifact. Microservices architecture decomposes an application into small, independent services communicating via lightweight APIs. Microservices enable independent scaling and technology diversity but increase operational complexity.",
+    "category": "Software Engineering",
+    "metadata": {"author": "CS Core Team", "difficulty": "Hard", "tags": ["software_engineering", "microservices", "monolith", "architecture", "distributed_systems"]}
+  },
+  {
+    "title": "Continuous Integration and Continuous Deployment (CI/CD)",
+    "content": "CI/CD automates software delivery pipelines. Continuous Integration ensures code changes are automatically compiled, linted, and tested upon merging into a shared repository. Continuous Deployment automatically releases validated changes to production environments without manual intervention.",
+    "category": "Software Engineering",
+    "metadata": {"author": "CS Core Team", "difficulty": "Medium", "tags": ["software_engineering", "ci_cd", "automation", "devops", "testing"]}
+  },
+  {
+    "title": "Version Control Systems and Git Fundamentals",
+    "content": "Git is a distributed version control system that tracks changes in source code files during software development. It supports non-linear development through branching, merging, and commit history tracking, allowing multiple developers to collaborate seamlessly without overwriting code.",
+    "category": "Software Engineering",
+    "metadata": {"author": "CS Core Team", "difficulty": "Easy", "tags": ["software_engineering", "git", "version_control", "branching", "commits"]}
+  },
+  {
+    "title": "Unit Testing and Test Driven Development (TDD)",
+    "content": "Unit testing verifies individual components or functions of code in isolation from external dependencies. Test-Driven Development (TDD) is a software engineering practice where developers write failing automated unit tests first, implement minimal code to pass the test, and then refactor the solution.",
+    "category": "Software Engineering",
+    "metadata": {"author": "CS Core Team", "difficulty": "Easy", "tags": ["software_engineering", "unit_testing", "tdd", "refactoring", "quality_assurance"]}
+  }
+]

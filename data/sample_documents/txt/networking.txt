@@ -1,0 +1,3 @@
+HTTP and HTTPS Protocol Fundamentals
+
+Hypertext Transfer Protocol (HTTP) is an application-layer protocol for transmitting hypermedia documents. It functions as a request-response protocol between client web browsers and servers. HTTPS adds security by encrypting requests and responses using Transport Layer Security (TLS/SSL), operating on TCP port 443 instead of HTTP port 80.

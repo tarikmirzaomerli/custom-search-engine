@@ -1,0 +1,3 @@
+Inter-Process Communication Mechanisms
+
+Inter-Process Communication (IPC) allows processes to communicate and synchronize actions. Popular IPC mechanisms include Pipes (anonymous and named FIFO), Shared Memory (fastest method as no kernel intervention needed after setup), Message Queues, Unix Domain Sockets, and Signals.
