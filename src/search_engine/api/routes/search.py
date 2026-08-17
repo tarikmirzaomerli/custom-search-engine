@@ -31,6 +31,9 @@ ALLOWED_RANKERS = {
     "adaptive-semantic-hybrid": "adaptive_semantic_hybrid",
     "adaptive hybrid": "adaptive_semantic_hybrid",
     "adaptive": "adaptive_semantic_hybrid",
+    "phase20_ranker": "phase20_ranker",
+    "phase20_reranker": "phase20_ranker",
+    "phase20": "phase20_ranker",
 }
 
 

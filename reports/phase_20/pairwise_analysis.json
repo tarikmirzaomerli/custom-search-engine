@@ -1,0 +1,242 @@
+[
+  {
+    "query": "binary search algorithm",
+    "relevant_doc_id": 1,
+    "relevant_rank": 1,
+    "relevant_score": 1.13,
+    "irrelevant_doc_id": 88,
+    "irrelevant_rank": 4,
+    "irrelevant_score": 0.553367,
+    "score_difference": 0.576633
+  },
+  {
+    "query": "dijkstra shortest path",
+    "relevant_doc_id": 4,
+    "relevant_rank": 1,
+    "relevant_score": 1.031034,
+    "irrelevant_doc_id": 189,
+    "irrelevant_rank": 2,
+    "irrelevant_score": 0.671305,
+    "score_difference": 0.359729
+  },
+  {
+    "query": "hash table map",
+    "relevant_doc_id": 10,
+    "relevant_rank": 1,
+    "relevant_score": 1.008832,
+    "irrelevant_doc_id": 100,
+    "irrelevant_rank": 2,
+    "irrelevant_score": 0.387097,
+    "score_difference": 0.621735
+  },
+  {
+    "query": "process vs thread",
+    "relevant_doc_id": 15,
+    "relevant_rank": 1,
+    "relevant_score": 1.058333,
+    "irrelevant_doc_id": 131,
+    "irrelevant_rank": 2,
+    "irrelevant_score": 0.568793,
+    "score_difference": 0.48954
+  },
+  {
+    "query": "virtual memory paging",
+    "relevant_doc_id": 17,
+    "relevant_rank": 1,
+    "relevant_score": 1.013333,
+    "irrelevant_doc_id": 140,
+    "irrelevant_rank": 2,
+    "irrelevant_score": 0.849952,
+    "score_difference": 0.163381
+  },
+  {
+    "query": "database indexing b-tree",
+    "relevant_doc_id": 22,
+    "relevant_rank": 2,
+    "relevant_score": 0.88585,
+    "irrelevant_doc_id": 85,
+    "irrelevant_rank": 1,
+    "irrelevant_score": 0.905681,
+    "score_difference": -0.019831
+  },
+  {
+    "query": "tcp ip protocol",
+    "relevant_doc_id": 24,
+    "relevant_rank": 1,
+    "relevant_score": 1.001484,
+    "irrelevant_doc_id": 186,
+    "irrelevant_rank": 3,
+    "irrelevant_score": 0.70197,
+    "score_difference": 0.299514
+  },
+  {
+    "query": "sorting algorithms",
+    "relevant_doc_id": 2,
+    "relevant_rank": 1,
+    "relevant_score": 0.753608,
+    "irrelevant_doc_id": 45,
+    "irrelevant_rank": 2,
+    "irrelevant_score": 0.753518,
+    "score_difference": 9e-05
+  },
+  {
+    "query": "graph traversal",
+    "relevant_doc_id": 6,
+    "relevant_rank": 7,
+    "relevant_score": 0.758299,
+    "irrelevant_doc_id": 161,
+    "irrelevant_rank": 1,
+    "irrelevant_score": 0.916563,
+    "score_difference": -0.158264
+  },
+  {
+    "query": "binary tree",
+    "relevant_doc_id": 11,
+    "relevant_rank": 1,
+    "relevant_score": 1.064878,
+    "irrelevant_doc_id": 88,
+    "irrelevant_rank": 2,
+    "irrelevant_score": 0.917701,
+    "score_difference": 0.147177
+  },
+  {
+    "query": "dynamic programming",
+    "relevant_doc_id": 5,
+    "relevant_rank": 1,
+    "relevant_score": 1.055461,
+    "irrelevant_doc_id": 76,
+    "irrelevant_rank": 2,
+    "irrelevant_score": 0.884854,
+    "score_difference": 0.170607
+  },
+  {
+    "query": "acid database transactions",
+    "relevant_doc_id": 23,
+    "relevant_rank": 1,
+    "relevant_score": 0.903652,
+    "irrelevant_doc_id": 166,
+    "irrelevant_rank": 2,
+    "irrelevant_score": 0.626538,
+    "score_difference": 0.277114
+  },
+  {
+    "query": "rest api architecture",
+    "relevant_doc_id": 30,
+    "relevant_rank": 1,
+    "relevant_score": 0.996667,
+    "irrelevant_doc_id": 271,
+    "irrelevant_rank": 3,
+    "irrelevant_score": 0.50484,
+    "score_difference": 0.491827
+  },
+  {
+    "query": "solid design principles",
+    "relevant_doc_id": 31,
+    "relevant_rank": 1,
+    "relevant_score": 1.013333,
+    "irrelevant_doc_id": 216,
+    "irrelevant_rank": 2,
+    "irrelevant_score": 0.479154,
+    "score_difference": 0.534179
+  },
+  {
+    "query": "unit testing tdd",
+    "relevant_doc_id": 35,
+    "relevant_rank": 1,
+    "relevant_score": 1.03,
+    "irrelevant_doc_id": 228,
+    "irrelevant_rank": 2,
+    "irrelevant_score": 0.639383,
+    "score_difference": 0.390617
+  },
+  {
+    "query": "microservices architecture",
+    "relevant_doc_id": 32,
+    "relevant_rank": 1,
+    "relevant_score": 1.0675,
+    "irrelevant_doc_id": 217,
+    "irrelevant_rank": 2,
+    "irrelevant_score": 0.558464,
+    "score_difference": 0.509036
+  },
+  {
+    "query": "cpu scheduling round robin",
+    "relevant_doc_id": 16,
+    "relevant_rank": 1,
+    "relevant_score": 0.9,
+    "irrelevant_doc_id": 194,
+    "irrelevant_rank": 2,
+    "irrelevant_score": 0.817154,
+    "score_difference": 0.082846
+  },
+  {
+    "query": "garbage collection memory management",
+    "relevant_doc_id": 29,
+    "relevant_rank": 1,
+    "relevant_score": 1.024335,
+    "irrelevant_doc_id": 249,
+    "irrelevant_rank": 2,
+    "irrelevant_score": 0.913531,
+    "score_difference": 0.110804
+  },
+  {
+    "query": "trie prefix tree",
+    "relevant_doc_id": 14,
+    "relevant_rank": 1,
+    "relevant_score": 1.075,
+    "irrelevant_doc_id": 111,
+    "irrelevant_rank": 2,
+    "irrelevant_score": 0.785113,
+    "score_difference": 0.289887
+  },
+  {
+    "query": "deadlock coffman conditions",
+    "relevant_doc_id": 18,
+    "relevant_rank": 1,
+    "relevant_score": 1.03,
+    "irrelevant_doc_id": 166,
+    "irrelevant_rank": 2,
+    "irrelevant_score": 0.63943,
+    "score_difference": 0.39057
+  },
+  {
+    "query": "nosql database",
+    "relevant_doc_id": 21,
+    "relevant_rank": 1,
+    "relevant_score": 1.075,
+    "irrelevant_doc_id": 22,
+    "irrelevant_rank": 2,
+    "irrelevant_score": 0.546996,
+    "score_difference": 0.528004
+  },
+  {
+    "query": "dns resolution",
+    "relevant_doc_id": 25,
+    "relevant_rank": 1,
+    "relevant_score": 1.052504,
+    "irrelevant_doc_id": 199,
+    "irrelevant_rank": 2,
+    "irrelevant_score": 0.590131,
+    "score_difference": 0.462373
+  },
+  {
+    "query": "git version control",
+    "relevant_doc_id": 34,
+    "relevant_rank": 1,
+    "relevant_score": 1.03,
+    "irrelevant_doc_id": 152,
+    "irrelevant_rank": 2,
+    "irrelevant_score": 0.50151,
+    "score_difference": 0.52849
+  },
+  {
+    "query": "singly linked list",
+    "relevant_doc_id": 9,
+    "relevant_rank": 1,
+    "relevant_score": 1.122403,
+    "irrelevant_doc_id": 79,
+    "irrelevant_rank": 2,
+    "irrelevant_score": 0.758372,
+    "score_difference": 0.364031
+  }
+]

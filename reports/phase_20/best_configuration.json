@@ -1,0 +1,9 @@
+{
+  "rerank_k": 20,
+  "min_semantic_confidence": 0.55,
+  "P@1": 0.88,
+  "MRR": 0.9057142857142857,
+  "MAP": 0.49500396825396825,
+  "NDCG@5": 0.8034596103929788,
+  "composite_objective": 0.76722
+}

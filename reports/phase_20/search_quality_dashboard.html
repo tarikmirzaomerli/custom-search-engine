@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tarık Search Engine — Phase 20 Search Quality 2.0 Dashboard</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: #0f172a; color: #f8fafc; margin: 0; padding: 24px; }
+        h1, h2, h3 { color: #38bdf8; font-weight: 700; }
+        .header { border-bottom: 2px solid #334155; padding-bottom: 16px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; }
+        .badge { background-color: #0284c7; color: white; padding: 4px 12px; border-radius: 9999px; font-size: 0.875rem; font-weight: 600; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 24px; }
+        .card { background-color: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
+        .metric-val { font-size: 2rem; font-weight: 800; color: #38bdf8; margin-top: 8px; }
+        .metric-label { font-size: 0.875rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.9rem; }
+        th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid #334155; }
+        th { background-color: #0f172a; color: #94a3b8; font-weight: 600; }
+        tr:hover { background-color: #334155; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div>
+            <h1>Tarık Search Engine</h1>
+            <p style="color: #94a3b8; margin: 4px 0 0 0;">Phase 20 Search Quality 2.0 & Adaptive Reranking Dashboard</p>
+        </div>
+        <span class="badge">Phase 20 Executed</span>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <div class="metric-label">Phase 20 Ranker P@1</div>
+            <div class="metric-val">0.8800</div>
+        </div>
+        <div class="card">
+            <div class="metric-label">Phase 20 Ranker MRR</div>
+            <div class="metric-val">0.9057</div>
+        </div>
+        <div class="card">
+            <div class="metric-label">Candidate Recall@50</div>
+            <div class="metric-val">100.0%</div>
+        </div>
+        <div class="card">
+            <div class="metric-label">Warm Cache Mean Latency</div>
+            <div class="metric-val">52.06 ms</div>
+        </div>
+    </div>
+
+    <div class="card" style="margin-bottom: 24px;">
+        <h2>Full Ranker Quality & Latency Comparison</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Ranker</th><th>P@1</th><th>P@5</th><th>Recall@5</th><th>MRR</th><th>MAP</th><th>NDCG@5</th><th>NDCG@10</th><th>Cold Mean</th><th>Cold P95</th><th>Warm Mean</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+        <tr>
+            <td style="font-weight:600; color:#e2e8f0;">baseline</td>
+            <td>0.6400</td>
+            <td>0.2800</td>
+            <td>0.5367</td>
+            <td>0.7733</td>
+            <td>0.4678</td>
+            <td><strong>0.7312</strong></td>
+            <td>0.7504</td>
+            <td>15.63 ms</td>
+            <td>19.00 ms</td>
+            <td style="color:#38bdf8; font-weight:600;">17.00 ms</td>
+        </tr>
+        
+        <tr>
+            <td style="font-weight:600; color:#e2e8f0;">tfidf</td>
+            <td>0.6000</td>
+            <td>0.2640</td>
+            <td>0.5133</td>
+            <td>0.7533</td>
+            <td>0.4378</td>
+            <td><strong>0.7128</strong></td>
+            <td>0.7297</td>
+            <td>16.72 ms</td>
+            <td>19.90 ms</td>
+            <td style="color:#38bdf8; font-weight:600;">16.12 ms</td>
+        </tr>
+        
+        <tr>
+            <td style="font-weight:600; color:#e2e8f0;">bm25</td>
+            <td>0.6800</td>
+            <td>0.2080</td>
+            <td>0.4200</td>
+            <td>0.7633</td>
+            <td>0.4034</td>
+            <td><strong>0.6717</strong></td>
+            <td>0.7088</td>
+            <td>50.46 ms</td>
+            <td>94.95 ms</td>
+            <td style="color:#38bdf8; font-weight:600;">55.83 ms</td>
+        </tr>
+        
+        <tr>
+            <td style="font-weight:600; color:#e2e8f0;">bm25+boost</td>
+            <td>0.7200</td>
+            <td>0.2160</td>
+            <td>0.4433</td>
+            <td>0.7783</td>
+            <td>0.4060</td>
+            <td><strong>0.6847</strong></td>
+            <td>0.7095</td>
+            <td>52.81 ms</td>
+            <td>100.26 ms</td>
+            <td style="color:#38bdf8; font-weight:600;">48.89 ms</td>
+        </tr>
+        
+        <tr>
+            <td style="font-weight:600; color:#e2e8f0;">hybrid</td>
+            <td>0.8800</td>
+            <td>0.2560</td>
+            <td>0.5033</td>
+            <td>0.9040</td>
+            <td>0.4999</td>
+            <td><strong>0.7926</strong></td>
+            <td>0.8164</td>
+            <td>60.98 ms</td>
+            <td>117.19 ms</td>
+            <td style="color:#38bdf8; font-weight:600;">71.53 ms</td>
+        </tr>
+        
+        <tr>
+            <td style="font-weight:600; color:#e2e8f0;">semantic</td>
+            <td>0.9200</td>
+            <td>0.2960</td>
+            <td>0.5967</td>
+            <td>0.9317</td>
+            <td>0.5543</td>
+            <td><strong>0.8401</strong></td>
+            <td>0.8720</td>
+            <td>40.22 ms</td>
+            <td>63.09 ms</td>
+            <td style="color:#38bdf8; font-weight:600;">33.25 ms</td>
+        </tr>
+        
+        <tr>
+            <td style="font-weight:600; color:#e2e8f0;">semantic_hybrid</td>
+            <td>0.8800</td>
+            <td>0.2640</td>
+            <td>0.5233</td>
+            <td>0.9133</td>
+            <td>0.5076</td>
+            <td><strong>0.8125</strong></td>
+            <td>0.8285</td>
+            <td>120.01 ms</td>
+            <td>170.25 ms</td>
+            <td style="color:#38bdf8; font-weight:600;">106.27 ms</td>
+        </tr>
+        
+        <tr>
+            <td style="font-weight:600; color:#e2e8f0;">semantic_hybrid_v2</td>
+            <td>0.9200</td>
+            <td>0.2800</td>
+            <td>0.5433</td>
+            <td>0.9300</td>
+            <td>0.5308</td>
+            <td><strong>0.8315</strong></td>
+            <td>0.8515</td>
+            <td>102.87 ms</td>
+            <td>122.75 ms</td>
+            <td style="color:#38bdf8; font-weight:600;">102.26 ms</td>
+        </tr>
+        
+        <tr>
+            <td style="font-weight:600; color:#e2e8f0;">adaptive_semantic_hybrid</td>
+            <td>0.9200</td>
+            <td>0.2720</td>
+            <td>0.5333</td>
+            <td>0.9300</td>
+            <td>0.5070</td>
+            <td><strong>0.8299</strong></td>
+            <td>0.8417</td>
+            <td>48.82 ms</td>
+            <td>96.43 ms</td>
+            <td style="color:#38bdf8; font-weight:600;">46.71 ms</td>
+        </tr>
+        
+        <tr>
+            <td style="font-weight:600; color:#e2e8f0;">phase20_ranker</td>
+            <td>0.8800</td>
+            <td>0.2640</td>
+            <td>0.5233</td>
+            <td>0.9057</td>
+            <td>0.4950</td>
+            <td><strong>0.8035</strong></td>
+            <td>0.8246</td>
+            <td>51.20 ms</td>
+            <td>100.99 ms</td>
+            <td style="color:#38bdf8; font-weight:600;">52.06 ms</td>
+        </tr>
+        
+            </tbody>
+        </table>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <h2>Query Intent Breakdown</h2>
+            <table>
+                <thead>
+                    <tr><th>Intent</th><th>Count</th><th>Semantic P@1</th><th>V2 P@1</th><th>Phase20 P@1</th><th>Semantic MRR</th><th>Phase20 MRR</th><th>Phase20 NDCG@5</th></tr>
+                </thead>
+                <tbody>
+                    
+        <tr>
+            <td style="font-weight:600; color:#38bdf8;">conceptual</td>
+            <td>24</td>
+            <td>0.9167</td>
+            <td>0.9167</td>
+            <td><strong>0.8750</strong></td>
+            <td>0.9288</td>
+            <td>0.9018</td>
+            <td>0.8011</td>
+        </tr>
+        
+        <tr>
+            <td style="font-weight:600; color:#38bdf8;">comparison</td>
+            <td>1</td>
+            <td>1.0000</td>
+            <td>1.0000</td>
+            <td><strong>1.0000</strong></td>
+            <td>1.0000</td>
+            <td>1.0000</td>
+            <td>0.8609</td>
+        </tr>
+        
+                </tbody>
+            </table>
+        </div>
+        <div class="card">
+            <h2>Failure Distribution</h2>
+            <table>
+                <thead>
+                    <tr><th>Category</th><th>Failures</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>candidate_recall_loss</td><td><strong>1</strong></td></tr><tr><td>query_understanding_error</td><td><strong>0</strong></td></tr><tr><td>query_expansion_error</td><td><strong>0</strong></td></tr><tr><td>title_boost_error</td><td><strong>1</strong></td></tr><tr><td>lexical_mismatch</td><td><strong>0</strong></td></tr><tr><td>semantic_mismatch</td><td><strong>0</strong></td></tr><tr><td>ranking_error</td><td><strong>0</strong></td></tr><tr><td>insufficient_signal</td><td><strong>0</strong></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
