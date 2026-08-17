@@ -1,0 +1,72 @@
+import type { HealthResponse, Ranker, SearchResponse } from '../types/search';
+
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://127.0.0.1:8000';
+
+export class ApiError extends Error {
+  status: number;
+  constructor(message: string, status: number) {
+    super(message);
+    this.status = status;
+    this.name = 'ApiError';
+  }
+}
+
+export async function fetchHealth(): Promise<HealthResponse> {
+  try {
+    const response = await fetch(`${API_BASE_URL}/api/health`, {
+      method: 'GET',
+      headers: { Accept: 'application/json' },
+    });
+    if (!response.ok) {
+      throw new ApiError(`Health check failed with status ${response.status}`, response.status);
+    }
+    return await response.json();
+  } catch (error) {
+    if (error instanceof ApiError) throw error;
+    throw new ApiError('Unable to connect to search server.', 0);
+  }
+}
+
+export async function search(
+  query: string,
+  ranker: Ranker = 'bm25+boost',
+  topK: number = 10
+): Promise<SearchResponse> {
+  const cleanQuery = query.trim();
+  if (!cleanQuery) {
+    throw new ApiError('Query cannot be empty.', 400);
+  }
+
+  const params = new URLSearchParams({
+    q: cleanQuery,
+    ranker: ranker,
+    top_k: topK.toString(),
+  });
+
+  const url = `${API_BASE_URL}/api/search?${params.toString()}`;
+
+  try {
+    const response = await fetch(url, {
+      method: 'GET',
+      headers: { Accept: 'application/json' },
+    });
+
+    if (!response.ok) {
+      let errorDetail = `Search request failed with status ${response.status}`;
+      try {
+        const errorJson = await response.json();
+        if (errorJson && errorJson.detail) {
+          errorDetail = typeof errorJson.detail === 'string' ? errorJson.detail : JSON.stringify(errorJson.detail);
+        }
+      } catch {
+        // Ignore json parse error
+      }
+      throw new ApiError(errorDetail, response.status);
+    }
+
+    return await response.json();
+  } catch (error) {
+    if (error instanceof ApiError) throw error;
+    throw new ApiError('Unable to connect to the search server. Please verify backend service is running.', 0);
+  }
+}

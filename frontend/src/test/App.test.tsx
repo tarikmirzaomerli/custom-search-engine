@@ -1,0 +1,182 @@
+import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import App from '../App';
+import * as searchApi from '../api/searchApi';
+import type { SearchResponse, HealthResponse } from '../types/search';
+
+vi.mock('../api/searchApi');
+
+describe('Custom Search Engine Frontend UI', () => {
+  const mockHealthSuccess: HealthResponse = { status: 'ok', service: 'custom-search-engine' };
+  const mockSearchSuccess: SearchResponse = {
+    query: 'binary search',
+    ranker: 'bm25+boost',
+    top_k: 10,
+    total_results: 1,
+    took_ms: 4.5,
+    results: [
+      {
+        rank: 1,
+        doc_id: 1,
+        title: 'Binary Search Algorithm',
+        score: 41.2773,
+        category: 'Algorithms',
+        snippet: 'Binary search is an efficient searching algorithm in sorted arrays.',
+      },
+    ],
+  };
+
+  beforeEach(() => {
+    vi.resetAllMocks();
+    localStorage.clear();
+    window.history.pushState({}, '', '/');
+    vi.mocked(searchApi.fetchHealth).mockResolvedValue(mockHealthSuccess);
+    vi.mocked(searchApi.search).mockResolvedValue(mockSearchSuccess);
+  });
+
+  const findTitleElement = () =>
+    screen.getByText(
+      (_, element) => element?.tagName.toLowerCase() === 'h2' && element.textContent?.includes('Binary Search Algorithm') === true
+    );
+
+  it('1. renders search input field', () => {
+    render(<App />);
+    const input = screen.getByPlaceholderText(/Search algorithms, data structures/i);
+    expect(input).toBeInTheDocument();
+  });
+
+  it('2. renders search button', () => {
+    render(<App />);
+    const button = screen.getByRole('button', { name: /Submit search/i });
+    expect(button).toBeInTheDocument();
+  });
+
+  it('3. renders ranker selection tabs', () => {
+    render(<App />);
+    expect(screen.getByText('BM25 + Metadata Boost')).toBeInTheDocument();
+    expect(screen.getByText('BM25')).toBeInTheDocument();
+    expect(screen.getByText('TF-IDF')).toBeInTheDocument();
+    expect(screen.getByText('Baseline')).toBeInTheDocument();
+  });
+
+  it('4. does not trigger API search when query is empty', () => {
+    render(<App />);
+    const button = screen.getByRole('button', { name: /Submit search/i });
+    expect(button).toBeDisabled();
+    fireEvent.click(button);
+    expect(searchApi.search).not.toHaveBeenCalled();
+  });
+
+  it('5. renders search results when query is submitted', async () => {
+    render(<App />);
+    const input = screen.getByPlaceholderText(/Search algorithms, data structures/i);
+    const button = screen.getByRole('button', { name: /Submit search/i });
+
+    fireEvent.change(input, { target: { value: 'binary search' } });
+    fireEvent.click(button);
+
+    await waitFor(() => {
+      expect(findTitleElement()).toBeInTheDocument();
+    });
+
+    expect(screen.getByText('#01')).toBeInTheDocument();
+    expect(screen.getByText('Score: 41.2773')).toBeInTheDocument();
+    expect(screen.getByText('Algorithms')).toBeInTheDocument();
+  });
+
+  it('6. renders loading state during search', async () => {
+    let resolveSearch!: (val: SearchResponse) => void;
+    const pendingPromise = new Promise<SearchResponse>((resolve) => {
+      resolveSearch = resolve;
+    });
+    vi.mocked(searchApi.search).mockImplementationOnce(() => pendingPromise);
+
+    render(<App />);
+    const input = screen.getByPlaceholderText(/Search algorithms, data structures/i);
+    const button = screen.getByRole('button', { name: /Submit search/i });
+
+    fireEvent.change(input, { target: { value: 'binary' } });
+    fireEvent.click(button);
+
+    expect(screen.getByLabelText('Searching')).toBeInTheDocument();
+
+    await act(async () => {
+      resolveSearch(mockSearchSuccess);
+      await pendingPromise;
+    });
+
+    await waitFor(() => {
+      expect(findTitleElement()).toBeInTheDocument();
+    });
+  });
+
+  it('7. renders error state on search failure with retry button', async () => {
+    vi.mocked(searchApi.search).mockImplementationOnce(() =>
+      Promise.reject(new Error('Network error connecting to API'))
+    );
+
+    render(<App />);
+    const input = screen.getByPlaceholderText(/Search algorithms, data structures/i);
+    const button = screen.getByRole('button', { name: /Submit search/i });
+
+    fireEvent.change(input, { target: { value: 'failing query' } });
+    fireEvent.click(button);
+
+    await waitFor(() => {
+      expect(screen.getByText('Search Service Unavailable')).toBeInTheDocument();
+    });
+
+    expect(screen.getByText('Network error connecting to API')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Retry Connection/i })).toBeInTheDocument();
+  });
+
+  it('8. renders no results state when 0 matches are returned', async () => {
+    const mockEmptyResponse: SearchResponse = {
+      query: 'nonexistentquery',
+      ranker: 'bm25+boost',
+      top_k: 10,
+      total_results: 0,
+      took_ms: 1.2,
+      results: [],
+    };
+    vi.mocked(searchApi.search).mockResolvedValueOnce(mockEmptyResponse);
+
+    render(<App />);
+    const input = screen.getByPlaceholderText(/Search algorithms, data structures/i);
+    const button = screen.getByRole('button', { name: /Submit search/i });
+
+    fireEvent.change(input, { target: { value: 'nonexistentquery' } });
+    fireEvent.click(button);
+
+    await waitFor(() => {
+      expect(screen.getByText(/No results found for "nonexistentquery"/i)).toBeInTheDocument();
+    });
+  });
+
+  it('9. highlights search terms in result title and snippet', async () => {
+    render(<App />);
+    const input = screen.getByPlaceholderText(/Search algorithms, data structures/i);
+    const button = screen.getByRole('button', { name: /Submit search/i });
+
+    fireEvent.change(input, { target: { value: 'binary search' } });
+    fireEvent.click(button);
+
+    await waitFor(() => {
+      const highlights = screen.getAllByText(/Binary|Search/i);
+      expect(highlights.some((el) => el.tagName.toLowerCase() === 'mark')).toBe(true);
+    });
+  });
+
+  it('10. updates URL query state on search execution', async () => {
+    render(<App />);
+    const input = screen.getByPlaceholderText(/Search algorithms, data structures/i);
+    const button = screen.getByRole('button', { name: /Submit search/i });
+
+    fireEvent.change(input, { target: { value: 'dijkstra' } });
+    fireEvent.click(button);
+
+    await waitFor(() => {
+      expect(window.location.search).toContain('q=dijkstra');
+    });
+  });
+});
