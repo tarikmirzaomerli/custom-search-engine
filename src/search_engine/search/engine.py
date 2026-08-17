@@ -17,6 +17,7 @@ from search_engine.search.hybrid_ranker import HybridRanker
 from search_engine.search.ranking import BaselineRanker, BM25Ranker, RankerFactory, TFIDFRanker
 from search_engine.search.ranking_strategy import RankingStrategy
 from search_engine.search.semantic_ranker import SemanticHybridRanker, SemanticRanker
+from search_engine.search.semantic_ranker_v2 import SemanticHybridRankerV2
 from search_engine.search.snippet import SnippetGenerator
 from search_engine.search.suggestions import SuggestionEngine
 from search_engine.semantic.retriever import SemanticRetriever
@@ -298,7 +299,7 @@ class SearchEngine:
                 if self.index.contains(t) and self.index.get_postings(t).contains(doc_id)
             ]
 
-        if isinstance(active_ranker, SemanticHybridRanker):
+        if isinstance(active_ranker, (SemanticHybridRanker, SemanticHybridRankerV2)):
             active_ranker.semantic_retriever = self.semantic_retriever
             scores = active_ranker.score_batch(
                 candidate_doc_ids=list(matching_doc_ids),
@@ -386,7 +387,7 @@ class SearchEngine:
 
         # 2. Semantic Candidate Retrieval (Top 50 semantic candidates)
         semantic_candidate_ids: Set[int] = set()
-        if self.semantic_retriever and isinstance(active_ranker, SemanticHybridRanker):
+        if self.semantic_retriever and isinstance(active_ranker, (SemanticHybridRanker, SemanticHybridRankerV2)):
             sem_top = self.semantic_retriever.retrieve(query_text, top_k=50)
             semantic_candidate_ids = {doc_id for doc_id, sim in sem_top if sim > 0.05}
 
@@ -410,7 +411,7 @@ class SearchEngine:
                 ]
 
         # 4. Scoring Batch Strategy Execution
-        if isinstance(active_ranker, SemanticHybridRanker):
+        if isinstance(active_ranker, (SemanticHybridRanker, SemanticHybridRankerV2)):
             active_ranker.semantic_retriever = self.semantic_retriever
             scores = active_ranker.score_batch(
                 candidate_doc_ids=candidate_ids,

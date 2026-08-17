@@ -1,0 +1,19 @@
+{
+  "config_id": 1,
+  "w_bm25": 0.25,
+  "w_tfidf": 0.1,
+  "w_title": 0.15,
+  "w_phrase": 0.1,
+  "w_semantic": 0.3,
+  "w_term_overlap": 0.1,
+  "query_aware": true,
+  "p1": 0.2706,
+  "p5": 0.0941,
+  "r5": 0.1863,
+  "f1_5": 0.1228,
+  "mrr": 0.3087,
+  "map": 0.1681,
+  "ndcg5": 0.2594,
+  "ndcg10": 0.2687,
+  "latency_ms": 299.518
+}

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tarık Search Engine — Search Quality & IR Dashboard</title>
+  <style>
+    :root {
+      --primary: #1a73e8;
+      --bg: #f8f9fa;
+      --card-bg: #ffffff;
+      --border: #e0e0e0;
+      --text: #202124;
+      --text-muted: #5f6368;
+      --success: #137333;
+      --warning: #b06000;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 24px;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    header {
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--border);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.8rem;
+      color: var(--primary);
+    }
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .card-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .card-val {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .card-sub {
+      font-size: 0.78rem;
+      color: var(--success);
+      margin-top: 4px;
+    }
+    section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 32px;
+    }
+    h2 {
+      font-size: 1.2rem;
+      margin-top: 0;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background-color: #f1f3f4;
+      font-weight: 600;
+    }
+    tr:hover {
+      background-color: #f8f9fa;
+    }
+    .highlight-row {
+      background-color: #e8f0fe;
+      font-weight: 600;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background-color: #e6f4ea;
+      color: #137333;
+    }
+    .bar-container {
+      background: #e8eaed;
+      border-radius: 4px;
+      height: 12px;
+      width: 100%;
+      overflow: hidden;
+    }
+    .bar-fill {
+      background: var(--primary);
+      height: 100%;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Tarık Search Engine — Search Quality & IR Dashboard</h1>
+      <div class="subtitle">Phase 18 Ranking Optimization • 85 Benchmark Queries • 301 CS Documents Corpus</div>
+    </header>
+
+    <div class="grid-cards">
+      <div class="card">
+        <div class="card-title">Top Ranker (NDCG@5)</div>
+        <div class="card-val">SEMANTIC</div>
+        <div class="card-sub">NDCG@5: 0.2682</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Highest P@1</div>
+        <div class="card-val">0.2824</div>
+        <div class="card-sub">Pure Semantic Vector Ranker</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Best MRR</div>
+        <div class="card-val">0.3170</div>
+        <div class="card-sub">First Relevant Doc Reciprocal Rank</div>
+      </div>
+      <div class="card">
+        <div class="card-title">Total Tests</div>
+        <div class="card-val">197 Passed</div>
+        <div class="card-sub">181 Pytest + 16 Vitest (100%)</div>
+      </div>
+    </div>
+
+    <section>
+      <h2>📊 Ranker Strategy Benchmark Comparison</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Ranker</th>
+            <th>P@1</th>
+            <th>P@5</th>
+            <th>Recall@5</th>
+            <th>F1@5</th>
+            <th>MRR</th>
+            <th>MAP</th>
+            <th>NDCG@5</th>
+            <th>NDCG@10</th>
+            <th>Latency</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>BASELINE</strong></td>
+            <td>0.2118</td>
+            <td>0.0941</td>
+            <td>0.1814</td>
+            <td>0.1216</td>
+            <td>0.2625</td>
+            <td>0.1518</td>
+            <td>0.2300</td>
+            <td>0.2376</td>
+            <td>31.97 ms</td>
+          </tr>
+          <tr>
+            <td><strong>TFIDF</strong></td>
+            <td>0.1882</td>
+            <td>0.0965</td>
+            <td>0.1902</td>
+            <td>0.1257</td>
+            <td>0.2562</td>
+            <td>0.1439</td>
+            <td>0.2283</td>
+            <td>0.2345</td>
+            <td>30.88 ms</td>
+          </tr>
+          <tr>
+            <td><strong>BM25</strong></td>
+            <td>0.2118</td>
+            <td>0.0800</td>
+            <td>0.1647</td>
+            <td>0.1060</td>
+            <td>0.2606</td>
+            <td>0.1351</td>
+            <td>0.2161</td>
+            <td>0.2270</td>
+            <td>92.00 ms</td>
+          </tr>
+          <tr>
+            <td><strong>BM25+BOOST</strong></td>
+            <td>0.2235</td>
+            <td>0.0729</td>
+            <td>0.1520</td>
+            <td>0.0971</td>
+            <td>0.2585</td>
+            <td>0.1325</td>
+            <td>0.2122</td>
+            <td>0.2294</td>
+            <td>98.15 ms</td>
+          </tr>
+          <tr>
+            <td><strong>HYBRID</strong></td>
+            <td>0.2706</td>
+            <td>0.0847</td>
+            <td>0.1676</td>
+            <td>0.1105</td>
+            <td>0.2986</td>
+            <td>0.1614</td>
+            <td>0.2437</td>
+            <td>0.2590</td>
+            <td>95.87 ms</td>
+          </tr>
+          <tr class="highlight-row">
+            <td><strong>SEMANTIC</strong></td>
+            <td>0.2824</td>
+            <td>0.1035</td>
+            <td>0.2088</td>
+            <td>0.1361</td>
+            <td>0.3170</td>
+            <td>0.1811</td>
+            <td>0.2682</td>
+            <td>0.2857</td>
+            <td>58.85 ms</td>
+          </tr>
+          <tr>
+            <td><strong>SEMANTIC_HYBRID</strong></td>
+            <td>0.2706</td>
+            <td>0.0894</td>
+            <td>0.1794</td>
+            <td>0.1172</td>
+            <td>0.3048</td>
+            <td>0.1652</td>
+            <td>0.2531</td>
+            <td>0.2637</td>
+            <td>181.53 ms</td>
+          </tr>
+          <tr class="highlight-row">
+            <td><strong>SEMANTIC_HYBRID_V2</strong></td>
+            <td>0.2706</td>
+            <td>0.0941</td>
+            <td>0.1863</td>
+            <td>0.1228</td>
+            <td>0.3087</td>
+            <td>0.1681</td>
+            <td>0.2594</td>
+            <td>0.2687</td>
+            <td>182.33 ms</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>⚠️ Diagnostic Failure Category Breakdown</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Failure Category</th>
+            <th>Failure Count</th>
+            <th>Distribution</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Semantic Mismatch</strong></td>
+            <td>24</td>
+            <td>
+              <div class="bar-container">
+                <div class="bar-fill" style="width: 38.7%;"></div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Lexical Mismatch</strong></td>
+            <td>17</td>
+            <td>
+              <div class="bar-container">
+                <div class="bar-fill" style="width: 27.4%;"></div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Title Mismatch</strong></td>
+            <td>0</td>
+            <td>
+              <div class="bar-container">
+                <div class="bar-fill" style="width: 0.0%;"></div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Query Ambiguity</strong></td>
+            <td>0</td>
+            <td>
+              <div class="bar-container">
+                <div class="bar-fill" style="width: 0.0%;"></div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Comparison Failure</strong></td>
+            <td>4</td>
+            <td>
+              <div class="bar-container">
+                <div class="bar-fill" style="width: 6.5%;"></div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Insufficient Corpus Coverage</strong></td>
+            <td>4</td>
+            <td>
+              <div class="bar-container">
+                <div class="bar-fill" style="width: 6.5%;"></div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Ranking Weight Issue</strong></td>
+            <td>7</td>
+            <td>
+              <div class="bar-container">
+                <div class="bar-fill" style="width: 11.3%;"></div>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Unknown</strong></td>
+            <td>6</td>
+            <td>
+              <div class="bar-container">
+                <div class="bar-fill" style="width: 9.7%;"></div>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+</body>
+</html>

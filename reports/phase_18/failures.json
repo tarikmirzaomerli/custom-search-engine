@@ -1,0 +1,1775 @@
+{
+  "total_queries_analyzed": 85,
+  "total_failures": 62,
+  "category_counts": {
+    "semantic_mismatch": 24,
+    "lexical_mismatch": 17,
+    "title_mismatch": 0,
+    "query_ambiguity": 0,
+    "comparison_failure": 4,
+    "insufficient_corpus_coverage": 4,
+    "ranking_weight_issue": 7,
+    "unknown": 6
+  },
+  "failures": [
+    {
+      "query_id": "q09",
+      "query": "graph traversal",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        4,
+        37,
+        6,
+        7
+      ],
+      "first_relevant_rank": 3,
+      "top_returned_doc_id": 299,
+      "top_returned_title": "Graph Data Structure Representation",
+      "top_returned_score": 0.8521909401339223,
+      "explanation": {
+        "semantic_similarity": 0.5544,
+        "bm25_score": 3.8305,
+        "tfidf_score": 8.2504,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "graph",
+          "traversal"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (graph, traversal)"
+      },
+      "failure_category": "ranking_weight_issue"
+    },
+    {
+      "query_id": "q12",
+      "query": "acid database transactions",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        20,
+        23
+      ],
+      "first_relevant_rank": 2,
+      "top_returned_doc_id": 166,
+      "top_returned_title": "Database Deadlocks and Detection",
+      "top_returned_score": 0.6947657025246616,
+      "explanation": {
+        "semantic_similarity": 0.4369,
+        "bm25_score": 9.2034,
+        "tfidf_score": 18.0082,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "database",
+          "transactions"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (database, transactions)"
+      },
+      "failure_category": "ranking_weight_issue"
+    },
+    {
+      "query_id": "q22",
+      "query": "greedy algorithms",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        36,
+        4
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": 52,
+      "top_returned_title": "Greedy Choice Property and Algorithm Design",
+      "top_returned_score": 0.9375000000000001,
+      "explanation": {
+        "semantic_similarity": 0.6898,
+        "bm25_score": 10.169,
+        "tfidf_score": 18.653,
+        "title_match": true,
+        "phrase_match": true,
+        "matched_terms": [
+          "greedy",
+          "algorithms"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Exact phrase match \u2022 Query terms (greedy, algorithms)"
+      },
+      "failure_category": "lexical_mismatch"
+    },
+    {
+      "query_id": "q26",
+      "query": "finding an item in an ordered collection",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        64,
+        1,
+        70
+      ],
+      "first_relevant_rank": 4,
+      "top_returned_doc_id": 89,
+      "top_returned_title": "Skip List Probabilistic Search Structure",
+      "top_returned_score": 0.6216054865907858,
+      "explanation": {
+        "semantic_similarity": 0.2695,
+        "bm25_score": 4.3731,
+        "tfidf_score": 5.3241,
+        "title_match": false,
+        "phrase_match": false,
+        "matched_terms": [
+          "ordered"
+        ],
+        "reason": "Query terms (ordered)"
+      },
+      "failure_category": "ranking_weight_issue"
+    },
+    {
+      "query_id": "q27",
+      "query": "communication protocol used for reliable byte streams",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        154,
+        157,
+        142
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": 24,
+      "top_returned_title": "TCP/IP Protocol Suite Architecture",
+      "top_returned_score": 0.7944276512984612,
+      "explanation": {
+        "semantic_similarity": 0.5043,
+        "bm25_score": 13.591,
+        "tfidf_score": 19.4842,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "protocol",
+          "reliable",
+          "byte",
+          "streams"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (protocol, reliable, byte)"
+      },
+      "failure_category": "lexical_mismatch"
+    },
+    {
+      "query_id": "q28",
+      "query": "memory abstraction that allows processes to use more address space",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        272,
+        100,
+        102
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": 17,
+      "top_returned_title": "Virtual Memory and Paging",
+      "top_returned_score": 0.8150000000000002,
+      "explanation": {
+        "semantic_similarity": 0.585,
+        "bm25_score": 11.2597,
+        "tfidf_score": 21.2811,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "memory",
+          "abstraction",
+          "address",
+          "space"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (memory, abstraction, address)"
+      },
+      "failure_category": "lexical_mismatch"
+    },
+    {
+      "query_id": "q29",
+      "query": "mapping domain names to IP addresses",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        267,
+        148,
+        150
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": 25,
+      "top_returned_title": "Domain Name System (DNS) Resolution Process",
+      "top_returned_score": 0.8416666666666668,
+      "explanation": {
+        "semantic_similarity": 0.496,
+        "bm25_score": 16.1671,
+        "tfidf_score": 24.3822,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "domain",
+          "names",
+          "\u0131p",
+          "addresses"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (domain, names, \u0131p)"
+      },
+      "failure_category": "lexical_mismatch"
+    },
+    {
+      "query_id": "q30",
+      "query": "system call to clone a process",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        288,
+        88,
+        278
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": 144,
+      "top_returned_title": "Fork Exec Process Creation in Unix",
+      "top_returned_score": 0.7265191010832637,
+      "explanation": {
+        "semantic_similarity": 0.5099,
+        "bm25_score": 3.9075,
+        "tfidf_score": 10.4747,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "process"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (process)"
+      },
+      "failure_category": "unknown"
+    },
+    {
+      "query_id": "q31",
+      "query": "space efficient probabilistic set membership test",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        117,
+        118,
+        119
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": 90,
+      "top_returned_title": "Bloom Filter Probabilistic Set Membership",
+      "top_returned_score": 0.8733333333333334,
+      "explanation": {
+        "semantic_similarity": 0.5393,
+        "bm25_score": 17.9281,
+        "tfidf_score": 22.393,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "space",
+          "efficient",
+          "probabilistic",
+          "set",
+          "test"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (space, efficient, probabilistic)"
+      },
+      "failure_category": "lexical_mismatch"
+    },
+    {
+      "query_id": "q32",
+      "query": "technique to eliminate redundant subproblem calculations",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        40,
+        28,
+        5
+      ],
+      "first_relevant_rank": 3,
+      "top_returned_doc_id": 51,
+      "top_returned_title": "Backtracking Algorithmic Technique",
+      "top_returned_score": 0.6912431808158686,
+      "explanation": {
+        "semantic_similarity": 0.2828,
+        "bm25_score": 3.937,
+        "tfidf_score": 4.7645,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "technique"
+        ],
+        "reason": "Title match \u2022 Query terms (technique)"
+      },
+      "failure_category": "ranking_weight_issue"
+    },
+    {
+      "query_id": "q33",
+      "query": "self balancing binary search tree with red black nodes",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        64,
+        70,
+        111
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": 12,
+      "top_returned_title": "Red-Black Tree Self-Balancing BST",
+      "top_returned_score": 0.8992063492063493,
+      "explanation": {
+        "semantic_similarity": 0.7791,
+        "bm25_score": 32.0261,
+        "tfidf_score": 57.1066,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "self",
+          "balancing",
+          "binary",
+          "search",
+          "tree",
+          "red",
+          "black"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (self, balancing, binary)"
+      },
+      "failure_category": "semantic_mismatch"
+    },
+    {
+      "query_id": "q34",
+      "query": "protocol for routing packets across autonomous systems",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        256,
+        257,
+        258
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": 188,
+      "top_returned_title": "Border Gateway Protocol (BGP) Routing",
+      "top_returned_score": 0.8690476190476192,
+      "explanation": {
+        "semantic_similarity": 0.4463,
+        "bm25_score": 24.7763,
+        "tfidf_score": 35.4981,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "protocol",
+          "routing",
+          "packets",
+          "across",
+          "autonomous",
+          "systems"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (protocol, routing, packets)"
+      },
+      "failure_category": "lexical_mismatch"
+    },
+    {
+      "query_id": "q35",
+      "query": "hardware component that translates virtual memory addresses",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        275,
+        100,
+        285
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": 284,
+      "top_returned_title": "Memory Management Unit (MMU) Hardware",
+      "top_returned_score": 0.78456340638596,
+      "explanation": {
+        "semantic_similarity": 0.4688,
+        "bm25_score": 25.6437,
+        "tfidf_score": 34.3919,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "hardware",
+          "component",
+          "translates",
+          "virtual",
+          "memory",
+          "addresses"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (hardware, component, translates)"
+      },
+      "failure_category": "lexical_mismatch"
+    },
+    {
+      "query_id": "q36",
+      "query": "data structure for prefix autocomplete search",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        82,
+        125,
+        138
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": 14,
+      "top_returned_title": "Trie Prefix Tree Data Structure",
+      "top_returned_score": 0.8666666666666667,
+      "explanation": {
+        "semantic_similarity": 0.512,
+        "bm25_score": 14.7208,
+        "tfidf_score": 29.453,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "data",
+          "prefix",
+          "autocomplete",
+          "search"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (data, prefix, autocomplete)"
+      },
+      "failure_category": "lexical_mismatch"
+    },
+    {
+      "query_id": "q37",
+      "query": "avoiding race conditions using mutual exclusion locks",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        112,
+        114,
+        260
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": 18,
+      "top_returned_title": "Deadlock and Coffman Conditions",
+      "top_returned_score": 0.8166513807833792,
+      "explanation": {
+        "semantic_similarity": 0.4707,
+        "bm25_score": 13.7319,
+        "tfidf_score": 16.3246,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "conditions",
+          "mutual",
+          "exclusion"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (conditions, mutual, exclusion)"
+      },
+      "failure_category": "lexical_mismatch"
+    },
+    {
+      "query_id": "q38",
+      "query": "guaranteeing transaction atomicity and durability",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        136,
+        221,
+        222
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": null,
+      "top_returned_title": "None",
+      "top_returned_score": 0.0,
+      "explanation": {},
+      "failure_category": "insufficient_corpus_coverage"
+    },
+    {
+      "query_id": "q39",
+      "query": "asynchronous message queues and event stream processing",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        232,
+        233,
+        231
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": null,
+      "top_returned_title": "None",
+      "top_returned_score": 0.0,
+      "explanation": {},
+      "failure_category": "insufficient_corpus_coverage"
+    },
+    {
+      "query_id": "q40",
+      "query": "compiling high level source code into abstract syntax tree",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        264,
+        265,
+        266
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": 245,
+      "top_returned_title": "Abstract Syntax Tree (AST) Compiler Structure",
+      "top_returned_score": 0.8655555555555556,
+      "explanation": {
+        "semantic_similarity": 0.711,
+        "bm25_score": 23.7152,
+        "tfidf_score": 38.7314,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "source",
+          "code",
+          "abstract",
+          "syntax",
+          "tree"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (source, code, abstract)"
+      },
+      "failure_category": "semantic_mismatch"
+    },
+    {
+      "query_id": "q41",
+      "query": "minimum spanning tree kruskal prim algorithm",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        43,
+        44,
+        4
+      ],
+      "first_relevant_rank": 6,
+      "top_returned_doc_id": 40,
+      "top_returned_title": "Prim Minimum Spanning Tree Algorithm",
+      "top_returned_score": 0.894350727736439,
+      "explanation": {
+        "semantic_similarity": 0.7828,
+        "bm25_score": 18.465,
+        "tfidf_score": 32.4179,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "minimum",
+          "spanning",
+          "tree",
+          "prim",
+          "algorithm"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (minimum, spanning, tree)"
+      },
+      "failure_category": "unknown"
+    },
+    {
+      "query_id": "q42",
+      "query": "floyd warshall all pairs shortest path",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        41,
+        42,
+        4
+      ],
+      "first_relevant_rank": 2,
+      "top_returned_doc_id": 38,
+      "top_returned_title": "Floyd-Warshall All-Pairs Shortest Path",
+      "top_returned_score": 0.9666666666666667,
+      "explanation": {
+        "semantic_similarity": 0.8077,
+        "bm25_score": 17.0808,
+        "tfidf_score": 21.2658,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "floyd",
+          "warshall",
+          "pairs",
+          "shortest"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (floyd, warshall, pairs)"
+      },
+      "failure_category": "ranking_weight_issue"
+    },
+    {
+      "query_id": "q43",
+      "query": "kmp knuth morris pratt string searching",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        138,
+        45,
+        46
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": 41,
+      "top_returned_title": "Knuth-Morris-Pratt (KMP) Pattern Matching",
+      "top_returned_score": 0.9166666666666666,
+      "explanation": {
+        "semantic_similarity": 0.7937,
+        "bm25_score": 26.2181,
+        "tfidf_score": 33.0772,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "kmp",
+          "knuth",
+          "morris",
+          "pratt",
+          "string",
+          "searching"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (kmp, knuth, morris)"
+      },
+      "failure_category": "semantic_mismatch"
+    },
+    {
+      "query_id": "q44",
+      "query": "topological sort directed acyclic graph kahn",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        40,
+        50,
+        34
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": 46,
+      "top_returned_title": "Topological Sort Directed Acyclic Graph",
+      "top_returned_score": 0.9333333333333335,
+      "explanation": {
+        "semantic_similarity": 0.7707,
+        "bm25_score": 24.2712,
+        "tfidf_score": 35.8676,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "topological",
+          "sort",
+          "directed",
+          "acyclic",
+          "graph",
+          "kahn"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (topological, sort, directed)"
+      },
+      "failure_category": "semantic_mismatch"
+    },
+    {
+      "query_id": "q45",
+      "query": "huffman coding lossless data compression",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        78,
+        54
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": 50,
+      "top_returned_title": "Huffman Coding Data Compression Algorithm",
+      "top_returned_score": 0.93,
+      "explanation": {
+        "semantic_similarity": 0.8285,
+        "bm25_score": 18.279,
+        "tfidf_score": 29.0781,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "huffman",
+          "coding",
+          "lossless",
+          "data",
+          "compression"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (huffman, coding, lossless)"
+      },
+      "failure_category": "semantic_mismatch"
+    },
+    {
+      "query_id": "q46",
+      "query": "b tree vs b+ tree database index",
+      "query_type": "comparison",
+      "expected_relevant_docs": [
+        112,
+        113,
+        130
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": 22,
+      "top_returned_title": "Database Indexing and B-Tree Indexes",
+      "top_returned_score": 0.6807022476158748,
+      "explanation": {
+        "semantic_similarity": 0.8245,
+        "bm25_score": 11.4802,
+        "tfidf_score": 21.0992,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "b",
+          "database",
+          "index"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (b, database, index)"
+      },
+      "failure_category": "comparison_failure"
+    },
+    {
+      "query_id": "q47",
+      "query": "fenwick tree binary indexed tree prefix sums",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        114,
+        115
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": 88,
+      "top_returned_title": "Fenwick Tree Binary Indexed Tree (BIT)",
+      "top_returned_score": 0.8814285714285715,
+      "explanation": {
+        "semantic_similarity": 0.6769,
+        "bm25_score": 20.0233,
+        "tfidf_score": 27.0271,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "fenwick",
+          "tree",
+          "binary",
+          "prefix",
+          "sums"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (fenwick, tree, binary)"
+      },
+      "failure_category": "lexical_mismatch"
+    },
+    {
+      "query_id": "q48",
+      "query": "disjoint set union find path compression",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        120,
+        43,
+        71
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": 67,
+      "top_returned_title": "Disjoint Set Union (DSU) Union-Find",
+      "top_returned_score": 0.9166666666666666,
+      "explanation": {
+        "semantic_similarity": 0.6007,
+        "bm25_score": 28.6384,
+        "tfidf_score": 58.0415,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "disjoint",
+          "set",
+          "union",
+          "find",
+          "path",
+          "compression"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (disjoint, set, union)"
+      },
+      "failure_category": "lexical_mismatch"
+    },
+    {
+      "query_id": "q49",
+      "query": "skip list probabilistic search layers",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        58,
+        116
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": 89,
+      "top_returned_title": "Skip List Probabilistic Search Structure",
+      "top_returned_score": 0.93,
+      "explanation": {
+        "semantic_similarity": 0.7444,
+        "bm25_score": 21.3863,
+        "tfidf_score": 29.1532,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "skip",
+          "list",
+          "probabilistic",
+          "search",
+          "layers"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (skip, list, probabilistic)"
+      },
+      "failure_category": "semantic_mismatch"
+    },
+    {
+      "query_id": "q50",
+      "query": "hyperloglog count distinct cardinality estimation",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        118,
+        119
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": 92,
+      "top_returned_title": "HyperLogLog Cardinality Estimation",
+      "top_returned_score": 0.8800000000000001,
+      "explanation": {
+        "semantic_similarity": 0.7169,
+        "bm25_score": 19.305,
+        "tfidf_score": 21.5842,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "hyperloglog",
+          "count",
+          "distinct",
+          "cardinality"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (hyperloglog, count, distinct)"
+      },
+      "failure_category": "semantic_mismatch"
+    },
+    {
+      "query_id": "q51",
+      "query": "page replacement algorithms lru fifo clock",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        250,
+        251,
+        100
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": 116,
+      "top_returned_title": "Page Replacement Algorithms (LRU, FIFO, Clock)",
+      "top_returned_score": 0.9166666666666667,
+      "explanation": {
+        "semantic_similarity": 0.8455,
+        "bm25_score": 20.3426,
+        "tfidf_score": 30.8462,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "page",
+          "replacement",
+          "lru",
+          "clock"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (page, replacement, lru)"
+      },
+      "failure_category": "semantic_mismatch"
+    },
+    {
+      "query_id": "q52",
+      "query": "inter process communication shared memory pipes",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        90,
+        252,
+        253
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": 301,
+      "top_returned_title": "Operating Systems",
+      "top_returned_score": 0.8049304939963712,
+      "explanation": {
+        "semantic_similarity": 0.6346,
+        "bm25_score": 17.0121,
+        "tfidf_score": 29.0512,
+        "title_match": false,
+        "phrase_match": false,
+        "matched_terms": [
+          "process",
+          "communication",
+          "shared",
+          "memory",
+          "pipes"
+        ],
+        "reason": "Strong semantic match \u2022 Query terms (process, communication, shared)"
+      },
+      "failure_category": "lexical_mismatch"
+    },
+    {
+      "query_id": "q53",
+      "query": "linux kernel inodes and file system architecture",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        256,
+        246,
+        255
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": null,
+      "top_returned_title": "None",
+      "top_returned_score": 0.0,
+      "explanation": {},
+      "failure_category": "insufficient_corpus_coverage"
+    },
+    {
+      "query_id": "q54",
+      "query": "cgroups and namespaces container isolation",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        273,
+        270,
+        271
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": null,
+      "top_returned_title": "None",
+      "top_returned_score": 0.0,
+      "explanation": {},
+      "failure_category": "insufficient_corpus_coverage"
+    },
+    {
+      "query_id": "q55",
+      "query": "bgp border gateway protocol autonomous systems",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        256,
+        257,
+        144
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": 188,
+      "top_returned_title": "Border Gateway Protocol (BGP) Routing",
+      "top_returned_score": 0.9166666666666666,
+      "explanation": {
+        "semantic_similarity": 0.7583,
+        "bm25_score": 28.3136,
+        "tfidf_score": 35.1846,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "bgp",
+          "border",
+          "gateway",
+          "protocol",
+          "autonomous",
+          "systems"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (bgp, border, gateway)"
+      },
+      "failure_category": "semantic_mismatch"
+    },
+    {
+      "query_id": "q56",
+      "query": "tcp 3-way handshake syn ack connection",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        154,
+        142,
+        254
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": 186,
+      "top_returned_title": "TCP 3-Way Handshake Connection Establishment",
+      "top_returned_score": 0.9166666666666666,
+      "explanation": {
+        "semantic_similarity": 0.7601,
+        "bm25_score": 31.2131,
+        "tfidf_score": 47.6,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "tcp",
+          "3",
+          "way",
+          "handshake",
+          "syn",
+          "ack"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (tcp, 3, way)"
+      },
+      "failure_category": "semantic_mismatch"
+    },
+    {
+      "query_id": "q57",
+      "query": "nat network address translation private public ip",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        248,
+        251
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": 183,
+      "top_returned_title": "Network Address Translation (NAT)",
+      "top_returned_score": 0.9023809523809524,
+      "explanation": {
+        "semantic_similarity": 0.7153,
+        "bm25_score": 29.6047,
+        "tfidf_score": 47.3101,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "nat",
+          "network",
+          "address",
+          "translation",
+          "private",
+          "public"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (nat, network, address)"
+      },
+      "failure_category": "semantic_mismatch"
+    },
+    {
+      "query_id": "q58",
+      "query": "dhcp dynamic host configuration dora handshake",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        250,
+        148
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": 182,
+      "top_returned_title": "Dynamic Host Configuration Protocol (DHCP)",
+      "top_returned_score": 0.8666666666666667,
+      "explanation": {
+        "semantic_similarity": 0.7312,
+        "bm25_score": 20.7414,
+        "tfidf_score": 22.7474,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "dhcp",
+          "configuration",
+          "dora",
+          "handshake"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (dhcp, configuration, dora)"
+      },
+      "failure_category": "semantic_mismatch"
+    },
+    {
+      "query_id": "q59",
+      "query": "http/2 multiplexing vs http/3 quic protocol",
+      "query_type": "comparison",
+      "expected_relevant_docs": [
+        144,
+        180,
+        252
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": 184,
+      "top_returned_title": "HTTP Protocol Evolution (HTTP/1.1 HTTP/2 HTTP/3)",
+      "top_returned_score": 0.7833333333333334,
+      "explanation": {
+        "semantic_similarity": 0.7035,
+        "bm25_score": 18.9272,
+        "tfidf_score": 31.163,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "http",
+          "2",
+          "multiplexing",
+          "3",
+          "protocol"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (http, 2, multiplexing)"
+      },
+      "failure_category": "comparison_failure"
+    },
+    {
+      "query_id": "q60",
+      "query": "reverse proxy nginx load balancing ssl termination",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        273,
+        180,
+        262
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": 205,
+      "top_returned_title": "Reverse Proxy Nginx Architecture",
+      "top_returned_score": 0.8928571428571429,
+      "explanation": {
+        "semantic_similarity": 0.4917,
+        "bm25_score": 37.9352,
+        "tfidf_score": 50.1903,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "reverse",
+          "proxy",
+          "nginx",
+          "load",
+          "balancing",
+          "ssl",
+          "termination"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (reverse, proxy, nginx)"
+      },
+      "failure_category": "lexical_mismatch"
+    },
+    {
+      "query_id": "q61",
+      "query": "sql query optimizer execution plan join algorithms",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        216,
+        130,
+        118
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": 147,
+      "top_returned_title": "SQL Query Optimization and Execution Plans",
+      "top_returned_score": 0.9071428571428571,
+      "explanation": {
+        "semantic_similarity": 0.7383,
+        "bm25_score": 31.6615,
+        "tfidf_score": 44.3574,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "sql",
+          "query",
+          "optimizer",
+          "execution",
+          "plan",
+          "join",
+          "algorithms"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (sql, query, optimizer)"
+      },
+      "failure_category": "semantic_mismatch"
+    },
+    {
+      "query_id": "q62",
+      "query": "database normalization 1nf 2nf 3nf bcnf",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        217,
+        218,
+        118
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": 148,
+      "top_returned_title": "Database Normalization First Second Third Normal Forms",
+      "top_returned_score": 0.8733333333333334,
+      "explanation": {
+        "semantic_similarity": 0.7148,
+        "bm25_score": 25.4398,
+        "tfidf_score": 31.093,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "database",
+          "normalization",
+          "1nf",
+          "2nf",
+          "3nf"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (database, normalization, 1nf)"
+      },
+      "failure_category": "semantic_mismatch"
+    },
+    {
+      "query_id": "q63",
+      "query": "multi-version concurrency control mvcc postgresql",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        136,
+        220,
+        221
+      ],
+      "first_relevant_rank": 10,
+      "top_returned_doc_id": 152,
+      "top_returned_title": "Multi-Version Concurrency Control (MVCC)",
+      "top_returned_score": 0.9500000000000001,
+      "explanation": {
+        "semantic_similarity": 0.6637,
+        "bm25_score": 18.8378,
+        "tfidf_score": 23.7565,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "multi",
+          "version",
+          "concurrency",
+          "control",
+          "mvcc"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (multi, version, concurrency)"
+      },
+      "failure_category": "unknown"
+    },
+    {
+      "query_id": "q64",
+      "query": "write ahead logging wal crash recovery durability",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        136,
+        222
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": 153,
+      "top_returned_title": "Write-Ahead Logging (WAL) Recovery Protocol",
+      "top_returned_score": 0.9014285714285715,
+      "explanation": {
+        "semantic_similarity": 0.7746,
+        "bm25_score": 26.4734,
+        "tfidf_score": 32.636,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "write",
+          "ahead",
+          "logging",
+          "wal",
+          "durability"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (write, ahead, logging)"
+      },
+      "failure_category": "semantic_mismatch"
+    },
+    {
+      "query_id": "q65",
+      "query": "cap theorem consistency availability partition tolerance",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        225,
+        226,
+        124
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": 156,
+      "top_returned_title": "CAP Theorem Distributed Data Systems",
+      "top_returned_score": 0.8833333333333334,
+      "explanation": {
+        "semantic_similarity": 0.7134,
+        "bm25_score": 30.1382,
+        "tfidf_score": 37.9088,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "cap",
+          "theorem",
+          "consistency",
+          "availability",
+          "partition",
+          "tolerance"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (cap, theorem, consistency)"
+      },
+      "failure_category": "semantic_mismatch"
+    },
+    {
+      "query_id": "q66",
+      "query": "design patterns gang of four creational structural behavioral",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        280,
+        278,
+        279
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": 210,
+      "top_returned_title": "Design Patterns Gang of Four (GoF) Categories",
+      "top_returned_score": 0.8946428571428572,
+      "explanation": {
+        "semantic_similarity": 0.6631,
+        "bm25_score": 38.2102,
+        "tfidf_score": 44.806,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "design",
+          "patterns",
+          "gang",
+          "four",
+          "creational",
+          "structural",
+          "behavioral"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (design, patterns, gang)"
+      },
+      "failure_category": "lexical_mismatch"
+    },
+    {
+      "query_id": "q67",
+      "query": "observer pattern pub sub event listener",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        281,
+        231
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": 213,
+      "top_returned_title": "Observer Design Pattern Event Publisher",
+      "top_returned_score": 0.8996615705528939,
+      "explanation": {
+        "semantic_similarity": 0.5825,
+        "bm25_score": 12.9982,
+        "tfidf_score": 14.2452,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "observer",
+          "pattern",
+          "event"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (observer, pattern, event)"
+      },
+      "failure_category": "lexical_mismatch"
+    },
+    {
+      "query_id": "q68",
+      "query": "cqrs command query responsibility segregation event sourcing",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        232,
+        233,
+        192
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": 218,
+      "top_returned_title": "CQRS Command Query Responsibility Segregation",
+      "top_returned_score": 0.9214285714285715,
+      "explanation": {
+        "semantic_similarity": 0.7807,
+        "bm25_score": 25.1241,
+        "tfidf_score": 27.4837,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "cqrs",
+          "command",
+          "query",
+          "responsibility",
+          "segregation"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (cqrs, command, query)"
+      },
+      "failure_category": "semantic_mismatch"
+    },
+    {
+      "query_id": "q69",
+      "query": "circuit breaker pattern microservices resilience",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        192,
+        235
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": 221,
+      "top_returned_title": "Circuit Breaker Pattern Fault Tolerance",
+      "top_returned_score": 0.9100000000000001,
+      "explanation": {
+        "semantic_similarity": 0.676,
+        "bm25_score": 15.2845,
+        "tfidf_score": 20.4448,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "circuit",
+          "breaker",
+          "pattern"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (circuit, breaker, pattern)"
+      },
+      "failure_category": "lexical_mismatch"
+    },
+    {
+      "query_id": "q70",
+      "query": "kubernetes container orchestration pods deployments",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        196,
+        245,
+        246
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": 232,
+      "top_returned_title": "Kubernetes Container Orchestration Platform",
+      "top_returned_score": 0.8433333333333335,
+      "explanation": {
+        "semantic_similarity": 0.7718,
+        "bm25_score": 17.955,
+        "tfidf_score": 18.0518,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "kubernetes",
+          "pods",
+          "deployments"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (kubernetes, pods, deployments)"
+      },
+      "failure_category": "semantic_mismatch"
+    },
+    {
+      "query_id": "q71",
+      "query": "compilers lexer parser code generation pipeline",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        264,
+        265,
+        266
+      ],
+      "first_relevant_rank": 9,
+      "top_returned_doc_id": 244,
+      "top_returned_title": "Compiler Pipeline Lexing Parsing Code Generation",
+      "top_returned_score": 0.8916666666666667,
+      "explanation": {
+        "semantic_similarity": 0.7341,
+        "bm25_score": 20.7316,
+        "tfidf_score": 29.9917,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "compilers",
+          "code",
+          "generation",
+          "pipeline"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (compilers, code, generation)"
+      },
+      "failure_category": "unknown"
+    },
+    {
+      "query_id": "q72",
+      "query": "rust ownership borrow checker memory safety",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        172,
+        270
+      ],
+      "first_relevant_rank": 3,
+      "top_returned_doc_id": 250,
+      "top_returned_title": "Rust Ownership and Borrow Checker System",
+      "top_returned_score": 0.9166666666666666,
+      "explanation": {
+        "semantic_similarity": 0.8053,
+        "bm25_score": 24.5981,
+        "tfidf_score": 29.2305,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "rust",
+          "ownership",
+          "borrow",
+          "checker",
+          "memory",
+          "safety"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (rust, ownership, borrow)"
+      },
+      "failure_category": "ranking_weight_issue"
+    },
+    {
+      "query_id": "q73",
+      "query": "python global interpreter lock gil cpython",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        272,
+        90
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": 252,
+      "top_returned_title": "Python Global Interpreter Lock (GIL)",
+      "top_returned_score": 0.8916666666666667,
+      "explanation": {
+        "semantic_similarity": 0.7613,
+        "bm25_score": 17.6314,
+        "tfidf_score": 19.9905,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "python",
+          "global",
+          "lock",
+          "cpython"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (python, global, lock)"
+      },
+      "failure_category": "semantic_mismatch"
+    },
+    {
+      "query_id": "q74",
+      "query": "javascript event loop microtask macrotask queue",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        274,
+        34
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": 254,
+      "top_returned_title": "JavaScript Event Loop and Asynchronous Execution",
+      "top_returned_score": 0.9,
+      "explanation": {
+        "semantic_similarity": 0.6706,
+        "bm25_score": 28.0675,
+        "tfidf_score": 35.0103,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "javascript",
+          "event",
+          "loop",
+          "microtask",
+          "macrotask",
+          "queue"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (javascript, event, loop)"
+      },
+      "failure_category": "lexical_mismatch"
+    },
+    {
+      "query_id": "q75",
+      "query": "go goroutines and channels csp concurrency",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        90,
+        275
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": 255,
+      "top_returned_title": "Go Coroutines (Goroutines) and Channels",
+      "top_returned_score": 0.8933333333333334,
+      "explanation": {
+        "semantic_similarity": 0.7624,
+        "bm25_score": 28.7211,
+        "tfidf_score": 39.1252,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "go",
+          "goroutines",
+          "channels",
+          "csp",
+          "concurrency"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (go, goroutines, channels)"
+      },
+      "failure_category": "semantic_mismatch"
+    },
+    {
+      "query_id": "q76",
+      "query": "risc vs cisc instruction set architecture isa",
+      "query_type": "comparison",
+      "expected_relevant_docs": [
+        276,
+        277
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": 272,
+      "top_returned_title": "Instruction Set Architecture (ISA) RISC vs CISC",
+      "top_returned_score": 0.7785714285714286,
+      "explanation": {
+        "semantic_similarity": 0.9319,
+        "bm25_score": 8.3693,
+        "tfidf_score": 16.9496,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "set",
+          "architecture"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (set, architecture)"
+      },
+      "failure_category": "comparison_failure"
+    },
+    {
+      "query_id": "q77",
+      "query": "cpu 5 stage pipeline hazards instruction fetch decode",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        278,
+        279
+      ],
+      "first_relevant_rank": 9,
+      "top_returned_doc_id": 273,
+      "top_returned_title": "CPU Pipeline Stages and Instruction Execution",
+      "top_returned_score": 0.8672348464890542,
+      "explanation": {
+        "semantic_similarity": 0.6255,
+        "bm25_score": 27.9187,
+        "tfidf_score": 32.0963,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "cpu",
+          "5",
+          "stage",
+          "pipeline",
+          "fetch",
+          "decode"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (cpu, 5, stage)"
+      },
+      "failure_category": "unknown"
+    },
+    {
+      "query_id": "q78",
+      "query": "l1 l2 l3 cpu cache hierarchy latencies",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        281,
+        282
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": 276,
+      "top_returned_title": "CPU Cache Hierarchy L1 L2 L3 Caches",
+      "top_returned_score": 0.9357142857142858,
+      "explanation": {
+        "semantic_similarity": 0.7807,
+        "bm25_score": 27.8464,
+        "tfidf_score": 53.7301,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "l1",
+          "l2",
+          "l3",
+          "cpu",
+          "cache",
+          "hierarchy"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (l1, l2, l3)"
+      },
+      "failure_category": "semantic_mismatch"
+    },
+    {
+      "query_id": "q79",
+      "query": "mesi protocol cache coherence bus snooping",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        281,
+        282
+      ],
+      "first_relevant_rank": 6,
+      "top_returned_doc_id": 277,
+      "top_returned_title": "Cache Coherence MESI Protocol",
+      "top_returned_score": 0.8933333333333334,
+      "explanation": {
+        "semantic_similarity": 0.8231,
+        "bm25_score": 23.0169,
+        "tfidf_score": 29.8403,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "protocol",
+          "cache",
+          "coherence",
+          "bus",
+          "snooping"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (protocol, cache, coherence)"
+      },
+      "failure_category": "unknown"
+    },
+    {
+      "query_id": "q81",
+      "query": "simd single instruction multiple data avx vector processing",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        284,
+        285
+      ],
+      "first_relevant_rank": 3,
+      "top_returned_doc_id": 279,
+      "top_returned_title": "SIMD Vector Processing Single Instruction Multiple Data",
+      "top_returned_score": 0.9089285714285715,
+      "explanation": {
+        "semantic_similarity": 0.8334,
+        "bm25_score": 28.9761,
+        "tfidf_score": 44.7364,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "single",
+          "instruction",
+          "multiple",
+          "data",
+          "avx",
+          "vector",
+          "processing"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (single, instruction, multiple)"
+      },
+      "failure_category": "ranking_weight_issue"
+    },
+    {
+      "query_id": "q82",
+      "query": "numa non uniform memory access architecture",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        100,
+        287
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": 282,
+      "top_returned_title": "Non-Uniform Memory Access (NUMA) Architecture",
+      "top_returned_score": 0.9166666666666667,
+      "explanation": {
+        "semantic_similarity": 0.8283,
+        "bm25_score": 18.572,
+        "tfidf_score": 36.1908,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "numa",
+          "memory",
+          "access",
+          "architecture"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (numa, memory, access)"
+      },
+      "failure_category": "semantic_mismatch"
+    },
+    {
+      "query_id": "q83",
+      "query": "speculative execution spectre meltdown side channel",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        280,
+        292
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": 287,
+      "top_returned_title": "Speculative Execution and Side-Channel Vulnerabilities",
+      "top_returned_score": 0.9166666666666666,
+      "explanation": {
+        "semantic_similarity": 0.7733,
+        "bm25_score": 33.0923,
+        "tfidf_score": 41.9882,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "speculative",
+          "execution",
+          "spectre",
+          "meltdown",
+          "side",
+          "channel"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (speculative, execution, spectre)"
+      },
+      "failure_category": "semantic_mismatch"
+    },
+    {
+      "query_id": "q84",
+      "query": "fpga vs asic hardware accelerator tpu",
+      "query_type": "comparison",
+      "expected_relevant_docs": [
+        294,
+        295
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": 289,
+      "top_returned_title": "Field Programmable Gate Array (FPGA) Hardware",
+      "top_returned_score": 0.7527355316229315,
+      "explanation": {
+        "semantic_similarity": 0.4459,
+        "bm25_score": 9.6572,
+        "tfidf_score": 9.9551,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "fpga",
+          "hardware"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (fpga, hardware)"
+      },
+      "failure_category": "comparison_failure"
+    },
+    {
+      "query_id": "q85",
+      "query": "raft consensus algorithm leader election log replication",
+      "query_type": "conceptual",
+      "expected_relevant_docs": [
+        136,
+        246
+      ],
+      "first_relevant_rank": null,
+      "top_returned_doc_id": 177,
+      "top_returned_title": "Distributed Consensus Raft Algorithm",
+      "top_returned_score": 0.8928571428571429,
+      "explanation": {
+        "semantic_similarity": 0.7124,
+        "bm25_score": 34.8744,
+        "tfidf_score": 41.8139,
+        "title_match": true,
+        "phrase_match": false,
+        "matched_terms": [
+          "raft",
+          "consensus",
+          "algorithm",
+          "leader",
+          "election",
+          "log",
+          "replication"
+        ],
+        "reason": "Strong semantic match \u2022 Title match \u2022 Query terms (raft, consensus, algorithm)"
+      },
+      "failure_category": "semantic_mismatch"
+    }
+  ]
+}

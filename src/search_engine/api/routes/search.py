@@ -23,6 +23,10 @@ ALLOWED_RANKERS = {
     "semantic_hybrid": "semantic_hybrid",
     "semantic-hybrid": "semantic_hybrid",
     "semantic hybrid": "semantic_hybrid",
+    "semantic_hybrid_v2": "semantic_hybrid_v2",
+    "semantic-hybrid-v2": "semantic_hybrid_v2",
+    "semantic hybrid v2": "semantic_hybrid_v2",
+    "semantic_v2": "semantic_hybrid_v2",
 }
 
 
