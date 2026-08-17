@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { fetchHealth, search } from '../api/searchApi';
 import type { Ranker, SearchResponse } from '../types/search';
 
-const HISTORY_KEY = 'cse_search_history';
+const HISTORY_KEY = 'tarik_search_history';
 const MAX_HISTORY = 5;
 
 export function useSearch() {
@@ -74,13 +74,35 @@ export function useSearch() {
   // Sync URL query state
   const syncUrlState = (q: string, r: Ranker, k: number) => {
     if (typeof window === 'undefined') return;
-    const params = new URLSearchParams();
-    if (q.trim()) params.set('q', q.trim());
+    const params = new URLSearchParams(window.location.search);
+    if (q.trim()) {
+      params.set('q', q.trim());
+    } else {
+      params.delete('q');
+    }
     params.set('ranker', r);
     params.set('top_k', k.toString());
-    const newUrl = `${window.location.pathname}?${params.toString()}`;
+    const newSearch = params.toString();
+    const newUrl = newSearch ? `${window.location.pathname}?${newSearch}` : window.location.pathname;
     window.history.pushState({ path: newUrl }, '', newUrl);
   };
+
+  // Central clear search function
+  const clearSearch = useCallback(() => {
+    setQuery('');
+    setSearchResponse(null);
+    setHasSearched(false);
+    setError(null);
+    setLoading(false);
+
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      params.delete('q');
+      const newSearch = params.toString();
+      const newUrl = newSearch ? `${window.location.pathname}?${newSearch}` : window.location.pathname;
+      window.history.pushState({ path: newUrl }, '', newUrl);
+    }
+  }, []);
 
   // Main execute search function
   const executeSearch = useCallback(
@@ -90,7 +112,10 @@ export function useSearch() {
       const targetTopK = selectedTopK !== undefined ? selectedTopK : topK;
 
       const cleanQuery = targetQuery.trim();
-      if (!cleanQuery) return;
+      if (!cleanQuery) {
+        clearSearch();
+        return;
+      }
 
       setLoading(true);
       setError(null);
@@ -117,7 +142,7 @@ export function useSearch() {
         setLoading(false);
       }
     },
-    [query, ranker, topK, saveToHistory]
+    [query, ranker, topK, saveToHistory, clearSearch]
   );
 
   const setRanker = (newRanker: Ranker) => {
@@ -166,6 +191,7 @@ export function useSearch() {
   return {
     query,
     setQuery,
+    clearSearch,
     ranker,
     setRanker,
     topK,

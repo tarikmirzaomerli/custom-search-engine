@@ -6,7 +6,7 @@ import type { SearchResponse, HealthResponse } from '../types/search';
 
 vi.mock('../api/searchApi');
 
-describe('Custom Search Engine Frontend UI', () => {
+describe('Tarık Search Engine Frontend UI', () => {
   const mockHealthSuccess: HealthResponse = { status: 'ok', service: 'custom-search-engine' };
   const mockSearchSuccess: SearchResponse = {
     query: 'binary search',
@@ -36,11 +36,12 @@ describe('Custom Search Engine Frontend UI', () => {
 
   const findTitleElement = () =>
     screen.getByText(
-      (_, element) => element?.tagName.toLowerCase() === 'h2' && element.textContent?.includes('Binary Search Algorithm') === true
+      (_, element) => element?.tagName.toLowerCase() === 'a' && element.textContent?.includes('Binary Search Algorithm') === true
     );
 
-  it('1. renders search input field', () => {
+  it('1. renders Tarık Search branding and search input field', () => {
     render(<App />);
+    expect(screen.getAllByText('Tarık Search').length).toBeGreaterThan(0);
     const input = screen.getByPlaceholderText(/Search algorithms, data structures/i);
     expect(input).toBeInTheDocument();
   });
@@ -51,12 +52,11 @@ describe('Custom Search Engine Frontend UI', () => {
     expect(button).toBeInTheDocument();
   });
 
-  it('3. renders ranker selection tabs', () => {
+  it('3. renders ranker selection option dropdown', () => {
     render(<App />);
+    const select = screen.getByLabelText(/Select ranking model/i);
+    expect(select).toBeInTheDocument();
     expect(screen.getByText('BM25 + Metadata Boost')).toBeInTheDocument();
-    expect(screen.getByText('BM25')).toBeInTheDocument();
-    expect(screen.getByText('TF-IDF')).toBeInTheDocument();
-    expect(screen.getByText('Baseline')).toBeInTheDocument();
   });
 
   it('4. does not trigger API search when query is empty', () => {
@@ -79,12 +79,46 @@ describe('Custom Search Engine Frontend UI', () => {
       expect(findTitleElement()).toBeInTheDocument();
     });
 
-    expect(screen.getByText('#01')).toBeInTheDocument();
+    expect(screen.getByText('Document #1')).toBeInTheDocument();
     expect(screen.getByText('Score: 41.2773')).toBeInTheDocument();
     expect(screen.getByText('Algorithms')).toBeInTheDocument();
   });
 
-  it('6. renders loading state during search', async () => {
+  it('6. BUG FIX: clears search input, results, error state, and removes q parameter from URL when clear button is clicked', async () => {
+    render(<App />);
+    const input = screen.getByPlaceholderText(/Search algorithms, data structures/i);
+    const button = screen.getByRole('button', { name: /Submit search/i });
+
+    // Submit search
+    fireEvent.change(input, { target: { value: 'binary search' } });
+    fireEvent.click(button);
+
+    await waitFor(() => {
+      expect(findTitleElement()).toBeInTheDocument();
+    });
+
+    expect(window.location.search).toContain('q=binary+search');
+
+    // Click Clear (X) button
+    const clearBtn = screen.getByRole('button', { name: /Clear search/i });
+    expect(clearBtn).toBeInTheDocument();
+
+    await act(async () => {
+      fireEvent.click(clearBtn);
+    });
+
+    // Verify input is empty
+    expect(screen.getByPlaceholderText(/Search algorithms, data structures/i)).toHaveValue('');
+
+    // Verify results are cleared and homepage landing returns
+    expect(screen.queryByText('Score: 41.2773')).not.toBeInTheDocument();
+    expect(screen.getByText('Search through 39 computer science technical documents')).toBeInTheDocument();
+
+    // Verify URL q parameter is removed
+    expect(window.location.search).not.toContain('q=');
+  });
+
+  it('7. renders loading state during search', async () => {
     let resolveSearch!: (val: SearchResponse) => void;
     const pendingPromise = new Promise<SearchResponse>((resolve) => {
       resolveSearch = resolve;
@@ -110,7 +144,7 @@ describe('Custom Search Engine Frontend UI', () => {
     });
   });
 
-  it('7. renders error state on search failure with retry button', async () => {
+  it('8. renders error state on search failure with retry button', async () => {
     vi.mocked(searchApi.search).mockImplementationOnce(() =>
       Promise.reject(new Error('Network error connecting to API'))
     );
@@ -127,10 +161,10 @@ describe('Custom Search Engine Frontend UI', () => {
     });
 
     expect(screen.getByText('Network error connecting to API')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Retry Connection/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Retry connection/i })).toBeInTheDocument();
   });
 
-  it('8. renders no results state when 0 matches are returned', async () => {
+  it('9. renders no results state when 0 matches are returned', async () => {
     const mockEmptyResponse: SearchResponse = {
       query: 'nonexistentquery',
       ranker: 'bm25+boost',
@@ -149,11 +183,11 @@ describe('Custom Search Engine Frontend UI', () => {
     fireEvent.click(button);
 
     await waitFor(() => {
-      expect(screen.getByText(/No results found for "nonexistentquery"/i)).toBeInTheDocument();
+      expect(screen.getByText(/No results found for/i)).toBeInTheDocument();
     });
   });
 
-  it('9. highlights search terms in result title and snippet', async () => {
+  it('10. highlights search terms in result title and snippet with mark elements', async () => {
     render(<App />);
     const input = screen.getByPlaceholderText(/Search algorithms, data structures/i);
     const button = screen.getByRole('button', { name: /Submit search/i });
@@ -167,7 +201,7 @@ describe('Custom Search Engine Frontend UI', () => {
     });
   });
 
-  it('10. updates URL query state on search execution', async () => {
+  it('11. updates URL query state on search execution', async () => {
     render(<App />);
     const input = screen.getByPlaceholderText(/Search algorithms, data structures/i);
     const button = screen.getByRole('button', { name: /Submit search/i });

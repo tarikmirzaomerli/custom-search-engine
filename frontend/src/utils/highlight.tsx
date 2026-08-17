@@ -19,7 +19,7 @@ export function highlightQueryTerms(text: string, query: string): React.ReactNod
 
   // Escape special regex characters in terms
   const escapedTerms = terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-  // Regex pattern matching any of the query terms (word boundary preferred if alphanumeric)
+  // Regex pattern matching any of the query terms
   const pattern = new RegExp(`(${escapedTerms.join('|')})`, 'gi');
 
   const parts = text.split(pattern);

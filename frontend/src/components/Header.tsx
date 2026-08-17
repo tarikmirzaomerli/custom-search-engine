@@ -1,31 +1,35 @@
 import React from 'react';
-import { Database, Activity } from 'lucide-react';
 
 interface HeaderProps {
   healthStatus: 'online' | 'offline' | 'checking';
+  onGoHome?: () => void;
+  isCompact?: boolean;
+  children?: React.ReactNode;
 }
 
-export const Header: React.FC<HeaderProps> = ({ healthStatus }) => {
+export const Header: React.FC<HeaderProps> = ({
+  healthStatus,
+  onGoHome,
+  isCompact = false,
+  children,
+}) => {
   return (
-    <header className="app-header">
-      <div className="header-container">
-        <div className="header-brand">
-          <div className="logo-icon">
-            <Database size={24} className="icon-purple" />
-          </div>
-          <div>
-            <h1 className="header-title">CUSTOM SEARCH ENGINE</h1>
-            <p className="header-subtitle">Search through 39 computer science documents</p>
-          </div>
+    <header className={`tarik-header ${isCompact ? 'compact' : ''}`}>
+      <div className="header-inner">
+        <div className="header-brand-group">
+          <button type="button" className="logo-btn" onClick={onGoHome} title="Go to Tarık Search Homepage">
+            <span className="brand-name">Tarık Search</span>
+          </button>
         </div>
 
-        <div className={`health-indicator status-${healthStatus}`} aria-live="polite">
-          <Activity size={14} />
+        {children && <div className="header-search-slot">{children}</div>}
+
+        <div className={`health-status-dot status-${healthStatus}`} title={`Search API Status: ${healthStatus}`}>
           <span className="dot" />
-          <span className="health-text">
-            {healthStatus === 'online' && 'Search API Online'}
-            {healthStatus === 'offline' && 'Search API Offline'}
-            {healthStatus === 'checking' && 'Checking API...'}
+          <span className="status-text">
+            {healthStatus === 'online' && 'API Online'}
+            {healthStatus === 'offline' && 'API Offline'}
+            {healthStatus === 'checking' && 'Checking...'}
           </span>
         </div>
       </div>

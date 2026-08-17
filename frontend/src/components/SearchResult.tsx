@@ -1,7 +1,6 @@
 import React from 'react';
 import type { SearchResult as SearchResultType } from '../types/search';
 import { highlightQueryTerms } from '../utils/highlight';
-import { FileText, Tag, Award } from 'lucide-react';
 
 interface SearchResultItemProps {
   result: SearchResultType;
@@ -9,33 +8,28 @@ interface SearchResultItemProps {
 }
 
 export const SearchResultItem: React.FC<SearchResultItemProps> = ({ result, query }) => {
-  const formattedRank = result.rank < 10 ? `0${result.rank}` : `${result.rank}`;
-
   return (
-    <article className="result-card">
-      <div className="result-card-header">
-        <div className="rank-badge">#{formattedRank}</div>
-        <div className="result-title-group">
-          <h2 className="result-title">
-            <FileText size={18} className="result-icon" />
+    <article className="search-result-entry">
+      <div className="entry-header">
+        <h2 className="entry-title">
+          <a href={`#doc-${result.doc_id}`} onClick={(e) => e.preventDefault()}>
             {highlightQueryTerms(result.title, query)}
-          </h2>
-        </div>
-        <div className="result-score-badge" title="Raw relevance score from Search Engine ranker">
-          <Award size={13} />
-          <span>Score: {result.score.toFixed(4)}</span>
+          </a>
+        </h2>
+        <div className="entry-meta">
+          <span className="entry-category">{result.category}</span>
+          <span className="entry-dot">•</span>
+          <span className="entry-doc-id">Document #{result.doc_id}</span>
         </div>
       </div>
 
-      <div className="result-meta">
-        <span className="category-tag">
-          <Tag size={12} />
-          {result.category}
+      <p className="entry-snippet">{highlightQueryTerms(result.snippet, query)}</p>
+
+      <div className="entry-footer">
+        <span className="entry-score" title="Raw relevance score from Search Engine">
+          Score: {result.score.toFixed(4)}
         </span>
-        <span className="doc-id-tag">Doc #{result.doc_id}</span>
       </div>
-
-      <p className="result-snippet">{highlightQueryTerms(result.snippet, query)}</p>
     </article>
   );
 };
@@ -47,7 +41,7 @@ interface SearchResultsProps {
 
 export const SearchResults: React.FC<SearchResultsProps> = ({ results, query }) => {
   return (
-    <div className="results-list" role="feed" aria-label="Search results list">
+    <div className="search-results-list" role="feed" aria-label="Search results list">
       {results.map((res) => (
         <SearchResultItem key={res.doc_id} result={res} query={query} />
       ))}
