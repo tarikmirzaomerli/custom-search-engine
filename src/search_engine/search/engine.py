@@ -20,6 +20,8 @@ from search_engine.search.semantic_ranker import SemanticHybridRanker, SemanticR
 from search_engine.search.semantic_ranker_v2 import SemanticHybridRankerV2
 from search_engine.search.snippet import SnippetGenerator
 from search_engine.search.suggestions import SuggestionEngine
+from search_engine.search.profiler import SearchPipelineProfiler
+from search_engine.search.result_cache import SearchResultCache
 from search_engine.semantic.retriever import SemanticRetriever
 from search_engine.semantic.store import VectorStore
 from search_engine.storage.document_store import DocumentStore
@@ -95,6 +97,9 @@ class SearchEngine:
         self.bm25_ranker = BM25Ranker()
         self.tfidf_ranker = TFIDFRanker()
 
+        # Initialize Phase 19 Caching & Profiling Modules
+        self.result_cache: SearchResultCache = SearchResultCache(max_size=256, enabled=True)
+
     def _is_boolean_or_phrase_query(self, query_text: str) -> bool:
         """Determines if query text contains Boolean operators, parentheses, or phrase quotes."""
         tokens = query_text.upper().split()
@@ -160,23 +165,55 @@ class SearchEngine:
         ranker: Optional[Union[str, RankingStrategy]] = None,
         enable_field_boosting: bool = False,
         field_booster: Optional[FieldBooster] = None,
+        candidate_k: Optional[int] = None,
+        use_cache: bool = True,
+        return_latency_breakdown: bool = False,
     ) -> List[SearchResult]:
         """
-        Main search API. Executes search, applies ranking, and attaches result explanations.
+        Main search API. Executes search, applies ranking, profiling, caching, and attaches result explanations.
         """
         if not query_text or not isinstance(query_text, str) or not query_text.strip():
             return []
 
-        # Apply query normalization
+        profiler = SearchPipelineProfiler()
+
+        # 1. Query Normalization Stage
+        profiler.start_stage("normalization_ms")
         normalized_query = QueryNormalizer.normalize(query_text)
+        profiler.stop_stage("normalization_ms")
 
-        # Check if ranker name contains '+boost' suffix
-        boost_enabled = enable_field_boosting
+        # 2. Check Search Result Cache
         ranker_input = ranker
-
+        boost_enabled = enable_field_boosting
         if isinstance(ranker_input, str) and ranker_input.lower().endswith("+boost"):
             boost_enabled = True
             ranker_input = ranker_input[:-6].strip()
+
+        ranker_str = str(ranker_input) if ranker_input else "baseline"
+        cand_k_val = candidate_k if candidate_k is not None else len(self.doc_store)
+        corpus_fp = SearchResultCache.compute_corpus_fingerprint(self.doc_store)
+
+        if use_cache and self.result_cache and self.result_cache.enabled:
+            cached_res = self.result_cache.get(
+                normalized_query=normalized_query,
+                ranker_name=ranker_str,
+                top_k=top_k,
+                candidate_k=cand_k_val,
+                corpus_fingerprint=corpus_fp,
+                boost_enabled=boost_enabled,
+            )
+            if cached_res is not None:
+                profiler.stop_total()
+                return cached_res["results"]
+
+        # 3. Query Analysis & Expansion Stages
+        profiler.start_stage("query_analysis_ms")
+        analysis = self.query_analyzer.analyze(query_text)
+        profiler.stop_stage("query_analysis_ms")
+
+        profiler.start_stage("query_expansion_ms")
+        _ = self.query_expander.expand(analysis)
+        profiler.stop_stage("query_expansion_ms")
 
         active_ranker = (
             RankerFactory.get_ranker(ranker_input) if ranker_input is not None else self.default_ranker
@@ -186,30 +223,93 @@ class SearchEngine:
         if boost_enabled and active_booster is None:
             active_booster = FieldBooster()
 
-        ranker_str = str(ranker_input) if ranker_input else "baseline"
-
         # Pure Semantic Search Execution Path
         if isinstance(active_ranker, SemanticRanker) or (
             isinstance(ranker_input, str) and ranker_input.lower().strip() == "semantic"
         ):
+            profiler.start_stage("retrieval_ms")
+            profiler.start_stage("ranking_ms")
             results = self._search_semantic(query_text, top_k=top_k, field_booster=active_booster)
-            return self._attach_explanations(results, query_text, ranker_str)
+            profiler.stop_stage("retrieval_ms")
+            profiler.stop_stage("ranking_ms")
+
+            profiler.start_stage("explanation_ms")
+            results = self._attach_explanations(results, query_text, ranker_str)
+            profiler.stop_stage("explanation_ms")
+
+            if use_cache and self.result_cache and self.result_cache.enabled:
+                self.result_cache.put(
+                    normalized_query=normalized_query,
+                    ranker_name=ranker_str,
+                    top_k=top_k,
+                    candidate_k=cand_k_val,
+                    corpus_fingerprint=corpus_fp,
+                    results=results,
+                    boost_enabled=boost_enabled,
+                )
+            profiler.stop_total()
+            return results
 
         # Boolean or Phrase Query Execution Path
         if self._is_boolean_or_phrase_query(query_text):
             try:
+                profiler.start_stage("retrieval_ms")
+                profiler.start_stage("ranking_ms")
                 results = self.search_boolean(
                     query_text, top_k=top_k, ranker=active_ranker, field_booster=active_booster
                 )
-                return self._attach_explanations(results, query_text, ranker_str)
+                profiler.stop_stage("retrieval_ms")
+                profiler.stop_stage("ranking_ms")
+
+                profiler.start_stage("explanation_ms")
+                results = self._attach_explanations(results, query_text, ranker_str)
+                profiler.stop_stage("explanation_ms")
+
+                if use_cache and self.result_cache and self.result_cache.enabled:
+                    self.result_cache.put(
+                        normalized_query=normalized_query,
+                        ranker_name=ranker_str,
+                        top_k=top_k,
+                        candidate_k=cand_k_val,
+                        corpus_fingerprint=corpus_fp,
+                        results=results,
+                        boost_enabled=boost_enabled,
+                    )
+                profiler.stop_total()
+                return results
             except BooleanSyntaxError:
-                # Fallback to standard search if parse fails
                 pass
 
+        # Standard Candidate Retrieval & Ranking Execution Path
+        profiler.start_stage("retrieval_ms")
+        profiler.start_stage("ranking_ms")
         results = self._search_standard(
-            query_text if query_text else normalized_query, top_k=top_k, ranker=active_ranker, field_booster=active_booster
+            query_text if query_text else normalized_query,
+            top_k=top_k,
+            ranker=active_ranker,
+            field_booster=active_booster,
+            candidate_k=candidate_k,
         )
-        return self._attach_explanations(results, query_text, ranker_str)
+        profiler.stop_stage("retrieval_ms")
+        profiler.stop_stage("ranking_ms")
+
+        profiler.start_stage("explanation_ms")
+        results = self._attach_explanations(results, query_text, ranker_str)
+        profiler.stop_stage("explanation_ms")
+
+        if use_cache and self.result_cache and self.result_cache.enabled:
+            self.result_cache.put(
+                normalized_query=normalized_query,
+                ranker_name=ranker_str,
+                top_k=top_k,
+                candidate_k=cand_k_val,
+                corpus_fingerprint=corpus_fp,
+                results=results,
+                boost_enabled=boost_enabled,
+            )
+
+        profiler.stop_total()
+        return results
 
     def _search_semantic(
         self,
@@ -299,7 +399,7 @@ class SearchEngine:
                 if self.index.contains(t) and self.index.get_postings(t).contains(doc_id)
             ]
 
-        if isinstance(active_ranker, (SemanticHybridRanker, SemanticHybridRankerV2)):
+        if hasattr(active_ranker, "semantic_retriever"):
             active_ranker.semantic_retriever = self.semantic_retriever
             scores = active_ranker.score_batch(
                 candidate_doc_ids=list(matching_doc_ids),
@@ -361,14 +461,17 @@ class SearchEngine:
         top_k: int = 10,
         ranker: Optional[Union[str, RankingStrategy]] = None,
         field_booster: Optional[FieldBooster] = None,
+        candidate_k: Optional[int] = None,
     ) -> List[SearchResult]:
-        """Standard Keyword Search with Candidate Union (Lexical ∪ Semantic)."""
+        """Standard Keyword Search with Candidate Union (Lexical ∪ Semantic) and candidate_k pruning."""
         active_ranker = (
             RankerFactory.get_ranker(ranker) if ranker is not None else self.default_ranker
         )
 
         query: Query = self.query_processor.process(query_text)
         unique_terms = query.unique_terms
+
+        cand_limit = candidate_k if (candidate_k is not None and candidate_k > 0) else 50
 
         # 1. Lexical Candidate Retrieval
         lexical_candidate_ids: Set[int] = set()
@@ -381,14 +484,23 @@ class SearchEngine:
 
         if term_postings:
             doc_matches = union_posting_lists(term_postings)
-            lexical_candidate_ids = set(doc_matches.keys())
+            all_lexical_ids = list(doc_matches.keys())
+
+            # Sort lexical candidates by matched term count if pruning is enabled
+            if candidate_k is not None and candidate_k < len(all_lexical_ids):
+                all_lexical_ids.sort(key=lambda d: (-len(doc_matches[d]["matched_terms"]), d))
+                pruned_lexical_ids = set(all_lexical_ids[:cand_limit])
+            else:
+                pruned_lexical_ids = set(all_lexical_ids)
+
+            lexical_candidate_ids = pruned_lexical_ids
             for doc_id in lexical_candidate_ids:
                 matched_terms_map[doc_id] = doc_matches[doc_id]["matched_terms"]
 
-        # 2. Semantic Candidate Retrieval (Top 50 semantic candidates)
+        # 2. Semantic Candidate Retrieval (Top candidate_k semantic candidates)
         semantic_candidate_ids: Set[int] = set()
         if self.semantic_retriever and isinstance(active_ranker, (SemanticHybridRanker, SemanticHybridRankerV2)):
-            sem_top = self.semantic_retriever.retrieve(query_text, top_k=50)
+            sem_top = self.semantic_retriever.retrieve(query_text, top_k=cand_limit)
             semantic_candidate_ids = {doc_id for doc_id, sim in sem_top if sim > 0.05}
 
         # 3. Candidate Set Union
@@ -411,7 +523,7 @@ class SearchEngine:
                 ]
 
         # 4. Scoring Batch Strategy Execution
-        if isinstance(active_ranker, (SemanticHybridRanker, SemanticHybridRankerV2)):
+        if hasattr(active_ranker, "semantic_retriever"):
             active_ranker.semantic_retriever = self.semantic_retriever
             scores = active_ranker.score_batch(
                 candidate_doc_ids=candidate_ids,

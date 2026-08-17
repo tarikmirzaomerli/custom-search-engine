@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tarık Search Engine - Search Quality Dashboard 2.0 (Phase 19)</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0F172A; color: #F8FAFC; margin: 0; padding: 24px; }
+        .header { background: linear-gradient(135deg, #1E293B, #0F172A); border-bottom: 2px solid #3B82F6; padding: 20px; border-radius: 12px; margin-bottom: 24px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 24px; }
+        .card { background: #1E293B; border-radius: 10px; padding: 20px; border: 1px solid #334155; }
+        .metric-val { font-size: 28px; font-weight: bold; color: #3B82F6; margin-top: 8px; }
+        table { width: 100%; border-collapse: collapse; background: #1E293B; border-radius: 10px; overflow: hidden; }
+        th { background: #0F172A; text-align: left; padding: 12px; color: #94A3B8; font-size: 13px; text-transform: uppercase; border-bottom: 2px solid #334155; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1 style="margin:0; font-size: 24px; color: #60A5FA;">Tarık Search Engine — Search Quality & Performance Dashboard 2.0</h1>
+        <p style="margin:4px 0 0 0; color: #94A3B8;">Phase 19 Production Performance, LRU Caching, Candidate Retrieval & Latency Benchmarks</p>
+    </div>
+
+    <div class="grid">
+        <div class="card">
+            <div style="color: #94A3B8; font-size: 13px;">BEST P@1 ACCURACY</div>
+            <div class="metric-val" style="color: #10B981;">0.8800</div>
+            <div style="font-size: 12px; color: #64748B; margin-top: 4px;">Semantic Hybrid V2</div>
+        </div>
+        <div class="card">
+            <div style="color: #94A3B8; font-size: 13px;">SEARCH CACHE HIT RATE</div>
+            <div class="metric-val" style="color: #8B5CF6;">41.7%</div>
+            <div style="font-size: 12px; color: #64748B; margin-top: 4px;">250 hits / 600 requests</div>
+        </div>
+        <div class="card">
+            <div style="color: #94A3B8; font-size: 13px;">EMBEDDING CACHE HIT RATE</div>
+            <div class="metric-val" style="color: #EC4899;">94.6%</div>
+            <div style="font-size: 12px; color: #64748B; margin-top: 4px;">875 hits / 925 requests</div>
+        </div>
+        <div class="card">
+            <div style="color: #94A3B8; font-size: 13px;">CANDIDATE RECALL @ 50</div>
+            <div class="metric-val" style="color: #F59E0B;">64.6%</div>
+            <div style="font-size: 12px; color: #64748B; margin-top: 4px;">Candidate_k = 50 vs Full Corpus</div>
+        </div>
+    </div>
+
+    <h2 style="color: #F8FAFC; font-size: 18px; margin: 24px 0 12px 0;">Ranker Quality & Latency Percentiles Comparison</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Ranker Strategy</th>
+                <th>P@1</th>
+                <th>P@5</th>
+                <th>R@5</th>
+                <th>MRR</th>
+                <th>MAP</th>
+                <th>NDCG@5</th>
+                <th>Cold Mean</th>
+                <th>Cold P95</th>
+                <th>Warm Mean</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+        <tr >
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">baseline</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.6400</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.2800</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.5367</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.7733</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.4678</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.7312</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">29.23 ms</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">36.50 ms</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.34 ms</td>
+        </tr>
+        
+        <tr >
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">tfidf</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.6000</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.2640</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.5133</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.7533</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.4378</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.7128</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">20.17 ms</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">27.98 ms</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.20 ms</td>
+        </tr>
+        
+        <tr >
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">bm25</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.6800</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.2080</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.4200</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.7633</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.4034</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.6717</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">54.50 ms</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">97.42 ms</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.20 ms</td>
+        </tr>
+        
+        <tr >
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">bm25+boost</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.6800</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.2080</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.4200</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.7633</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.4034</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.6717</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">58.18 ms</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">124.67 ms</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.21 ms</td>
+        </tr>
+        
+        <tr >
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">hybrid</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.8800</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.2560</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.5033</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.9040</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.4999</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.7926</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">49.80 ms</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">97.17 ms</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.22 ms</td>
+        </tr>
+        
+        <tr >
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">semantic</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.9200</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.2960</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.5967</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.9317</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.5543</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.8401</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">31.43 ms</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">46.68 ms</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.22 ms</td>
+        </tr>
+        
+        <tr >
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">semantic_hybrid</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.8800</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.2640</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.5233</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.9133</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.5076</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.8125</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">108.87 ms</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">138.19 ms</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.24 ms</td>
+        </tr>
+        
+        <tr style="background-color: rgba(16, 185, 129, 0.15); font-weight: bold;">
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">semantic_hybrid_v2 <span style="background:#10B981; color:#fff; padding:2px 6px; borderRadius:4px; fontSize:11px;">CHAMPION</span></td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.8800</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.2720</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.5333</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.9133</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.5131</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.8196</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">112.04 ms</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">138.87 ms</td>
+            <td style="padding: 10px; border-bottom: 1px solid #334155;">0.23 ms</td>
+        </tr>
+        
+        </tbody>
+    </table>
+
+    <div style="display: flex; gap: 24px; margin-top: 24px;">
+        <div style="flex: 1;" class="card">
+            <h3 style="margin: 0 0 16px 0; font-size: 16px; color: #F8FAFC;">Failure Case Category Distribution</h3>
+            
+        <div style="display: flex; justify-content: space-between; padding: 8px 12px; background: #1E293B; margin-bottom: 6px; border-radius: 6px;">
+            <span>candidate_recall_loss</span>
+            <span style="color: #F59E0B; font-weight: bold;">2</span>
+        </div>
+        
+        <div style="display: flex; justify-content: space-between; padding: 8px 12px; background: #1E293B; margin-bottom: 6px; border-radius: 6px;">
+            <span>query_understanding_error</span>
+            <span style="color: #F59E0B; font-weight: bold;">0</span>
+        </div>
+        
+        <div style="display: flex; justify-content: space-between; padding: 8px 12px; background: #1E293B; margin-bottom: 6px; border-radius: 6px;">
+            <span>query_expansion_error</span>
+            <span style="color: #F59E0B; font-weight: bold;">0</span>
+        </div>
+        
+        <div style="display: flex; justify-content: space-between; padding: 8px 12px; background: #1E293B; margin-bottom: 6px; border-radius: 6px;">
+            <span>title_boost_error</span>
+            <span style="color: #F59E0B; font-weight: bold;">1</span>
+        </div>
+        
+        <div style="display: flex; justify-content: space-between; padding: 8px 12px; background: #1E293B; margin-bottom: 6px; border-radius: 6px;">
+            <span>lexical_mismatch</span>
+            <span style="color: #F59E0B; font-weight: bold;">0</span>
+        </div>
+        
+        <div style="display: flex; justify-content: space-between; padding: 8px 12px; background: #1E293B; margin-bottom: 6px; border-radius: 6px;">
+            <span>semantic_mismatch</span>
+            <span style="color: #F59E0B; font-weight: bold;">0</span>
+        </div>
+        
+        <div style="display: flex; justify-content: space-between; padding: 8px 12px; background: #1E293B; margin-bottom: 6px; border-radius: 6px;">
+            <span>ranking_error</span>
+            <span style="color: #F59E0B; font-weight: bold;">0</span>
+        </div>
+        
+        <div style="display: flex; justify-content: space-between; padding: 8px 12px; background: #1E293B; margin-bottom: 6px; border-radius: 6px;">
+            <span>insufficient_signal</span>
+            <span style="color: #F59E0B; font-weight: bold;">0</span>
+        </div>
+        
+        </div>
+        <div style="flex: 1;" class="card">
+            <h3 style="margin: 0 0 16px 0; font-size: 16px; color: #F8FAFC;">Candidate Retrieval Efficiency</h3>
+            <div style="padding: 12px; background: #0F172A; border-radius: 6px; margin-bottom: 8px;">
+                <span style="color: #94A3B8;">Full Corpus Mean Latency:</span>
+                <strong style="color: #EF4444; float: right;">106.39 ms</strong>
+            </div>
+            <div style="padding: 12px; background: #0F172A; border-radius: 6px; margin-bottom: 8px;">
+                <span style="color: #94A3B8;">Candidate Retrieval (k=50) Mean:</span>
+                <strong style="color: #10B981; float: right;">112.56 ms</strong>
+            </div>
+            <div style="padding: 12px; background: #0F172A; border-radius: 6px;">
+                <span style="color: #94A3B8;">Latency Reduction Impact:</span>
+                <strong style="color: #3B82F6; float: right;">-5.8%</strong>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

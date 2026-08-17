@@ -38,25 +38,25 @@ class QueryTypeRankingProfile:
 # Default Query-Aware Ranking Profiles for the 7 Query Types
 DEFAULT_QUERY_PROFILES: Dict[str, QueryTypeRankingProfile] = {
     QueryType.EXACT_TERM.value: QueryTypeRankingProfile(
-        w_bm25=0.30, w_tfidf=0.10, w_title=0.30, w_phrase=0.15, w_semantic=0.10, w_term_overlap=0.05
+        w_bm25=0.25, w_tfidf=0.10, w_title=0.25, w_phrase=0.15, w_semantic=0.20, w_term_overlap=0.05
     ),
     QueryType.CONCEPTUAL.value: QueryTypeRankingProfile(
-        w_bm25=0.20, w_tfidf=0.10, w_title=0.10, w_phrase=0.05, w_semantic=0.45, w_term_overlap=0.10
+        w_bm25=0.10, w_tfidf=0.05, w_title=0.10, w_phrase=0.05, w_semantic=0.65, w_term_overlap=0.05
     ),
     QueryType.QUESTION.value: QueryTypeRankingProfile(
-        w_bm25=0.15, w_tfidf=0.10, w_title=0.10, w_phrase=0.05, w_semantic=0.50, w_term_overlap=0.10
+        w_bm25=0.10, w_tfidf=0.05, w_title=0.05, w_phrase=0.05, w_semantic=0.70, w_term_overlap=0.05
     ),
     QueryType.COMPARISON.value: QueryTypeRankingProfile(
-        w_bm25=0.25, w_tfidf=0.10, w_title=0.25, w_phrase=0.15, w_semantic=0.15, w_term_overlap=0.10
+        w_bm25=0.20, w_tfidf=0.10, w_title=0.15, w_phrase=0.10, w_semantic=0.35, w_term_overlap=0.10
     ),
     QueryType.DEFINITION.value: QueryTypeRankingProfile(
-        w_bm25=0.20, w_tfidf=0.10, w_title=0.25, w_phrase=0.10, w_semantic=0.25, w_term_overlap=0.10
+        w_bm25=0.15, w_tfidf=0.05, w_title=0.15, w_phrase=0.10, w_semantic=0.50, w_term_overlap=0.05
     ),
     QueryType.BROAD.value: QueryTypeRankingProfile(
-        w_bm25=0.20, w_tfidf=0.10, w_title=0.15, w_phrase=0.05, w_semantic=0.35, w_term_overlap=0.15
+        w_bm25=0.10, w_tfidf=0.05, w_title=0.10, w_phrase=0.05, w_semantic=0.65, w_term_overlap=0.05
     ),
     QueryType.UNKNOWN.value: QueryTypeRankingProfile(
-        w_bm25=0.25, w_tfidf=0.10, w_title=0.15, w_phrase=0.10, w_semantic=0.30, w_term_overlap=0.10
+        w_bm25=0.15, w_tfidf=0.05, w_title=0.10, w_phrase=0.05, w_semantic=0.55, w_term_overlap=0.10
     ),
 }
 

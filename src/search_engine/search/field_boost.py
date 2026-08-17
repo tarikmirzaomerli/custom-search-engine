@@ -15,12 +15,14 @@ class FieldBoostConfig:
         category_boost (float): Multiplier factor for query terms matching document category metadata.
         exact_title_match_boost (float): Bonus factor when the entire query matches document title exactly.
         exact_title_phrase_boost (float): Bonus factor when a query phrase occurs inside the document title.
+        max_boost_cap (Optional[float]): Upper cap on total multiplicative boost factor.
         mode (str): Boosting mode - 'multiplicative' (default) or 'additive'.
     """
     title_boost: float = 2.0
     category_boost: float = 1.5
     exact_title_match_boost: float = 5.0
     exact_title_phrase_boost: float = 3.0
+    max_boost_cap: Optional[float] = None
     mode: str = "multiplicative"
 
     def __post_init__(self) -> None:
@@ -69,7 +71,6 @@ class FieldBooster:
         # 2. Individual Term Matches in Title and Category
         unique_matched = list(dict.fromkeys(matched_terms))
         title_words = set(doc_title_norm.split())
-        cat_words = set(doc_category.split())
 
         for term in unique_matched:
             norm_t = turkish_lowercase(term.strip())
@@ -77,11 +78,14 @@ class FieldBooster:
             if norm_t in title_words or norm_t in doc_title_norm:
                 factor += self.config.title_boost
             # Category match
-            if doc_category and (norm_t in cat_words or norm_t in doc_category):
+            if doc_category and (norm_t in doc_category.split() or norm_t in doc_category):
                 factor += self.config.category_boost
 
         if self.config.mode == "multiplicative":
-            return 1.0 + factor
+            total = 1.0 + factor
+            if self.config.max_boost_cap is not None:
+                total = min(total, self.config.max_boost_cap)
+            return total
         else:
             return factor
 

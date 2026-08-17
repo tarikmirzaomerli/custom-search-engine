@@ -1,0 +1,65 @@
+{
+  "total_failures": 3,
+  "category_distribution": {
+    "candidate_recall_loss": 2,
+    "query_understanding_error": 0,
+    "query_expansion_error": 0,
+    "title_boost_error": 1,
+    "lexical_mismatch": 0,
+    "semantic_mismatch": 0,
+    "ranking_error": 0,
+    "insufficient_signal": 0
+  },
+  "failure_details": [
+    {
+      "query": "graph traversal",
+      "query_type": "conceptual",
+      "expected_doc_ids": [
+        4,
+        37,
+        6,
+        7
+      ],
+      "actual_top5_doc_ids": [
+        299,
+        36,
+        6,
+        47,
+        161
+      ],
+      "failure_category": "title_boost_error"
+    },
+    {
+      "query": "acid database transactions",
+      "query_type": "conceptual",
+      "expected_doc_ids": [
+        20,
+        23
+      ],
+      "actual_top5_doc_ids": [
+        166,
+        23,
+        152,
+        164,
+        163
+      ],
+      "failure_category": "candidate_recall_loss"
+    },
+    {
+      "query": "greedy algorithms",
+      "query_type": "conceptual",
+      "expected_doc_ids": [
+        36,
+        4
+      ],
+      "actual_top5_doc_ids": [
+        52,
+        298,
+        40,
+        16,
+        214
+      ],
+      "failure_category": "candidate_recall_loss"
+    }
+  ]
+}

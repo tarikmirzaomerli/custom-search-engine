@@ -4,21 +4,26 @@ from typing import List, Optional
 import numpy as np
 
 
+from search_engine.semantic.embedding_cache import EmbeddingCache
+
+
 class SentenceEmbedder:
     """
     Local Sentence Transformers Embedder for Semantic Search.
     
     Uses open-source, CPU-friendly 'all-MiniLM-L6-v2' (384-dimensional).
     Includes a deterministic fallback mechanism for offline testing without internet connectivity.
+    Integrated with an LRU EmbeddingCache.
     """
 
     _instance: Optional["SentenceEmbedder"] = None
     _model = None
 
-    def __init__(self, model_name: str = "all-MiniLM-L6-v2") -> None:
+    def __init__(self, model_name: str = "all-MiniLM-L6-v2", cache_max_size: int = 512) -> None:
         self.model_name: str = model_name
         self.embedding_dim: int = 384
         self._is_mock_fallback: bool = False
+        self.cache: EmbeddingCache = EmbeddingCache(max_size=cache_max_size)
 
     def _get_model(self):
         if SentenceEmbedder._model is None and not self._is_mock_fallback:
@@ -35,19 +40,27 @@ class SentenceEmbedder:
 
     def embed_text(self, text: str) -> np.ndarray:
         """
-        Embeds a single string into a normalized 384-dimensional vector.
+        Embeds a single string into a normalized 384-dimensional vector with LRU caching.
         """
         if not text or not isinstance(text, str) or not text.strip():
             return np.zeros(self.embedding_dim, dtype=np.float32)
+
+        # Check embedding cache first
+        cached_vec = self.cache.get(text, self.model_name)
+        if cached_vec is not None:
+            return cached_vec
 
         model = self._get_model()
         if model is not None:
             emb = model.encode(text, convert_to_numpy=True, show_progress_bar=False)
             norm = np.linalg.norm(emb)
-            return (emb / norm).astype(np.float32) if norm > 0 else np.zeros(self.embedding_dim, dtype=np.float32)
+            vec = (emb / norm).astype(np.float32) if norm > 0 else np.zeros(self.embedding_dim, dtype=np.float32)
+        else:
+            # Deterministic offline fallback using MD5 hash feature mapping
+            vec = self._fallback_embed(text)
 
-        # Deterministic offline fallback using MD5 hash feature mapping
-        return self._fallback_embed(text)
+        self.cache.put(text, vec, self.model_name)
+        return vec
 
     def embed_batch(self, texts: List[str]) -> np.ndarray:
         """

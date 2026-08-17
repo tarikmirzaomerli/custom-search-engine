@@ -137,6 +137,9 @@ class RankerFactory:
             elif name in ("semantic_hybrid_v2", "semantic-hybrid-v2", "semantic hybrid v2", "semantic_v2"):
                 from search_engine.search.semantic_ranker_v2 import SemanticHybridRankerV2
                 return SemanticHybridRankerV2()
+            elif name in ("adaptive_semantic_hybrid", "adaptive-semantic-hybrid", "adaptive_hybrid", "adaptive"):
+                from search_engine.search.adaptive_ranker import AdaptiveSemanticHybridRanker
+                return AdaptiveSemanticHybridRanker()
             else:
                 raise ValueError(
                     f"Unknown ranker name '{ranker_arg}'. Supported: 'baseline', 'tfidf', 'bm25', 'hybrid', 'semantic', 'semantic_hybrid', 'semantic_hybrid_v2'."

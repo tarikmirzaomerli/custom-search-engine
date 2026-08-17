@@ -77,7 +77,7 @@ def test_top_k_validation_error_max():
 
 
 def test_valid_rankers():
-    for ranker_name in ["baseline", "tfidf", "bm25", "bm25+boost", "hybrid", "semantic", "semantic_hybrid"]:
+    for ranker_name in ["baseline", "tfidf", "bm25", "bm25+boost", "hybrid", "semantic", "semantic_hybrid", "semantic_hybrid_v2", "adaptive_semantic_hybrid"]:
         encoded_ranker = quote(ranker_name)
         response = client.get(f"/api/search?q=binary+search&ranker={encoded_ranker}")
         assert response.status_code == 200
