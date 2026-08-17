@@ -4,6 +4,7 @@ import sys
 # Add src to sys.path
 sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
+from search_engine.boolean.parser import BooleanSyntaxError
 from search_engine.index.index_builder import IndexBuilder
 from search_engine.ingestion.loader import DocumentLoader
 from search_engine.search.engine import SearchEngine
@@ -30,11 +31,13 @@ def main():
     engine = SearchEngine(index=index, doc_store=doc_store)
 
     print(f"[Ready] Indexed {index.document_count()} docs | {index.vocabulary_size()} terms in vocabulary.\n")
+    print("Supports Boolean Queries: AND, OR, NOT, Parentheses ()")
+    print("Example: 'binary AND search', 'algorithm OR structure', 'search NOT tree'")
     print("Type your query and press Enter. (Type 'exit' or 'quit' to exit)\n")
 
     while True:
         try:
-            query = input("Query > ").strip()
+            query = input("Search > ").strip()
             if query.lower() in {"exit", "quit", ":q"}:
                 print("Exiting Search Engine CLI. Goodbye!")
                 break
@@ -42,7 +45,12 @@ def main():
             if not query:
                 continue
 
-            results = engine.search(query, top_k=5)
+            try:
+                results = engine.search(query, top_k=5)
+            except BooleanSyntaxError as e:
+                print(f"[Invalid Boolean Query Syntax]: {e}\n")
+                continue
+
             print(f"\n--- Search Results for '{query}' (Found {len(results)} matches) ---")
             if not results:
                 print("No documents matched your query.\n")
