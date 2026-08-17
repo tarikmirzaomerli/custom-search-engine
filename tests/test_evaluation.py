@@ -1,6 +1,8 @@
+import json
 from pathlib import Path
 import pytest
 
+from search_engine.evaluation.benchmark import run_benchmark
 from search_engine.evaluation.evaluator import EvaluationRunner
 from search_engine.evaluation.metrics import (
     average_precision,
@@ -12,7 +14,12 @@ from search_engine.evaluation.metrics import (
     recall_at_k,
     reciprocal_rank,
 )
-from search_engine.evaluation.models import EvaluationQuery
+from search_engine.evaluation.models import (
+    ComparisonReport,
+    EvaluationQuery,
+    QueryEvaluationResult,
+    RankerEvaluationResult,
+)
 from search_engine.evaluation.report import EvaluationReportFormatter
 from search_engine.index.index_builder import IndexBuilder
 from search_engine.models.document import Document
@@ -29,6 +36,8 @@ def test_precision_at_k_basic():
     assert precision_at_k(retrieved, relevant, k=5) == pytest.approx(0.4)
     # Top 3: 1 and 3 are relevant -> 2 / 3 = 0.6667
     assert precision_at_k(retrieved, relevant, k=3) == pytest.approx(2.0 / 3.0)
+    # Top 1: 1 is relevant -> 1 / 1 = 1.0
+    assert precision_at_k(retrieved, relevant, k=1) == 1.0
 
 
 def test_precision_at_k_edge_cases():
@@ -43,6 +52,8 @@ def test_recall_at_k_basic():
     relevant = {1, 3, 6, 7}
     # Total relevant = 4. Top 5 contains 1 and 3 -> 2 / 4 = 0.5
     assert recall_at_k(retrieved, relevant, k=5) == pytest.approx(0.5)
+    # Top 1 contains 1 -> 1 / 4 = 0.25
+    assert recall_at_k(retrieved, relevant, k=1) == pytest.approx(0.25)
 
 
 def test_recall_at_k_empty_relevant():
@@ -162,6 +173,7 @@ def test_evaluator_single_query_execution():
     assert 1 in res.retrieved_doc_ids
     assert res.precision_at_k[1] == 1.0
     assert res.reciprocal_rank == 1.0
+    assert res.latency_ms >= 0.0
 
 
 def test_evaluator_ranker_macro_aggregation():
@@ -182,6 +194,8 @@ def test_evaluator_ranker_macro_aggregation():
     assert ranker_res.mrr == 1.0
     assert ranker_res.map_score == 1.0
     assert ranker_res.mean_precision_at_k[1] == 1.0
+    assert ranker_res.avg_latency_ms >= 0.0
+    assert ranker_res.min_latency_ms <= ranker_res.max_latency_ms
 
 
 def test_evaluator_all_rankers_comparison():
@@ -234,3 +248,92 @@ def test_report_formatter_per_query_winners():
     winners_tbl = EvaluationReportFormatter.format_per_query_winners_table(report)
     assert "PER-QUERY RANKER BREAKDOWN & WINNERS" in winners_tbl
     assert "q1" in winners_tbl
+
+
+# --- PHASE 14 EXTENDED TESTS ---
+
+def test_relative_improvement_calculation():
+    r_bm25 = RankerEvaluationResult(
+        ranker_name="bm25",
+        query_count=1,
+        mean_precision_at_k={10: 0.4},
+        mean_recall_at_k={10: 0.8},
+        mean_f1_at_k={10: 0.533},
+        mrr=0.9,
+        map_score=0.8,
+        mean_ndcg_at_k={10: 0.80},
+    )
+    r_boost = RankerEvaluationResult(
+        ranker_name="bm25+boost",
+        query_count=1,
+        mean_precision_at_k={10: 0.5},
+        mean_recall_at_k={10: 0.9},
+        mean_f1_at_k={10: 0.643},
+        mrr=0.95,
+        map_score=0.85,
+        mean_ndcg_at_k={10: 0.90},
+    )
+    report = ComparisonReport(ranker_results={"bm25": r_bm25, "bm25+boost": r_boost})
+
+    # Relative improvement of ndcg@10: ((0.90 - 0.80) / 0.80) * 100 = 12.5%
+    impr = report.calculate_relative_improvement("bm25+boost", "bm25", metric_type="ndcg", k=10)
+    assert impr == pytest.approx(12.5)
+
+
+def test_export_to_json_and_csv(tmp_path):
+    d1 = Document(doc_id=1, title="Binary Search", content="binary search text", metadata={})
+    ds = DocumentStore()
+    ds.add(d1)
+    idx = IndexBuilder().build([d1])
+    engine = SearchEngine(index=idx, doc_store=ds)
+
+    eq = EvaluationQuery(query_id="q1", query="binary search", judgments={1: 3})
+    runner = EvaluationRunner()
+    report = runner.evaluate_all_rankers(engine, [eq], ranker_names=["bm25"])
+
+    json_file = tmp_path / "test_results.json"
+    csv_file = tmp_path / "test_results.csv"
+
+    runner.export_to_json(report, json_file)
+    runner.export_to_csv(report, csv_file)
+
+    assert json_file.exists()
+    assert csv_file.exists()
+
+    with open(json_file, "r", encoding="utf-8") as f:
+        data = json.load(f)
+        assert "summary" in data
+        assert "bm25" in data["summary"]
+
+    with open(csv_file, "r", encoding="utf-8") as f:
+        lines = f.readlines()
+        assert len(lines) == 2  # header + 1 ranker row
+        assert "bm25" in lines[1]
+
+
+def test_markdown_report_formatter():
+    d1 = Document(doc_id=1, title="Binary Search", content="binary search text", metadata={})
+    ds = DocumentStore()
+    ds.add(d1)
+    idx = IndexBuilder().build([d1])
+    engine = SearchEngine(index=idx, doc_store=ds)
+
+    eq = EvaluationQuery(query_id="q1", query="binary search", judgments={1: 3})
+    runner = EvaluationRunner()
+    report = runner.evaluate_all_rankers(engine, [eq], ranker_names=["bm25", "tfidf"])
+
+    md_report = EvaluationReportFormatter.generate_markdown_report(report)
+    assert "Tarık Search Engine" in md_report
+    assert "Phase 14 — Search Quality & Information Retrieval Evaluation Report" in md_report
+    assert "Relative Performance Improvement Analysis" in md_report
+
+
+def test_full_benchmark_suite_execution(tmp_path):
+    reports_dir = tmp_path / "reports_phase14"
+    report = run_benchmark(reports_dir=reports_dir)
+
+    assert isinstance(report, ComparisonReport)
+    assert len(report.ranker_results) == 4
+    assert (reports_dir / "benchmark_results.json").exists()
+    assert (reports_dir / "benchmark_results.csv").exists()
+    assert (reports_dir / "benchmark_report.md").exists()
