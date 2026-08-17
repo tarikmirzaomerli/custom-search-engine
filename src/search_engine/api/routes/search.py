@@ -18,13 +18,14 @@ ALLOWED_RANKERS = {
     "baseline boost": "baseline+boost",
     "tfidf+boost": "tfidf+boost",
     "tfidf boost": "tfidf+boost",
+    "hybrid": "hybrid",
 }
 
 
 @router.get("/search", response_model=SearchResponse, summary="Execute Search Query")
 def search(
     q: Optional[str] = Query(None, description="Search query string"),
-    ranker: str = Query("bm25+boost", description="Active ranking strategy (baseline, tfidf, bm25, bm25+boost)"),
+    ranker: str = Query("bm25+boost", description="Active ranking strategy (baseline, tfidf, bm25, bm25+boost, hybrid)"),
     top_k: int = Query(10, ge=1, le=100, description="Maximum number of top results to return (1-100)"),
     engine: SearchEngine = Depends(get_search_engine),
 ) -> SearchResponse:
@@ -42,7 +43,7 @@ def search(
     if clean_ranker_raw not in ALLOWED_RANKERS:
         raise HTTPException(
             status_code=400,
-            detail=f"Invalid ranker '{ranker}'. Supported rankers: baseline, tfidf, bm25, bm25+boost.",
+            detail=f"Invalid ranker '{ranker}'. Supported rankers: baseline, tfidf, bm25, bm25+boost, hybrid.",
         )
 
     canonical_ranker = ALLOWED_RANKERS[clean_ranker_raw]

@@ -1,4 +1,4 @@
-export type Ranker = 'baseline' | 'tfidf' | 'bm25' | 'bm25+boost';
+export type Ranker = 'baseline' | 'tfidf' | 'bm25' | 'bm25+boost' | 'hybrid';
 
 export interface SearchResult {
   rank: number;
@@ -30,6 +30,11 @@ export interface RankerOption {
 }
 
 export const RANKER_OPTIONS: RankerOption[] = [
+  {
+    value: 'hybrid',
+    label: 'Hybrid Search (Optimized)',
+    description: 'Min-Max score fusion combining BM25, TF-IDF, Title & Phrase signals',
+  },
   {
     value: 'bm25+boost',
     label: 'BM25 + Metadata Boost',

@@ -6,7 +6,7 @@
 ![React](https://img.shields.io/badge/React-19.0.0-61dafb)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.0%2B-blue)
 ![Docker](https://img.shields.io/badge/Docker-Containerized-2496ed)
-![Tests](https://img.shields.io/badge/Tests-158%20Passed-brightgreen)
+![Tests](https://img.shields.io/badge/Tests-168%20Passed-brightgreen)
 
 A production-grade, ground-up **Information Retrieval & Custom Search Engine System** built with Python, FastAPI, React 19, TypeScript, Vite, Nginx, Docker, and GitHub Actions CI/CD.
 
@@ -22,13 +22,15 @@ Designed from scratch without third-party search libraries (e.g. Elasticsearch, 
 - **Advanced Relevance Ranking**:
   - **Baseline**: Sum of raw term frequencies ($\sum TF$).
   - **TF-IDF**: Smoothed Term Frequency - Inverse Document Frequency.
-  - **BM25**: Okapi BM25 with document length normalization ($b=0.75$) and term frequency saturation ($k_1=1.2$).
-  - **BM25 + Metadata Boost**: Field weighting strategy giving boost multipliers to Title ($2.5\times$) and Category ($1.5\times$) matches.
+  - **BM25**: Okapi BM25 with document length normalization ($b=0.0$) and term frequency saturation ($k_1=1.5$) tuned for technical corpora.
+  - **BM25 + Metadata Boost**: Field weighting strategy giving boost multipliers to Title ($3.0\times$) and Category ($1.0\times$) matches.
+  - **Hybrid Search (Optimized)**: Min-Max normalized score fusion combining BM25, TF-IDF, Title Match Signal, and Exact Phrase Match Signal.
+- **Deterministic Query Normalization**: NFKC normalization, lowercasing, hyphen/punctuation normalization, and duplicate whitespace collapse.
 - **IR Evaluation & Benchmarking Framework**: Multi-metric evaluation suite calculating **Precision@K**, **Recall@K**, **F1@K**, **MRR (Mean Reciprocal Rank)**, **MAP (Mean Average Precision)**, **NDCG@K (Normalized Discounted Cumulative Gain)**, search latency stats, and relative ranker improvements across 25 ground-truth benchmark queries.
-- **FastAPI REST API**: High-performance API layer with pre-indexed singleton lifespan state, sub-millisecond query latency (`took_ms`), and interactive OpenAPI Swagger UI docs.
-- **Modern React Web UI**: Clean, minimal search engine web interface (**Tarık Search Engine**) built with React 19, TypeScript, Lucide icons, safe JSX term highlighting (no raw `innerHTML`), active model selection, search history, and URL state sync.
+- **FastAPI REST API**: High-performance API layer with pre-indexed singleton lifespan state, sub-3ms query latency (`took_ms`), and interactive OpenAPI Swagger UI docs.
+- **Modern React Web UI**: Clean, minimal search engine web interface (**Tarık Search Engine**) built with React 19, TypeScript, Lucide icons, safe JSX term highlighting (no raw `innerHTML`), active model selection including Hybrid Search, search history, and URL state sync.
 - **Dockerization & Nginx Proxy**: Production multi-stage Docker build serving React SPA assets via Nginx reverse proxy to FastAPI container backend.
-- **Automated CI/CD**: GitHub Actions pipeline executing 147 Pytest backend unit tests, 11 Vitest React UI tests, TypeScript compilation, and Docker image builds on every push/PR.
+- **Automated CI/CD**: GitHub Actions pipeline executing 157 Pytest backend unit tests, 11 Vitest React UI tests, TypeScript compilation, and Docker image builds on every push/PR.
 
 ---
 
@@ -65,7 +67,7 @@ Designed from scratch without third-party search libraries (e.g. Elasticsearch, 
                                             v                                       v
                                  +----------+----------+                 +----------+----------+
                                  |  Inverted Index &   |                 |   Ranking Strategies    |
-                                 |  Positional Postings|                 | (BM25, TF-IDF, Boost)   |
+                                 |  Positional Postings|                 | (Hybrid, BM25, TF-IDF)  |
                                  +---------------------+                 +---------------------+
 ```
 
@@ -75,7 +77,7 @@ Designed from scratch without third-party search libraries (e.g. Elasticsearch, 
 
 | Layer | Technology | Purpose |
 |---|---|---|
-| **Core Search** | Python 3.11 | Tokenizer, Indexing, AST Parser, IR Ranking Strategies |
+| **Core Search** | Python 3.11 | Tokenizer, Indexing, AST Parser, IR Ranking Strategies, Hybrid Search |
 | **Evaluation Suite** | Python 3.11, Pytest | Precision@K, Recall@K, MRR, MAP, NDCG@K, Latency Benchmark |
 | **API Layer** | FastAPI, Uvicorn, Pydantic | REST API, OpenAPI docs, Request/Response validation |
 | **Frontend UI** | React 19, TypeScript, Vite | Interactive Tarık Search web interface, controlled inputs |
@@ -83,7 +85,7 @@ Designed from scratch without third-party search libraries (e.g. Elasticsearch, 
 | **Proxy / Web Server** | Nginx Alpine | Production static file server & `/api` reverse proxy |
 | **Containerization** | Docker, Docker Compose | Multi-container orchestration, isolated bridge network |
 | **CI/CD Pipeline** | GitHub Actions | Automated linting, backend testing, frontend testing & build |
-| **Testing** | Pytest, Vitest, React Testing Library | 147 backend unit tests + 11 frontend integration tests (158 total) |
+| **Testing** | Pytest, Vitest, React Testing Library | 157 backend unit tests + 11 frontend integration tests (168 total) |
 
 ---
 
@@ -106,10 +108,10 @@ source .venv/bin/activate  # On Windows: .\.venv\Scripts\activate
 # Install dependencies in editable mode
 pip install -e .[test]
 
-# Run 147 backend unit tests
+# Run 157 backend unit tests
 pytest -v
 
-# Run Phase 14 IR Evaluation Benchmark Suite
+# Run Phase 14 & 15 IR Evaluation Benchmark Suite
 python scripts/run_evaluation.py
 
 # Start FastAPI API server on http://127.0.0.1:8000
@@ -133,20 +135,17 @@ npm run dev
 
 ---
 
-## 📊 Phase 14 Search Quality & IR Evaluation Benchmark
+## 📊 Evaluation & Benchmarking Results
 
-Run the automated evaluation benchmark suite across all 4 ranker strategies:
+Evaluated against 25 ground-truth benchmark queries (`data/evaluation_queries.json`):
 
-```bash
-python scripts/run_evaluation.py
-# or
-python -m search_engine.evaluation.benchmark
-```
-
-### Evaluation Output Reports Generated:
-- `reports/phase_14/benchmark_results.json`: Complete JSON dataset including per-query breakdowns and latency measurements.
-- `reports/phase_14/benchmark_results.csv`: Summary CSV table for spreadsheet analysis.
-- `reports/phase_14/benchmark_report.md`: Detailed Markdown evaluation report with per-query winners and failure analysis.
+| Ranker | P@5 | Recall@5 | F1@5 | MRR | MAP | NDCG@5 | NDCG@10 | Mean Latency |
+|---|---|---|---|---|---|---|---|---|
+| **HYBRID** | 0.3680 | 0.6900 | 0.4705 | **0.9533** | 0.6820 | 0.8749 | **0.8867** | 2.51 ms |
+| **BASELINE** | 0.3840 | 0.7100 | 0.4883 | 0.9533 | 0.6835 | 0.8825 | 0.8859 | 0.53 ms |
+| **TFIDF** | 0.3840 | 0.7133 | 0.4894 | 0.9333 | 0.6692 | 0.8644 | 0.8731 | 0.58 ms |
+| **BM25** | 0.3760 | 0.7033 | 0.4805 | 0.9500 | 0.6608 | 0.8666 | 0.8725 | 1.83 ms |
+| **BM25+BOOST** | 0.3680 | 0.6933 | 0.4716 | 0.9433 | 0.6574 | 0.8614 | 0.8685 | 2.28 ms |
 
 ---
 
@@ -182,6 +181,7 @@ docker compose down
 - ✅ **Phase 12**: Productionization, Multi-Stage Dockerization, Nginx Proxy & GitHub Actions CI/CD.
 - ✅ **Phase 13**: Search Clear Bug Fix & Tarık Search Engine UI Redesign.
 - ✅ **Phase 14**: Search Quality & Information Retrieval Evaluation Framework (MAP, MRR, NDCG@K, Latency Benchmark).
+- ✅ **Phase 15**: Ranking Optimization, Query Normalization & Min-Max Hybrid Search.
 
 ---
 

@@ -1,0 +1,2105 @@
+{
+  "summary": {
+    "baseline": {
+      "p_at_1": 0.92,
+      "p_at_5": 0.384,
+      "p_at_10": 0.2,
+      "r_at_1": 0.37666666666666665,
+      "r_at_5": 0.71,
+      "r_at_10": 0.7366666666666667,
+      "f1_at_5": 0.4882539682539683,
+      "mrr": 0.9533333333333333,
+      "map": 0.6834920634920636,
+      "ndcg_at_5": 0.8825183114433445,
+      "ndcg_at_10": 0.8859104967965066,
+      "avg_latency_ms": 0.5643680039793253,
+      "min_latency_ms": 0.11160003487020731,
+      "max_latency_ms": 1.9295000238344073,
+      "median_latency_ms": 0.466100056655705
+    },
+    "tfidf": {
+      "p_at_1": 0.88,
+      "p_at_5": 0.384,
+      "p_at_10": 0.2,
+      "r_at_1": 0.36666666666666664,
+      "r_at_5": 0.7133333333333333,
+      "r_at_10": 0.7366666666666667,
+      "f1_at_5": 0.4893650793650794,
+      "mrr": 0.9333333333333332,
+      "map": 0.6691587301587302,
+      "ndcg_at_5": 0.8644111410971685,
+      "ndcg_at_10": 0.8730705530317906,
+      "avg_latency_ms": 0.5910880118608475,
+      "min_latency_ms": 0.11650007218122482,
+      "max_latency_ms": 2.003300003707409,
+      "median_latency_ms": 0.49990008119493723
+    },
+    "bm25": {
+      "p_at_1": 0.92,
+      "p_at_5": 0.376,
+      "p_at_10": 0.2,
+      "r_at_1": 0.38666666666666666,
+      "r_at_5": 0.7033333333333333,
+      "r_at_10": 0.7366666666666667,
+      "f1_at_5": 0.4804761904761905,
+      "mrr": 0.95,
+      "map": 0.6607698412698413,
+      "ndcg_at_5": 0.8666051075784051,
+      "ndcg_at_10": 0.8724572087457991,
+      "avg_latency_ms": 2.4022640008479357,
+      "min_latency_ms": 0.4968000575900078,
+      "max_latency_ms": 7.455900078639388,
+      "median_latency_ms": 1.7782000359147787
+    },
+    "bm25+boost": {
+      "p_at_1": 0.92,
+      "p_at_5": 0.36800000000000005,
+      "p_at_10": 0.2,
+      "r_at_1": 0.38666666666666666,
+      "r_at_5": 0.6933333333333332,
+      "r_at_10": 0.7366666666666667,
+      "f1_at_5": 0.47158730158730156,
+      "mrr": 0.9433333333333332,
+      "map": 0.6573888888888889,
+      "ndcg_at_5": 0.8614028788647591,
+      "ndcg_at_10": 0.8685047763404111,
+      "avg_latency_ms": 2.0620839856565,
+      "min_latency_ms": 0.40879996959120035,
+      "max_latency_ms": 7.01089994981885,
+      "median_latency_ms": 1.6472999705001712
+    }
+  },
+  "per_query_winners": {
+    "q01": "Tie",
+    "q02": "Tie",
+    "q03": "Tie",
+    "q04": "tfidf",
+    "q05": "bm25+boost",
+    "q06": "Tie",
+    "q07": "bm25+boost",
+    "q08": "baseline",
+    "q09": "baseline",
+    "q10": "Tie",
+    "q11": "Tie",
+    "q12": "Tie",
+    "q13": "Tie",
+    "q14": "Tie",
+    "q15": "Tie",
+    "q16": "Tie",
+    "q17": "Tie",
+    "q18": "Tie",
+    "q19": "Tie",
+    "q20": "Tie",
+    "q21": "Tie",
+    "q22": "Tie",
+    "q23": "Tie",
+    "q24": "Tie",
+    "q25": "Tie"
+  },
+  "rankers": {
+    "baseline": [
+      {
+        "query_id": "q01",
+        "query": "binary search algorithm",
+        "retrieved_doc_ids": [
+          1,
+          36,
+          11,
+          12,
+          4,
+          6,
+          7,
+          13,
+          14,
+          2
+        ],
+        "relevant_doc_ids": [
+          1,
+          11,
+          12,
+          36
+        ],
+        "precision_at_5": 0.8,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9733434704234325,
+        "latency_ms": 1.9295000238344073
+      },
+      {
+        "query_id": "q02",
+        "query": "dijkstra shortest path",
+        "retrieved_doc_ids": [
+          4,
+          36,
+          6,
+          12,
+          16
+        ],
+        "relevant_doc_ids": [
+          4,
+          6,
+          36
+        ],
+        "precision_at_5": 0.6,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 0.7502000080421567
+      },
+      {
+        "query_id": "q03",
+        "query": "hash table map",
+        "retrieved_doc_ids": [
+          10,
+          5,
+          17,
+          22,
+          28
+        ],
+        "relevant_doc_ids": [
+          8,
+          10
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9173194127129571,
+        "latency_ms": 0.5973000079393387
+      },
+      {
+        "query_id": "q04",
+        "query": "process vs thread",
+        "retrieved_doc_ids": [
+          15,
+          18,
+          39,
+          16,
+          17,
+          19,
+          25
+        ],
+        "relevant_doc_ids": [
+          16,
+          19,
+          15
+        ],
+        "precision_at_5": 0.4,
+        "recall_at_5": 0.6666666666666666,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9576867567649415,
+        "latency_ms": 0.7089999271556735
+      },
+      {
+        "query_id": "q05",
+        "query": "virtual memory paging",
+        "retrieved_doc_ids": [
+          17,
+          15,
+          29,
+          5,
+          8,
+          9,
+          39
+        ],
+        "relevant_doc_ids": [
+          17,
+          29,
+          39
+        ],
+        "precision_at_5": 0.4,
+        "recall_at_5": 0.6666666666666666,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9633994599317001,
+        "latency_ms": 0.7283000741153955
+      },
+      {
+        "query_id": "q06",
+        "query": "database indexing b-tree",
+        "retrieved_doc_ids": [
+          22,
+          11,
+          12,
+          14,
+          13,
+          21,
+          36
+        ],
+        "relevant_doc_ids": [
+          11,
+          20,
+          12,
+          22
+        ],
+        "precision_at_5": 0.6,
+        "recall_at_5": 0.75,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.8277047941695621,
+        "latency_ms": 1.003099954687059
+      },
+      {
+        "query_id": "q07",
+        "query": "tcp ip protocol",
+        "retrieved_doc_ids": [
+          38,
+          24,
+          26
+        ],
+        "relevant_doc_ids": [
+          24,
+          26,
+          38
+        ],
+        "precision_at_5": 0.6,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.7363636171343382,
+        "latency_ms": 0.3504999913275242
+      },
+      {
+        "query_id": "q08",
+        "query": "sorting algorithms",
+        "retrieved_doc_ids": [
+          2,
+          3,
+          7,
+          16,
+          29
+        ],
+        "relevant_doc_ids": [
+          1,
+          2,
+          3,
+          36
+        ],
+        "precision_at_5": 0.4,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.855349530090474,
+        "latency_ms": 0.5744999507442117
+      },
+      {
+        "query_id": "q09",
+        "query": "graph traversal",
+        "retrieved_doc_ids": [
+          6,
+          37,
+          4,
+          7,
+          9,
+          11,
+          21,
+          36
+        ],
+        "relevant_doc_ids": [
+          4,
+          37,
+          6,
+          7
+        ],
+        "precision_at_5": 0.8,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.943624545688305,
+        "latency_ms": 1.1316000018268824
+      },
+      {
+        "query_id": "q10",
+        "query": "binary tree",
+        "retrieved_doc_ids": [
+          11,
+          12,
+          13,
+          1,
+          14,
+          4,
+          36
+        ],
+        "relevant_doc_ids": [
+          1,
+          11,
+          12,
+          13
+        ],
+        "precision_at_5": 0.8,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 1.0130000300705433
+      },
+      {
+        "query_id": "q11",
+        "query": "dynamic programming",
+        "retrieved_doc_ids": [
+          5,
+          27,
+          28
+        ],
+        "relevant_doc_ids": [
+          36,
+          5
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9173194127129571,
+        "latency_ms": 0.29200001154094934
+      },
+      {
+        "query_id": "q12",
+        "query": "acid database transactions",
+        "retrieved_doc_ids": [
+          22,
+          21,
+          23
+        ],
+        "relevant_doc_ids": [
+          20,
+          23
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 0.3333333333333333,
+        "ndcg_at_10": 0.3935773014954859,
+        "latency_ms": 0.3068000078201294
+      },
+      {
+        "query_id": "q13",
+        "query": "rest api architecture",
+        "retrieved_doc_ids": [
+          30,
+          32
+        ],
+        "relevant_doc_ids": [
+          32,
+          30
+        ],
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 0.2066000597551465
+      },
+      {
+        "query_id": "q14",
+        "query": "solid design principles",
+        "retrieved_doc_ids": [
+          31,
+          20,
+          27
+        ],
+        "relevant_doc_ids": [
+          27,
+          28,
+          31
+        ],
+        "precision_at_5": 0.4,
+        "recall_at_5": 0.6666666666666666,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9224037382324788,
+        "latency_ms": 0.28629996813833714
+      },
+      {
+        "query_id": "q15",
+        "query": "unit testing tdd",
+        "retrieved_doc_ids": [
+          35,
+          15,
+          32
+        ],
+        "relevant_doc_ids": [
+          33,
+          35
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9173194127129571,
+        "latency_ms": 0.31130004208534956
+      },
+      {
+        "query_id": "q16",
+        "query": "microservices architecture",
+        "retrieved_doc_ids": [
+          32
+        ],
+        "relevant_doc_ids": [
+          32,
+          30
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9173194127129571,
+        "latency_ms": 0.11160003487020731
+      },
+      {
+        "query_id": "q17",
+        "query": "cpu scheduling round robin",
+        "retrieved_doc_ids": [
+          16
+        ],
+        "relevant_doc_ids": [
+          16,
+          15
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9173194127129571,
+        "latency_ms": 0.14189991634339094
+      },
+      {
+        "query_id": "q18",
+        "query": "garbage collection memory management",
+        "retrieved_doc_ids": [
+          29,
+          17,
+          15,
+          5,
+          8,
+          9,
+          21,
+          39
+        ],
+        "relevant_doc_ids": [
+          17,
+          29
+        ],
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 0.8372000884264708
+      },
+      {
+        "query_id": "q19",
+        "query": "trie prefix tree",
+        "retrieved_doc_ids": [
+          14,
+          11,
+          12,
+          13,
+          36
+        ],
+        "relevant_doc_ids": [
+          11,
+          14
+        ],
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 0.8095999946817756
+      },
+      {
+        "query_id": "q20",
+        "query": "deadlock coffman conditions",
+        "retrieved_doc_ids": [
+          18
+        ],
+        "relevant_doc_ids": [
+          18,
+          19
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9173194127129571,
+        "latency_ms": 0.13379997108131647
+      },
+      {
+        "query_id": "q21",
+        "query": "nosql database",
+        "retrieved_doc_ids": [
+          21,
+          22
+        ],
+        "relevant_doc_ids": [
+          20,
+          21
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.7871546029909718,
+        "latency_ms": 0.22119993809610605
+      },
+      {
+        "query_id": "q22",
+        "query": "greedy algorithms",
+        "retrieved_doc_ids": [
+          36,
+          16,
+          29
+        ],
+        "relevant_doc_ids": [
+          36,
+          4
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.7871546029909718,
+        "latency_ms": 0.466100056655705
+      },
+      {
+        "query_id": "q23",
+        "query": "dns resolution",
+        "retrieved_doc_ids": [
+          25,
+          24
+        ],
+        "relevant_doc_ids": [
+          24,
+          25
+        ],
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 0.20380003843456507
+      },
+      {
+        "query_id": "q24",
+        "query": "git version control",
+        "retrieved_doc_ids": [
+          34,
+          19,
+          24,
+          26
+        ],
+        "relevant_doc_ids": [
+          33,
+          34
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9173194127129571,
+        "latency_ms": 0.39870000910013914
+      },
+      {
+        "query_id": "q25",
+        "query": "singly linked list",
+        "retrieved_doc_ids": [
+          37,
+          9,
+          3,
+          10
+        ],
+        "relevant_doc_ids": [
+          8,
+          9
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 0.5,
+        "ndcg_at_10": 0.5787641110093001,
+        "latency_ms": 0.5952999927103519
+      }
+    ],
+    "tfidf": [
+      {
+        "query_id": "q01",
+        "query": "binary search algorithm",
+        "retrieved_doc_ids": [
+          1,
+          36,
+          11,
+          12,
+          13,
+          4,
+          6,
+          7,
+          14,
+          2
+        ],
+        "relevant_doc_ids": [
+          1,
+          11,
+          12,
+          36
+        ],
+        "precision_at_5": 0.8,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9733434704234325,
+        "latency_ms": 2.003300003707409
+      },
+      {
+        "query_id": "q02",
+        "query": "dijkstra shortest path",
+        "retrieved_doc_ids": [
+          4,
+          36,
+          6,
+          12,
+          16
+        ],
+        "relevant_doc_ids": [
+          4,
+          6,
+          36
+        ],
+        "precision_at_5": 0.6,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 0.7847000379115343
+      },
+      {
+        "query_id": "q03",
+        "query": "hash table map",
+        "retrieved_doc_ids": [
+          10,
+          28,
+          5,
+          17,
+          22
+        ],
+        "relevant_doc_ids": [
+          8,
+          10
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9173194127129571,
+        "latency_ms": 0.6177000468596816
+      },
+      {
+        "query_id": "q04",
+        "query": "process vs thread",
+        "retrieved_doc_ids": [
+          15,
+          18,
+          39,
+          19,
+          16,
+          17,
+          25
+        ],
+        "relevant_doc_ids": [
+          16,
+          19,
+          15
+        ],
+        "precision_at_5": 0.6,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9614557747069621,
+        "latency_ms": 0.7335999980568886
+      },
+      {
+        "query_id": "q05",
+        "query": "virtual memory paging",
+        "retrieved_doc_ids": [
+          17,
+          15,
+          29,
+          5,
+          8,
+          9,
+          39
+        ],
+        "relevant_doc_ids": [
+          17,
+          29,
+          39
+        ],
+        "precision_at_5": 0.4,
+        "recall_at_5": 0.6666666666666666,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9633994599317001,
+        "latency_ms": 0.7794999983161688
+      },
+      {
+        "query_id": "q06",
+        "query": "database indexing b-tree",
+        "retrieved_doc_ids": [
+          22,
+          11,
+          12,
+          14,
+          21,
+          13,
+          36
+        ],
+        "relevant_doc_ids": [
+          11,
+          20,
+          12,
+          22
+        ],
+        "precision_at_5": 0.6,
+        "recall_at_5": 0.75,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.8277047941695621,
+        "latency_ms": 0.9878999553620815
+      },
+      {
+        "query_id": "q07",
+        "query": "tcp ip protocol",
+        "retrieved_doc_ids": [
+          38,
+          24,
+          26
+        ],
+        "relevant_doc_ids": [
+          24,
+          26,
+          38
+        ],
+        "precision_at_5": 0.6,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.7363636171343382,
+        "latency_ms": 0.3424999304115772
+      },
+      {
+        "query_id": "q08",
+        "query": "sorting algorithms",
+        "retrieved_doc_ids": [
+          16,
+          29,
+          2,
+          3,
+          7
+        ],
+        "relevant_doc_ids": [
+          1,
+          2,
+          3,
+          36
+        ],
+        "precision_at_5": 0.4,
+        "recall_at_5": 0.5,
+        "mrr": 0.3333333333333333,
+        "ndcg_at_10": 0.4880981261584533,
+        "latency_ms": 0.6137000164017081
+      },
+      {
+        "query_id": "q09",
+        "query": "graph traversal",
+        "retrieved_doc_ids": [
+          6,
+          37,
+          9,
+          11,
+          4,
+          7,
+          21,
+          36
+        ],
+        "relevant_doc_ids": [
+          4,
+          37,
+          6,
+          7
+        ],
+        "precision_at_5": 0.6,
+        "recall_at_5": 0.75,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.8830463793681594,
+        "latency_ms": 1.204199972562492
+      },
+      {
+        "query_id": "q10",
+        "query": "binary tree",
+        "retrieved_doc_ids": [
+          11,
+          12,
+          13,
+          1,
+          14,
+          4,
+          36
+        ],
+        "relevant_doc_ids": [
+          1,
+          11,
+          12,
+          13
+        ],
+        "precision_at_5": 0.8,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 1.0531999869272113
+      },
+      {
+        "query_id": "q11",
+        "query": "dynamic programming",
+        "retrieved_doc_ids": [
+          5,
+          27,
+          28
+        ],
+        "relevant_doc_ids": [
+          36,
+          5
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9173194127129571,
+        "latency_ms": 0.30259997583925724
+      },
+      {
+        "query_id": "q12",
+        "query": "acid database transactions",
+        "retrieved_doc_ids": [
+          22,
+          23,
+          21
+        ],
+        "relevant_doc_ids": [
+          20,
+          23
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 0.5,
+        "ndcg_at_10": 0.4966392596877323,
+        "latency_ms": 0.3350999904796481
+      },
+      {
+        "query_id": "q13",
+        "query": "rest api architecture",
+        "retrieved_doc_ids": [
+          30,
+          32
+        ],
+        "relevant_doc_ids": [
+          32,
+          30
+        ],
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 0.20699994638562202
+      },
+      {
+        "query_id": "q14",
+        "query": "solid design principles",
+        "retrieved_doc_ids": [
+          31,
+          20,
+          27
+        ],
+        "relevant_doc_ids": [
+          27,
+          28,
+          31
+        ],
+        "precision_at_5": 0.4,
+        "recall_at_5": 0.6666666666666666,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9224037382324788,
+        "latency_ms": 0.29500003438442945
+      },
+      {
+        "query_id": "q15",
+        "query": "unit testing tdd",
+        "retrieved_doc_ids": [
+          35,
+          15,
+          32
+        ],
+        "relevant_doc_ids": [
+          33,
+          35
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9173194127129571,
+        "latency_ms": 0.3255000337958336
+      },
+      {
+        "query_id": "q16",
+        "query": "microservices architecture",
+        "retrieved_doc_ids": [
+          32
+        ],
+        "relevant_doc_ids": [
+          32,
+          30
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9173194127129571,
+        "latency_ms": 0.11650007218122482
+      },
+      {
+        "query_id": "q17",
+        "query": "cpu scheduling round robin",
+        "retrieved_doc_ids": [
+          16
+        ],
+        "relevant_doc_ids": [
+          16,
+          15
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9173194127129571,
+        "latency_ms": 0.1542000100016594
+      },
+      {
+        "query_id": "q18",
+        "query": "garbage collection memory management",
+        "retrieved_doc_ids": [
+          29,
+          17,
+          15,
+          21,
+          5,
+          8,
+          9,
+          39
+        ],
+        "relevant_doc_ids": [
+          17,
+          29
+        ],
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 0.8923000423237681
+      },
+      {
+        "query_id": "q19",
+        "query": "trie prefix tree",
+        "retrieved_doc_ids": [
+          14,
+          11,
+          12,
+          13,
+          36
+        ],
+        "relevant_doc_ids": [
+          11,
+          14
+        ],
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 0.8058999665081501
+      },
+      {
+        "query_id": "q20",
+        "query": "deadlock coffman conditions",
+        "retrieved_doc_ids": [
+          18
+        ],
+        "relevant_doc_ids": [
+          18,
+          19
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9173194127129571,
+        "latency_ms": 0.1583000412210822
+      },
+      {
+        "query_id": "q21",
+        "query": "nosql database",
+        "retrieved_doc_ids": [
+          21,
+          22
+        ],
+        "relevant_doc_ids": [
+          20,
+          21
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.7871546029909718,
+        "latency_ms": 0.23960007820278406
+      },
+      {
+        "query_id": "q22",
+        "query": "greedy algorithms",
+        "retrieved_doc_ids": [
+          36,
+          16,
+          29
+        ],
+        "relevant_doc_ids": [
+          36,
+          4
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.7871546029909718,
+        "latency_ms": 0.49990008119493723
+      },
+      {
+        "query_id": "q23",
+        "query": "dns resolution",
+        "retrieved_doc_ids": [
+          25,
+          24
+        ],
+        "relevant_doc_ids": [
+          24,
+          25
+        ],
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 0.23420003708451986
+      },
+      {
+        "query_id": "q24",
+        "query": "git version control",
+        "retrieved_doc_ids": [
+          34,
+          19,
+          24,
+          26
+        ],
+        "relevant_doc_ids": [
+          33,
+          34
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9173194127129571,
+        "latency_ms": 0.4388000816106796
+      },
+      {
+        "query_id": "q25",
+        "query": "singly linked list",
+        "retrieved_doc_ids": [
+          37,
+          9,
+          3,
+          10
+        ],
+        "relevant_doc_ids": [
+          8,
+          9
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 0.5,
+        "ndcg_at_10": 0.5787641110093001,
+        "latency_ms": 0.6519999587908387
+      }
+    ],
+    "bm25": [
+      {
+        "query_id": "q01",
+        "query": "binary search algorithm",
+        "retrieved_doc_ids": [
+          1,
+          11,
+          12,
+          4,
+          7,
+          6,
+          13,
+          36,
+          14,
+          2
+        ],
+        "relevant_doc_ids": [
+          1,
+          11,
+          12,
+          36
+        ],
+        "precision_at_5": 0.6,
+        "recall_at_5": 0.75,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9882717888560962,
+        "latency_ms": 7.455900078639388
+      },
+      {
+        "query_id": "q02",
+        "query": "dijkstra shortest path",
+        "retrieved_doc_ids": [
+          4,
+          36,
+          6,
+          12,
+          16
+        ],
+        "relevant_doc_ids": [
+          4,
+          6,
+          36
+        ],
+        "precision_at_5": 0.6,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 2.830399898812175
+      },
+      {
+        "query_id": "q03",
+        "query": "hash table map",
+        "retrieved_doc_ids": [
+          10,
+          28,
+          5,
+          22,
+          17
+        ],
+        "relevant_doc_ids": [
+          8,
+          10
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9173194127129571,
+        "latency_ms": 2.562000066973269
+      },
+      {
+        "query_id": "q04",
+        "query": "process vs thread",
+        "retrieved_doc_ids": [
+          15,
+          19,
+          18,
+          39,
+          25,
+          16,
+          17
+        ],
+        "relevant_doc_ids": [
+          16,
+          19,
+          15
+        ],
+        "precision_at_5": 0.4,
+        "recall_at_5": 0.6666666666666666,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9823153295809968,
+        "latency_ms": 3.525999956764281
+      },
+      {
+        "query_id": "q05",
+        "query": "virtual memory paging",
+        "retrieved_doc_ids": [
+          17,
+          15,
+          29,
+          5,
+          39,
+          8,
+          9
+        ],
+        "relevant_doc_ids": [
+          17,
+          29,
+          39
+        ],
+        "precision_at_5": 0.6,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9699816683043281,
+        "latency_ms": 3.6651999689638615
+      },
+      {
+        "query_id": "q06",
+        "query": "database indexing b-tree",
+        "retrieved_doc_ids": [
+          22,
+          21,
+          12,
+          14,
+          11,
+          13,
+          36
+        ],
+        "relevant_doc_ids": [
+          11,
+          20,
+          12,
+          22
+        ],
+        "precision_at_5": 0.6,
+        "recall_at_5": 0.75,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.8028584771120824,
+        "latency_ms": 3.855000017210841
+      },
+      {
+        "query_id": "q07",
+        "query": "tcp ip protocol",
+        "retrieved_doc_ids": [
+          26,
+          38,
+          24
+        ],
+        "relevant_doc_ids": [
+          24,
+          26,
+          38
+        ],
+        "precision_at_5": 0.6,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.7591919243197319,
+        "latency_ms": 1.5469000209122896
+      },
+      {
+        "query_id": "q08",
+        "query": "sorting algorithms",
+        "retrieved_doc_ids": [
+          29,
+          16,
+          7,
+          2,
+          3
+        ],
+        "relevant_doc_ids": [
+          1,
+          2,
+          3,
+          36
+        ],
+        "precision_at_5": 0.4,
+        "recall_at_5": 0.5,
+        "mrr": 0.25,
+        "ndcg_at_10": 0.428757496710092,
+        "latency_ms": 2.9257999267429113
+      },
+      {
+        "query_id": "q09",
+        "query": "graph traversal",
+        "retrieved_doc_ids": [
+          6,
+          37,
+          9,
+          11,
+          7,
+          21,
+          4,
+          36
+        ],
+        "relevant_doc_ids": [
+          4,
+          37,
+          6,
+          7
+        ],
+        "precision_at_5": 0.6,
+        "recall_at_5": 0.75,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.886844160630022,
+        "latency_ms": 4.798299982212484
+      },
+      {
+        "query_id": "q10",
+        "query": "binary tree",
+        "retrieved_doc_ids": [
+          11,
+          12,
+          13,
+          14,
+          1,
+          4,
+          36
+        ],
+        "relevant_doc_ids": [
+          1,
+          11,
+          12,
+          13
+        ],
+        "precision_at_5": 0.8,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9967166296573448,
+        "latency_ms": 4.002499976195395
+      },
+      {
+        "query_id": "q11",
+        "query": "dynamic programming",
+        "retrieved_doc_ids": [
+          5,
+          27,
+          28
+        ],
+        "relevant_doc_ids": [
+          36,
+          5
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9173194127129571,
+        "latency_ms": 1.4567000325769186
+      },
+      {
+        "query_id": "q12",
+        "query": "acid database transactions",
+        "retrieved_doc_ids": [
+          22,
+          23,
+          21
+        ],
+        "relevant_doc_ids": [
+          20,
+          23
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 0.5,
+        "ndcg_at_10": 0.4966392596877323,
+        "latency_ms": 1.4684000052511692
+      },
+      {
+        "query_id": "q13",
+        "query": "rest api architecture",
+        "retrieved_doc_ids": [
+          32,
+          30
+        ],
+        "relevant_doc_ids": [
+          32,
+          30
+        ],
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.7098097413968655,
+        "latency_ms": 1.3605999993160367
+      },
+      {
+        "query_id": "q14",
+        "query": "solid design principles",
+        "retrieved_doc_ids": [
+          31,
+          27,
+          20
+        ],
+        "relevant_doc_ids": [
+          27,
+          28,
+          31
+        ],
+        "precision_at_5": 0.4,
+        "recall_at_5": 0.6666666666666666,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.938506417451168,
+        "latency_ms": 1.6342999879270792
+      },
+      {
+        "query_id": "q15",
+        "query": "unit testing tdd",
+        "retrieved_doc_ids": [
+          35,
+          32,
+          15
+        ],
+        "relevant_doc_ids": [
+          33,
+          35
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9173194127129571,
+        "latency_ms": 1.4076000079512596
+      },
+      {
+        "query_id": "q16",
+        "query": "microservices architecture",
+        "retrieved_doc_ids": [
+          32
+        ],
+        "relevant_doc_ids": [
+          32,
+          30
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9173194127129571,
+        "latency_ms": 0.4968000575900078
+      },
+      {
+        "query_id": "q17",
+        "query": "cpu scheduling round robin",
+        "retrieved_doc_ids": [
+          16
+        ],
+        "relevant_doc_ids": [
+          16,
+          15
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9173194127129571,
+        "latency_ms": 0.49830006901174784
+      },
+      {
+        "query_id": "q18",
+        "query": "garbage collection memory management",
+        "retrieved_doc_ids": [
+          29,
+          21,
+          17,
+          15,
+          5,
+          39,
+          8,
+          9
+        ],
+        "relevant_doc_ids": [
+          17,
+          29
+        ],
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.95583058934618,
+        "latency_ms": 4.118299926631153
+      },
+      {
+        "query_id": "q19",
+        "query": "trie prefix tree",
+        "retrieved_doc_ids": [
+          14,
+          12,
+          11,
+          13,
+          36
+        ],
+        "relevant_doc_ids": [
+          11,
+          14
+        ],
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9828422279067397,
+        "latency_ms": 2.595700090751052
+      },
+      {
+        "query_id": "q20",
+        "query": "deadlock coffman conditions",
+        "retrieved_doc_ids": [
+          18
+        ],
+        "relevant_doc_ids": [
+          18,
+          19
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9173194127129571,
+        "latency_ms": 0.5021999822929502
+      },
+      {
+        "query_id": "q21",
+        "query": "nosql database",
+        "retrieved_doc_ids": [
+          21,
+          22
+        ],
+        "relevant_doc_ids": [
+          20,
+          21
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.7871546029909718,
+        "latency_ms": 0.930099980905652
+      },
+      {
+        "query_id": "q22",
+        "query": "greedy algorithms",
+        "retrieved_doc_ids": [
+          36,
+          29,
+          16
+        ],
+        "relevant_doc_ids": [
+          36,
+          4
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.7871546029909718,
+        "latency_ms": 1.6746999463066459
+      },
+      {
+        "query_id": "q23",
+        "query": "dns resolution",
+        "retrieved_doc_ids": [
+          25,
+          24
+        ],
+        "relevant_doc_ids": [
+          24,
+          25
+        ],
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 0.9518000297248363
+      },
+      {
+        "query_id": "q24",
+        "query": "git version control",
+        "retrieved_doc_ids": [
+          34,
+          19,
+          26,
+          24
+        ],
+        "relevant_doc_ids": [
+          33,
+          34
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9173194127129571,
+        "latency_ms": 1.7782000359147787
+      },
+      {
+        "query_id": "q25",
+        "query": "singly linked list",
+        "retrieved_doc_ids": [
+          9,
+          37,
+          3,
+          10
+        ],
+        "relevant_doc_ids": [
+          8,
+          9
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9173194127129571,
+        "latency_ms": 2.01489997562021
+      }
+    ],
+    "bm25+boost": [
+      {
+        "query_id": "q01",
+        "query": "binary search algorithm",
+        "retrieved_doc_ids": [
+          1,
+          11,
+          4,
+          7,
+          6,
+          13,
+          36,
+          2,
+          3,
+          12
+        ],
+        "relevant_doc_ids": [
+          1,
+          11,
+          12,
+          36
+        ],
+        "precision_at_5": 0.4,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9686181634762167,
+        "latency_ms": 7.01089994981885
+      },
+      {
+        "query_id": "q02",
+        "query": "dijkstra shortest path",
+        "retrieved_doc_ids": [
+          4,
+          36,
+          6,
+          12,
+          16
+        ],
+        "relevant_doc_ids": [
+          4,
+          6,
+          36
+        ],
+        "precision_at_5": 0.6,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 2.6340000331401825
+      },
+      {
+        "query_id": "q03",
+        "query": "hash table map",
+        "retrieved_doc_ids": [
+          10,
+          28,
+          5,
+          22,
+          17
+        ],
+        "relevant_doc_ids": [
+          8,
+          10
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9173194127129571,
+        "latency_ms": 2.2007999941706657
+      },
+      {
+        "query_id": "q04",
+        "query": "process vs thread",
+        "retrieved_doc_ids": [
+          15,
+          25,
+          19,
+          18,
+          39,
+          16,
+          17
+        ],
+        "relevant_doc_ids": [
+          16,
+          19,
+          15
+        ],
+        "precision_at_5": 0.4,
+        "recall_at_5": 0.6666666666666666,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9662126503623075,
+        "latency_ms": 3.3161999890580773
+      },
+      {
+        "query_id": "q05",
+        "query": "virtual memory paging",
+        "retrieved_doc_ids": [
+          17,
+          29,
+          15,
+          5,
+          39,
+          8,
+          9
+        ],
+        "relevant_doc_ids": [
+          17,
+          29,
+          39
+        ],
+        "precision_at_5": 0.6,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9860843475230173,
+        "latency_ms": 3.3232999267056584
+      },
+      {
+        "query_id": "q06",
+        "query": "database indexing b-tree",
+        "retrieved_doc_ids": [
+          22,
+          21,
+          12,
+          14,
+          11,
+          13,
+          36
+        ],
+        "relevant_doc_ids": [
+          11,
+          20,
+          12,
+          22
+        ],
+        "precision_at_5": 0.6,
+        "recall_at_5": 0.75,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.8028584771120824,
+        "latency_ms": 3.526599961332977
+      },
+      {
+        "query_id": "q07",
+        "query": "tcp ip protocol",
+        "retrieved_doc_ids": [
+          26,
+          24,
+          38
+        ],
+        "relevant_doc_ids": [
+          24,
+          26,
+          38
+        ],
+        "precision_at_5": 0.6,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.8428282648809379,
+        "latency_ms": 1.4732000418007374
+      },
+      {
+        "query_id": "q08",
+        "query": "sorting algorithms",
+        "retrieved_doc_ids": [
+          16,
+          29,
+          7,
+          2,
+          3
+        ],
+        "relevant_doc_ids": [
+          1,
+          2,
+          3,
+          36
+        ],
+        "precision_at_5": 0.4,
+        "recall_at_5": 0.5,
+        "mrr": 0.25,
+        "ndcg_at_10": 0.428757496710092,
+        "latency_ms": 2.2374000400304794
+      },
+      {
+        "query_id": "q09",
+        "query": "graph traversal",
+        "retrieved_doc_ids": [
+          37,
+          6,
+          9,
+          11,
+          7,
+          21,
+          4,
+          36
+        ],
+        "relevant_doc_ids": [
+          4,
+          37,
+          6,
+          7
+        ],
+        "precision_at_5": 0.6,
+        "recall_at_5": 0.75,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.7829431828524194,
+        "latency_ms": 3.80619999486953
+      },
+      {
+        "query_id": "q10",
+        "query": "binary tree",
+        "retrieved_doc_ids": [
+          11,
+          12,
+          13,
+          14,
+          1,
+          4,
+          36
+        ],
+        "relevant_doc_ids": [
+          1,
+          11,
+          12,
+          13
+        ],
+        "precision_at_5": 0.8,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9967166296573448,
+        "latency_ms": 3.2068999717012048
+      },
+      {
+        "query_id": "q11",
+        "query": "dynamic programming",
+        "retrieved_doc_ids": [
+          5,
+          27,
+          28
+        ],
+        "relevant_doc_ids": [
+          36,
+          5
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9173194127129571,
+        "latency_ms": 1.2566999066621065
+      },
+      {
+        "query_id": "q12",
+        "query": "acid database transactions",
+        "retrieved_doc_ids": [
+          22,
+          21,
+          23
+        ],
+        "relevant_doc_ids": [
+          20,
+          23
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 0.3333333333333333,
+        "ndcg_at_10": 0.3935773014954859,
+        "latency_ms": 1.2570000253617764
+      },
+      {
+        "query_id": "q13",
+        "query": "rest api architecture",
+        "retrieved_doc_ids": [
+          32,
+          30
+        ],
+        "relevant_doc_ids": [
+          32,
+          30
+        ],
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.7098097413968655,
+        "latency_ms": 0.8142000297084451
+      },
+      {
+        "query_id": "q14",
+        "query": "solid design principles",
+        "retrieved_doc_ids": [
+          31,
+          27,
+          20
+        ],
+        "relevant_doc_ids": [
+          27,
+          28,
+          31
+        ],
+        "precision_at_5": 0.4,
+        "recall_at_5": 0.6666666666666666,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.938506417451168,
+        "latency_ms": 1.2133000418543816
+      },
+      {
+        "query_id": "q15",
+        "query": "unit testing tdd",
+        "retrieved_doc_ids": [
+          35,
+          32,
+          15
+        ],
+        "relevant_doc_ids": [
+          33,
+          35
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9173194127129571,
+        "latency_ms": 1.2021999573335052
+      },
+      {
+        "query_id": "q16",
+        "query": "microservices architecture",
+        "retrieved_doc_ids": [
+          32
+        ],
+        "relevant_doc_ids": [
+          32,
+          30
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9173194127129571,
+        "latency_ms": 0.40879996959120035
+      },
+      {
+        "query_id": "q17",
+        "query": "cpu scheduling round robin",
+        "retrieved_doc_ids": [
+          16
+        ],
+        "relevant_doc_ids": [
+          16,
+          15
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9173194127129571,
+        "latency_ms": 0.4339999286457896
+      },
+      {
+        "query_id": "q18",
+        "query": "garbage collection memory management",
+        "retrieved_doc_ids": [
+          29,
+          17,
+          21,
+          15,
+          5,
+          39,
+          8,
+          9
+        ],
+        "relevant_doc_ids": [
+          17,
+          29
+        ],
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 3.1649000011384487
+      },
+      {
+        "query_id": "q19",
+        "query": "trie prefix tree",
+        "retrieved_doc_ids": [
+          14,
+          12,
+          11,
+          13,
+          36
+        ],
+        "relevant_doc_ids": [
+          11,
+          14
+        ],
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9828422279067397,
+        "latency_ms": 2.2091999417170882
+      },
+      {
+        "query_id": "q20",
+        "query": "deadlock coffman conditions",
+        "retrieved_doc_ids": [
+          18
+        ],
+        "relevant_doc_ids": [
+          18,
+          19
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9173194127129571,
+        "latency_ms": 0.43969997204840183
+      },
+      {
+        "query_id": "q21",
+        "query": "nosql database",
+        "retrieved_doc_ids": [
+          21,
+          22
+        ],
+        "relevant_doc_ids": [
+          20,
+          21
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.7871546029909718,
+        "latency_ms": 0.8011999307200313
+      },
+      {
+        "query_id": "q22",
+        "query": "greedy algorithms",
+        "retrieved_doc_ids": [
+          36,
+          16,
+          29
+        ],
+        "relevant_doc_ids": [
+          36,
+          4
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.7871546029909718,
+        "latency_ms": 1.307800062932074
+      },
+      {
+        "query_id": "q23",
+        "query": "dns resolution",
+        "retrieved_doc_ids": [
+          25,
+          24
+        ],
+        "relevant_doc_ids": [
+          24,
+          25
+        ],
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 1.0,
+        "latency_ms": 0.9009999921545386
+      },
+      {
+        "query_id": "q24",
+        "query": "git version control",
+        "retrieved_doc_ids": [
+          34,
+          19,
+          26,
+          24
+        ],
+        "relevant_doc_ids": [
+          33,
+          34
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9173194127129571,
+        "latency_ms": 1.6472999705001712
+      },
+      {
+        "query_id": "q25",
+        "query": "singly linked list",
+        "retrieved_doc_ids": [
+          9,
+          37,
+          3,
+          10
+        ],
+        "relevant_doc_ids": [
+          8,
+          9
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9173194127129571,
+        "latency_ms": 1.7593000084161758
+      }
+    ]
+  }
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "query_id": "q24",
+    "query": "git version control",
+    "query_type": "multi_term",
+    "judgments": {
+      "34": 3,
+      "33": 1
+    },
+    "judgment_rationale": {
+      "34": "Exact primary match for Version Control Systems and Git Fundamentals.",
+      "33": "CI/CD integrates directly with version control systems."
+    }
+  },
+  {
+    "query_id": "q05",
+    "query": "virtual memory paging",
+    "query_type": "technical",
+    "judgments": {
+      "17": 3,
+      "29": 1,
+      "39": 1
+    },
+    "judgment_rationale": {
+      "17": "Exact primary match for Virtual Memory and Paging.",
+      "29": "Garbage collection manages memory space.",
+      "39": "Operating Systems overview covers memory concepts."
+    }
+  },
+  {
+    "query_id": "q25",
+    "query": "singly linked list",
+    "query_type": "multi_term",
+    "judgments": {
+      "9": 3,
+      "8": 1
+    },
+    "judgment_rationale": {
+      "9": "Exact primary match for Singly Linked List.",
+      "8": "Array is contrasted with linked list memory allocations."
+    }
+  },
+  {
+    "query_id": "q08",
+    "query": "sorting algorithms",
+    "query_type": "category_heavy",
+    "judgments": {
+      "2": 3,
+      "3": 3,
+      "1": 2,
+      "36": 1
+    },
+    "judgment_rationale": {
+      "2": "Quick sort is a primary sorting algorithm.",
+      "3": "Merge sort is a primary sorting algorithm.",
+      "1": "Binary search requires sorted array.",
+      "36": "Discusses algorithm paradigms."
+    }
+  },
+  {
+    "query_id": "q09",
+    "query": "graph traversal",
+    "query_type": "technical",
+    "judgments": {
+      "6": 3,
+      "7": 3,
+      "4": 2,
+      "37": 2
+    },
+    "judgment_rationale": {
+      "6": "BFS is a fundamental graph traversal algorithm.",
+      "7": "DFS is a fundamental graph traversal algorithm.",
+      "4": "Dijkstra traverses graphs for shortest paths.",
+      "37": "Graph representation provides adjacency structures for traversal."
+    }
+  },
+  {
+    "query_id": "q01",
+    "query": "binary search algorithm",
+    "query_type": "multi_term",
+    "judgments": {
+      "1": 3,
+      "11": 2,
+      "12": 1,
+      "36": 1
+    },
+    "judgment_rationale": {
+      "1": "Exact primary topic match for Binary Search Algorithm.",
+      "11": "Binary Search Tree uses binary search principles.",
+      "12": "Red-Black Tree is a self-balancing binary search tree.",
+      "36": "Mentions algorithm concepts in general."
+    }
+  },
+  {
+    "query_id": "q04",
+    "query": "process vs thread",
+    "query_type": "phrase",
+    "judgments": {
+      "15": 3,
+      "16": 1,
+      "19": 1
+    },
+    "judgment_rationale": {
+      "15": "Exact primary match for Process vs Thread in Operating Systems.",
+      "16": "CPU scheduling schedules processes and threads.",
+      "19": "Synchronization mechanisms apply to process/thread concurrency."
+    }
+  },
+  {
+    "query_id": "q21",
+    "query": "nosql database",
+    "query_type": "multi_term",
+    "judgments": {
+      "21": 3,
+      "20": 2
+    },
+    "judgment_rationale": {
+      "21": "Exact primary match for NoSQL Database Categories.",
+      "20": "RDBMS is contrasted with NoSQL databases."
+    }
+  }
+]

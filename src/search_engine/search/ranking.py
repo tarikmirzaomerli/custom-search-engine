@@ -125,9 +125,12 @@ class RankerFactory:
                 return TFIDFRanker()
             elif name == "bm25":
                 return BM25Ranker()
+            elif name == "hybrid":
+                from search_engine.search.hybrid_ranker import HybridRanker
+                return HybridRanker()
             else:
                 raise ValueError(
-                    f"Unknown ranker name '{ranker_arg}'. Supported: 'baseline', 'tfidf', 'bm25'."
+                    f"Unknown ranker name '{ranker_arg}'. Supported: 'baseline', 'tfidf', 'bm25', 'hybrid'."
                 )
 
         raise TypeError(f"Invalid ranker type: {type(ranker_arg)}. Expected str or RankingStrategy.")

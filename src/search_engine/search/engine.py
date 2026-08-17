@@ -6,9 +6,11 @@ from search_engine.boolean.parser import BooleanParser, BooleanSyntaxError
 from search_engine.index.inverted_index import InvertedIndex
 from search_engine.models.query import Query
 from search_engine.models.search_result import SearchResult
+from search_engine.query.normalizer import QueryNormalizer
 from search_engine.query.processor import QueryProcessor
 from search_engine.query.union import union_posting_lists
 from search_engine.search.field_boost import FieldBoostConfig, FieldBooster
+from search_engine.search.hybrid_ranker import HybridRanker
 from search_engine.search.ranking import BaselineRanker, RankerFactory
 from search_engine.search.ranking_strategy import RankingStrategy
 from search_engine.search.snippet import SnippetGenerator
@@ -35,8 +37,8 @@ class SearchEngine:
     Main Search Engine Query Execution Engine.
     
     Supports Multi-term Keyword Search, Boolean Queries, Phrase Queries,
-    Pluggable Relevance Ranking Strategies (Baseline, TF-IDF, BM25),
-    and Field Weighting & Metadata Boosting (Title, Category, Exact Title Match).
+    Pluggable Relevance Ranking Strategies (Baseline, TF-IDF, BM25, Hybrid),
+    Query Normalization, and Field Weighting & Metadata Boosting.
     """
 
     def __init__(
@@ -83,12 +85,15 @@ class SearchEngine:
         Args:
             query_text (str): Query string.
             top_k (int): Maximum number of top results to return.
-            ranker (Optional[Union[str, RankingStrategy]]): Ranker name ('baseline', 'tfidf', 'bm25', 'bm25+boost') or RankingStrategy instance.
+            ranker (Optional[Union[str, RankingStrategy]]): Ranker name ('baseline', 'tfidf', 'bm25', 'bm25+boost', 'hybrid') or RankingStrategy.
             enable_field_boosting (bool): Enables Field Weighting & Metadata Boosting if True.
             field_booster (Optional[FieldBooster]): Custom FieldBooster instance.
         """
         if not query_text or not isinstance(query_text, str) or not query_text.strip():
             return []
+
+        # Apply query normalization
+        normalized_query = QueryNormalizer.normalize(query_text)
 
         # Check if ranker name contains '+boost' suffix (e.g. 'bm25+boost')
         boost_enabled = enable_field_boosting
@@ -116,7 +121,7 @@ class SearchEngine:
                 pass
 
         return self._search_standard(
-            query_text, top_k=top_k, ranker=active_ranker, field_booster=active_booster
+            query_text if query_text else normalized_query, top_k=top_k, ranker=active_ranker, field_booster=active_booster
         )
 
     def search_boolean(
@@ -147,17 +152,38 @@ class SearchEngine:
         positive_terms = _extract_positive_terms(ast)
         unique_pos_terms = list(dict.fromkeys(positive_terms))
 
-        results: List[SearchResult] = []
+        matched_terms_map = {}
+        doc_map = {}
         for doc_id in matching_doc_ids:
             doc = self.doc_store.get(doc_id)
-            matched_terms = [
+            if doc:
+                doc_map[doc_id] = doc
+            matched_terms_map[doc_id] = [
                 t for t in unique_pos_terms
                 if self.index.contains(t) and self.index.get_postings(t).contains(doc_id)
             ]
 
-            base_score = active_ranker.score_document(doc_id, matched_terms, self.index)
-            if base_score == 0.0:
-                base_score = 1.0  # Base score for docs matched via NOT queries
+        if isinstance(active_ranker, HybridRanker):
+            scores = active_ranker.score_batch(
+                candidate_doc_ids=list(matching_doc_ids),
+                matched_terms_map=matched_terms_map,
+                index=self.index,
+                doc_map=doc_map,
+                raw_query=query_text,
+            )
+        else:
+            scores = {}
+            for doc_id in matching_doc_ids:
+                base_score = active_ranker.score_document(doc_id, matched_terms_map[doc_id], self.index)
+                if base_score == 0.0:
+                    base_score = 1.0  # Base score for docs matched via NOT queries
+                scores[doc_id] = base_score
+
+        results: List[SearchResult] = []
+        for doc_id in matching_doc_ids:
+            doc = doc_map.get(doc_id)
+            base_score = scores.get(doc_id, 0.0)
+            matched_terms = matched_terms_map.get(doc_id, [])
 
             if field_booster and doc:
                 final_score = field_booster.apply_boost(base_score, doc, matched_terms, query_text)
@@ -210,13 +236,30 @@ class SearchEngine:
             return []
 
         doc_matches = union_posting_lists(term_postings)
+        candidate_ids = list(doc_matches.keys())
+
+        matched_terms_map = {doc_id: doc_matches[doc_id]["matched_terms"] for doc_id in candidate_ids}
+        doc_map = {doc_id: self.doc_store.get(doc_id) for doc_id in candidate_ids if self.doc_store.get(doc_id)}
+
+        if isinstance(active_ranker, HybridRanker):
+            scores = active_ranker.score_batch(
+                candidate_doc_ids=candidate_ids,
+                matched_terms_map=matched_terms_map,
+                index=self.index,
+                doc_map=doc_map,
+                raw_query=query_text,
+            )
+        else:
+            scores = {
+                doc_id: active_ranker.score_document(doc_id, matched_terms_map[doc_id], self.index)
+                for doc_id in candidate_ids
+            }
+
         results: List[SearchResult] = []
-
-        for doc_id, match_info in doc_matches.items():
-            matched_terms = match_info["matched_terms"]
-            base_score = active_ranker.score_document(doc_id, matched_terms, self.index)
-
-            doc = self.doc_store.get(doc_id)
+        for doc_id in candidate_ids:
+            matched_terms = matched_terms_map[doc_id]
+            base_score = scores.get(doc_id, 0.0)
+            doc = doc_map.get(doc_id)
 
             if field_booster and doc:
                 final_score = field_booster.apply_boost(base_score, doc, matched_terms, query_text)
