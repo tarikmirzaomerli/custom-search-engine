@@ -1,0 +1,6 @@
+Metadata-Version: 2.4
+Name: custom-search-engine
+Version: 0.1.0
+Summary: A ground-up Information Retrieval and Search Engine System for CS learning
+Author: Antigravity & CS Student
+Requires-Python: >=3.11
