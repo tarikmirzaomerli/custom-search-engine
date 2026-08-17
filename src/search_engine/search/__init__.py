@@ -1,4 +1,5 @@
 from search_engine.search.engine import SearchEngine
+from search_engine.search.field_boost import FieldBoostConfig, FieldBooster
 from search_engine.search.ranking import (
     BaselineRanker,
     BM25Ranker,
@@ -15,5 +16,7 @@ __all__ = [
     "TFIDFRanker",
     "BM25Ranker",
     "RankerFactory",
+    "FieldBoostConfig",
+    "FieldBooster",
     "SnippetGenerator",
 ]

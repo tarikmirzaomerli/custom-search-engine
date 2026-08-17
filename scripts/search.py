@@ -30,14 +30,15 @@ def main():
 
     engine = SearchEngine(index=index, doc_store=doc_store)
 
-    current_ranker = "bm25"
+    current_ranker = "bm25+boost"
 
     print(f"[Ready] Indexed {index.document_count()} docs | {index.vocabulary_size()} terms in vocabulary.")
-    print("Supports Boolean & Phrase Queries and Ranking Strategies (Baseline, TF-IDF, BM25)")
+    print("Supports Field Weighting & Metadata Boosting (Title Boost, Category Boost)")
     print("Commands:")
-    print("  :ranker baseline  -> Switch to Baseline TF Ranker")
-    print("  :ranker tfidf     -> Switch to TF-IDF Ranker")
-    print("  :ranker bm25      -> Switch to BM25 Ranker (Default)")
+    print("  :ranker baseline       -> Baseline TF")
+    print("  :ranker tfidf          -> TF-IDF")
+    print("  :ranker bm25           -> BM25")
+    print("  :ranker bm25+boost     -> BM25 + Field Weighting (Default)")
     print("Type your query and press Enter. (Type 'exit' or 'quit' to exit)\n")
 
     while True:
@@ -52,11 +53,11 @@ def main():
 
             if query.lower().startswith(":ranker "):
                 rank_type = query.split(maxsplit=1)[1].lower().strip()
-                if rank_type in {"baseline", "tfidf", "bm25"}:
+                if rank_type in {"baseline", "tfidf", "bm25", "baseline+boost", "tfidf+boost", "bm25+boost"}:
                     current_ranker = rank_type
                     print(f"[Ranker switched to: {current_ranker.upper()}]\n")
                 else:
-                    print(f"[Unknown ranker: '{rank_type}'. Supported: baseline, tfidf, bm25]\n")
+                    print(f"[Unknown ranker: '{rank_type}'. Supported: baseline, tfidf, bm25, bm25+boost]\n")
                 continue
 
             try:
