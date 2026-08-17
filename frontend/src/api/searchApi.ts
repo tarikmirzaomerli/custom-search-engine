@@ -1,6 +1,6 @@
 import type { HealthResponse, Ranker, SearchResponse } from '../types/search';
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://127.0.0.1:8000';
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? '';
 
 export class ApiError extends Error {
   status: number;
@@ -29,7 +29,7 @@ export async function fetchHealth(): Promise<HealthResponse> {
 
 export async function search(
   query: string,
-  ranker: Ranker = 'bm25+boost',
+  ranker: Ranker = 'semantic_hybrid',
   topK: number = 10
 ): Promise<SearchResponse> {
   const cleanQuery = query.trim();

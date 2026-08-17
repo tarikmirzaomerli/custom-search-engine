@@ -14,6 +14,10 @@ __pycache__/
 .coverage
 htmlcov/
 
+# Generated Vector Embeddings Cache
+data/*.npy
+data/embeddings_metadata.json
+
 # IDE / Editor files
 .vscode/
 .idea/

@@ -48,7 +48,7 @@ export const App: React.FC = () => {
             <div className="homepage-landing">
               <div className="landing-brand">
                 <h1 className="landing-title">Tarık Search</h1>
-                <p className="landing-subtitle">Search through 39 computer science technical documents</p>
+                <p className="landing-subtitle">Search through 301 computer science technical documents</p>
               </div>
 
               <div className="landing-search-wrapper">

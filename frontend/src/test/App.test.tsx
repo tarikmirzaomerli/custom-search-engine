@@ -10,7 +10,7 @@ describe('Tarık Search Engine Frontend UI', () => {
   const mockHealthSuccess: HealthResponse = { status: 'ok', service: 'custom-search-engine' };
   const mockSearchSuccess: SearchResponse = {
     query: 'binary search',
-    ranker: 'bm25+boost',
+    ranker: 'semantic_hybrid',
     top_k: 10,
     total_results: 1,
     took_ms: 4.5,
@@ -112,7 +112,7 @@ describe('Tarık Search Engine Frontend UI', () => {
 
     // Verify results are cleared and homepage landing returns
     expect(screen.queryByText('Score: 41.2773')).not.toBeInTheDocument();
-    expect(screen.getByText('Search through 39 computer science technical documents')).toBeInTheDocument();
+    expect(screen.getByText('Search through 301 computer science technical documents')).toBeInTheDocument();
 
     // Verify URL q parameter is removed
     expect(window.location.search).not.toContain('q=');
@@ -167,7 +167,7 @@ describe('Tarık Search Engine Frontend UI', () => {
   it('9. renders no results state when 0 matches are returned', async () => {
     const mockEmptyResponse: SearchResponse = {
       query: 'nonexistentquery',
-      ranker: 'bm25+boost',
+      ranker: 'semantic_hybrid',
       top_k: 10,
       total_results: 0,
       took_ms: 1.2,
