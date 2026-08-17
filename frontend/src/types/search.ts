@@ -1,5 +1,25 @@
 export type Ranker = 'baseline' | 'tfidf' | 'bm25' | 'bm25+boost' | 'hybrid' | 'semantic' | 'semantic_hybrid';
 
+export interface ResultExplanation {
+  semantic_similarity?: number | null;
+  bm25_score?: number | null;
+  tfidf_score?: number | null;
+  title_match?: boolean;
+  phrase_match?: boolean;
+  matched_terms?: string[];
+  reason?: string;
+}
+
+export interface QueryAnalysis {
+  original_query: string;
+  normalized_query: string;
+  tokens: string[];
+  detected_terms: string[];
+  query_type: string;
+  is_weak_query?: boolean;
+  feedback_message?: string | null;
+}
+
 export interface SearchResult {
   rank: number;
   doc_id: number;
@@ -7,6 +27,7 @@ export interface SearchResult {
   score: number;
   category: string;
   snippet: string;
+  explanation?: ResultExplanation | null;
 }
 
 export interface SearchResponse {
@@ -16,6 +37,13 @@ export interface SearchResponse {
   total_results: number;
   took_ms: number;
   results: SearchResult[];
+  query_analysis?: QueryAnalysis | null;
+}
+
+export interface SuggestionResponse {
+  query: string;
+  suggestions: string[];
+  count: number;
 }
 
 export interface HealthResponse {

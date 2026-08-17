@@ -6,15 +6,19 @@ from search_engine.boolean.parser import BooleanParser, BooleanSyntaxError
 from search_engine.index.inverted_index import InvertedIndex
 from search_engine.models.query import Query
 from search_engine.models.search_result import SearchResult
+from search_engine.query.expansion import QueryExpander
 from search_engine.query.normalizer import QueryNormalizer
 from search_engine.query.processor import QueryProcessor
+from search_engine.query.understanding import QueryAnalysis, QueryAnalyzer
 from search_engine.query.union import union_posting_lists
+from search_engine.search.explanation import ResultExplainer
 from search_engine.search.field_boost import FieldBoostConfig, FieldBooster
 from search_engine.search.hybrid_ranker import HybridRanker
-from search_engine.search.ranking import BaselineRanker, RankerFactory
+from search_engine.search.ranking import BaselineRanker, BM25Ranker, RankerFactory, TFIDFRanker
 from search_engine.search.ranking_strategy import RankingStrategy
 from search_engine.search.semantic_ranker import SemanticHybridRanker, SemanticRanker
 from search_engine.search.snippet import SnippetGenerator
+from search_engine.search.suggestions import SuggestionEngine
 from search_engine.semantic.retriever import SemanticRetriever
 from search_engine.semantic.store import VectorStore
 from search_engine.storage.document_store import DocumentStore
@@ -41,7 +45,7 @@ class SearchEngine:
     
     Supports Multi-term Keyword Search, Boolean Queries, Phrase Queries,
     Pluggable Relevance Ranking Strategies (Baseline, TF-IDF, BM25, Hybrid, Semantic, Semantic Hybrid),
-    Query Normalization, and Field Weighting & Metadata Boosting.
+    Query Understanding, Controlled Expansion, Post-Retrieval Explainability, and Search Suggestions.
     """
 
     def __init__(
@@ -68,6 +72,12 @@ class SearchEngine:
         self.default_ranker: RankingStrategy = RankerFactory.get_ranker(default_ranker)
         self.field_booster: Optional[FieldBooster] = field_booster
 
+        # Initialize Phase 17 Modules
+        self.query_analyzer: QueryAnalyzer = QueryAnalyzer()
+        self.query_expander: QueryExpander = QueryExpander()
+        self.result_explainer: ResultExplainer = ResultExplainer()
+        self.suggestion_engine: SuggestionEngine = SuggestionEngine(doc_store=self.doc_store)
+
         # Initialize Semantic Vector Storage and Retriever
         self.vector_store: Optional[VectorStore] = vector_store
         if self.vector_store is None and len(doc_store) > 0:
@@ -81,6 +91,9 @@ class SearchEngine:
         else:
             self.semantic_retriever = None
 
+        self.bm25_ranker = BM25Ranker()
+        self.tfidf_ranker = TFIDFRanker()
+
     def _is_boolean_or_phrase_query(self, query_text: str) -> bool:
         """Determines if query text contains Boolean operators, parentheses, or phrase quotes."""
         tokens = query_text.upper().split()
@@ -88,6 +101,56 @@ class SearchEngine:
         if any(tok in ops for tok in tokens) or "(" in query_text or ")" in query_text or '"' in query_text:
             return True
         return False
+
+    def analyze_query(self, query_text: str) -> QueryAnalysis:
+        """Analyzes query intent and returns QueryAnalysis structure."""
+        return self.query_analyzer.analyze(query_text)
+
+    def suggest_queries(self, prefix: str, max_results: int = 5) -> List[str]:
+        """Returns autocomplete search suggestions for a given prefix."""
+        return self.suggestion_engine.suggest(prefix, max_results=max_results)
+
+    def _attach_explanations(
+        self,
+        results: List[SearchResult],
+        query_text: str,
+        ranker_name: str,
+    ) -> List[SearchResult]:
+        """Attaches real score explanations to SearchResult objects post-retrieval without altering rank order."""
+        if not results:
+            return []
+
+        # Precompute semantic similarities if retriever is available
+        sem_sim_map: Dict[int, float] = {}
+        if self.semantic_retriever:
+            all_sims = self.semantic_retriever.compute_similarity_all(query_text)
+            sem_sim_map = all_sims
+
+        for res in results:
+            sem_sim = sem_sim_map.get(res.doc_id)
+            bm25_score = (
+                self.bm25_ranker.score_document(res.doc_id, res.matched_terms, self.index)
+                if res.matched_terms else None
+            )
+            tfidf_score = (
+                self.tfidf_ranker.score_document(res.doc_id, res.matched_terms, self.index)
+                if res.matched_terms else None
+            )
+
+            exp = self.result_explainer.explain(
+                query=query_text,
+                title=res.title,
+                snippet=res.snippet,
+                matched_terms=res.matched_terms,
+                score=res.score,
+                ranker_name=ranker_name,
+                semantic_sim=sem_sim,
+                bm25_score=bm25_score,
+                tfidf_score=tfidf_score,
+            )
+            res.explanation = exp.to_dict()
+
+        return results
 
     def search(
         self,
@@ -98,7 +161,7 @@ class SearchEngine:
         field_booster: Optional[FieldBooster] = None,
     ) -> List[SearchResult]:
         """
-        Main search API. Auto-detects Boolean/Phrase queries or falls back to multi-term keyword/semantic search.
+        Main search API. Executes search, applies ranking, and attaches result explanations.
         """
         if not query_text or not isinstance(query_text, str) or not query_text.strip():
             return []
@@ -122,25 +185,30 @@ class SearchEngine:
         if boost_enabled and active_booster is None:
             active_booster = FieldBooster()
 
+        ranker_str = str(ranker_input) if ranker_input else "baseline"
+
         # Pure Semantic Search Execution Path
         if isinstance(active_ranker, SemanticRanker) or (
             isinstance(ranker_input, str) and ranker_input.lower().strip() == "semantic"
         ):
-            return self._search_semantic(query_text, top_k=top_k, field_booster=active_booster)
+            results = self._search_semantic(query_text, top_k=top_k, field_booster=active_booster)
+            return self._attach_explanations(results, query_text, ranker_str)
 
         # Boolean or Phrase Query Execution Path
         if self._is_boolean_or_phrase_query(query_text):
             try:
-                return self.search_boolean(
+                results = self.search_boolean(
                     query_text, top_k=top_k, ranker=active_ranker, field_booster=active_booster
                 )
+                return self._attach_explanations(results, query_text, ranker_str)
             except BooleanSyntaxError:
                 # Fallback to standard search if parse fails
                 pass
 
-        return self._search_standard(
+        results = self._search_standard(
             query_text if query_text else normalized_query, top_k=top_k, ranker=active_ranker, field_booster=active_booster
         )
+        return self._attach_explanations(results, query_text, ranker_str)
 
     def _search_semantic(
         self,

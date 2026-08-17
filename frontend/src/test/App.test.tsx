@@ -2,7 +2,7 @@ import { render, screen, fireEvent, waitFor, act } from '@testing-library/react'
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import App from '../App';
 import * as searchApi from '../api/searchApi';
-import type { SearchResponse, HealthResponse } from '../types/search';
+import type { SearchResponse, HealthResponse, SuggestionResponse } from '../types/search';
 
 vi.mock('../api/searchApi');
 
@@ -22,8 +22,24 @@ describe('Tarık Search Engine Frontend UI', () => {
         score: 41.2773,
         category: 'Algorithms',
         snippet: 'Binary search is an efficient searching algorithm in sorted arrays.',
+        explanation: {
+          semantic_similarity: 0.82,
+          bm25_score: 4.25,
+          title_match: true,
+          phrase_match: true,
+          matched_terms: ['binary', 'search'],
+          reason: 'Strong semantic match • Title match',
+        },
       },
     ],
+    query_analysis: {
+      original_query: 'binary search',
+      normalized_query: 'binary search',
+      tokens: ['binary', 'search'],
+      detected_terms: ['binary', 'search'],
+      query_type: 'conceptual',
+      is_weak_query: false,
+    },
   };
 
   const mockSecondSearchSuccess: SearchResponse = {
@@ -44,12 +60,46 @@ describe('Tarık Search Engine Frontend UI', () => {
     ],
   };
 
+  const mockWeakQuerySearchSuccess: SearchResponse = {
+    query: 'tree',
+    ranker: 'semantic_hybrid',
+    top_k: 10,
+    total_results: 1,
+    took_ms: 2.1,
+    results: [
+      {
+        rank: 1,
+        doc_id: 1,
+        title: 'Binary Search Algorithm',
+        score: 10.0,
+        category: 'Algorithms',
+        snippet: 'Binary search tree overview.',
+      },
+    ],
+    query_analysis: {
+      original_query: 'tree',
+      normalized_query: 'tree',
+      tokens: ['tree'],
+      detected_terms: ['tree'],
+      query_type: 'broad',
+      is_weak_query: true,
+      feedback_message: "Your query 'tree' is very broad. Consider adding technical details.",
+    },
+  };
+
+  const mockSuggestions: SuggestionResponse = {
+    query: 'virtual',
+    suggestions: ['Virtual Memory Paging', 'Virtual Machine Architecture'],
+    count: 2,
+  };
+
   beforeEach(() => {
     vi.resetAllMocks();
     localStorage.clear();
     window.history.pushState({}, '', '/');
     vi.mocked(searchApi.fetchHealth).mockResolvedValue(mockHealthSuccess);
     vi.mocked(searchApi.search).mockResolvedValue(mockSearchSuccess);
+    vi.mocked(searchApi.fetchSuggestions).mockResolvedValue(mockSuggestions);
   });
 
   const findTitleElement = (titleText: string = 'Binary Search Algorithm') =>
@@ -289,5 +339,60 @@ describe('Tarık Search Engine Frontend UI', () => {
     });
 
     expect(screen.getByText('Data Structures')).toBeInTheDocument();
+  });
+
+  it('14. PHASE 17: toggles collapsible "Why this result?" match explanation accordion', async () => {
+    render(<App />);
+    const input = screen.getByPlaceholderText(/Search algorithms, data structures/i);
+    const button = screen.getByRole('button', { name: /Submit search/i });
+
+    fireEvent.change(input, { target: { value: 'binary search' } });
+    fireEvent.click(button);
+
+    await waitFor(() => {
+      expect(findTitleElement()).toBeInTheDocument();
+    });
+
+    const toggleBtn = screen.getByRole('button', { name: /Why this result/i });
+    expect(toggleBtn).toBeInTheDocument();
+
+    fireEvent.click(toggleBtn);
+
+    expect(screen.getByText(/Strong semantic match/i)).toBeInTheDocument();
+    expect(screen.getByText(/Semantic Match \(82\.0%\)/i)).toBeInTheDocument();
+    expect(screen.getByText('Title Match')).toBeInTheDocument();
+  });
+
+  it('15. PHASE 17: displays weak query feedback warning banner when provided', async () => {
+    vi.mocked(searchApi.search).mockResolvedValueOnce(mockWeakQuerySearchSuccess);
+
+    render(<App />);
+    const input = screen.getByPlaceholderText(/Search algorithms, data structures/i);
+    const button = screen.getByRole('button', { name: /Submit search/i });
+
+    fireEvent.change(input, { target: { value: 'tree' } });
+    fireEvent.click(button);
+
+    await waitFor(() => {
+      expect(screen.getByRole('alert')).toBeInTheDocument();
+      expect(screen.getByText(/Your query 'tree' is very broad/i)).toBeInTheDocument();
+    });
+  });
+
+  it('16. PHASE 17: fetches and renders autocomplete suggestions when typing in search input', async () => {
+    render(<App />);
+    const input = screen.getByPlaceholderText(/Search algorithms, data structures/i);
+
+    fireEvent.focus(input);
+    fireEvent.change(input, { target: { value: 'virtual' } });
+
+    await waitFor(() => {
+      expect(searchApi.fetchSuggestions).toHaveBeenCalledWith('virtual', 5);
+    });
+
+    await waitFor(() => {
+      expect(screen.getByText('Virtual Memory Paging')).toBeInTheDocument();
+      expect(screen.getByText('Virtual Machine Architecture')).toBeInTheDocument();
+    });
   });
 });

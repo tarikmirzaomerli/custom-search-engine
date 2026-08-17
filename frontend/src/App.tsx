@@ -1,4 +1,5 @@
 import React from 'react';
+import { AlertCircle } from 'lucide-react';
 import { EmptyState } from './components/EmptyState';
 import { ErrorState } from './components/ErrorState';
 import { Header } from './components/Header';
@@ -37,6 +38,7 @@ export const App: React.FC = () => {
   };
 
   const isSearchResultsView = hasSearched || loading || error || (searchResponse && searchResponse.results.length > 0);
+  const feedbackMsg = searchResponse?.query_analysis?.feedback_message;
 
   return (
     <div className="tarik-app">
@@ -100,6 +102,13 @@ export const App: React.FC = () => {
                 setTopK={setTopK}
                 disabled={loading}
               />
+
+              {feedbackMsg && (
+                <div className="query-feedback-banner" role="alert">
+                  <AlertCircle size={16} className="icon-feedback" />
+                  <span>{feedbackMsg}</span>
+                </div>
+              )}
 
               {loading && <LoadingState />}
 

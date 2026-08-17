@@ -1,4 +1,4 @@
-import type { HealthResponse, Ranker, SearchResponse } from '../types/search';
+import type { HealthResponse, Ranker, SearchResponse, SuggestionResponse } from '../types/search';
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? '';
 
@@ -24,6 +24,29 @@ export async function fetchHealth(): Promise<HealthResponse> {
   } catch (error) {
     if (error instanceof ApiError) throw error;
     throw new ApiError('Unable to connect to search server.', 0);
+  }
+}
+
+export async function fetchSuggestions(query: string, limit: number = 5): Promise<SuggestionResponse> {
+  const clean = query.trim();
+  if (!clean) {
+    return { query: '', suggestions: [], count: 0 };
+  }
+
+  const params = new URLSearchParams({ q: clean, limit: limit.toString() });
+  const url = `${API_BASE_URL}/api/suggestions?${params.toString()}`;
+
+  try {
+    const response = await fetch(url, {
+      method: 'GET',
+      headers: { Accept: 'application/json' },
+    });
+    if (!response.ok) {
+      return { query: clean, suggestions: [], count: 0 };
+    }
+    return await response.json();
+  } catch {
+    return { query: clean, suggestions: [], count: 0 };
   }
 }
 

@@ -3,7 +3,7 @@ import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from search_engine.api.dependencies import initialize_search_engine
-from search_engine.api.routes import health_router, search_router
+from search_engine.api.routes import health_router, search_router, suggestions_router
 
 
 @asynccontextmanager
@@ -52,3 +52,4 @@ app.add_middleware(
 # Register API Routers
 app.include_router(health_router)
 app.include_router(search_router)
+app.include_router(suggestions_router)

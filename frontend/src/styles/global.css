@@ -616,3 +616,135 @@ mark.search-highlight {
     gap: 8px;
   }
 }
+
+/* Phase 17 — Search Explanation & Query Feedback Styles */
+.btn-toggle-explanation {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: 1px solid var(--border-subtle);
+  color: var(--color-primary);
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  margin-left: 12px;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.btn-toggle-explanation:hover {
+  background-color: var(--bg-subtle);
+  border-color: var(--color-primary);
+}
+
+.explanation-accordion-panel {
+  margin-top: 8px;
+  padding: 10px 14px;
+  background-color: #f8f9fa;
+  border-left: 3px solid var(--color-primary);
+  border-radius: 4px;
+  font-size: 0.8125rem;
+  color: var(--text-main);
+  animation: fadeIn 0.15s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-2px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.explanation-reason-text {
+  margin-bottom: 6px;
+  color: #3c4043;
+}
+
+.explanation-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.exp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.badge-semantic {
+  background-color: #e6f4ea;
+  color: #137333;
+}
+
+.badge-title {
+  background-color: #e8f0fe;
+  color: #1a73e8;
+}
+
+.badge-phrase {
+  background-color: #fce8e6;
+  color: #c5221f;
+}
+
+.badge-terms {
+  background-color: #f1f3f4;
+  color: #5f6368;
+}
+
+.explanation-scores-grid {
+  display: flex;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  border-top: 1px dashed var(--border-subtle);
+  padding-top: 6px;
+}
+
+.score-metric {
+  display: flex;
+  gap: 4px;
+}
+
+.metric-label {
+  color: var(--text-muted);
+}
+
+.metric-val {
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+/* Query Feedback Banner */
+.query-feedback-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #fef7e0;
+  border: 1px solid #feefc3;
+  color: #b06000;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  margin-bottom: 16px;
+  max-width: 680px;
+}
+
+.icon-feedback {
+  color: #b06000;
+  flex-shrink: 0;
+}
+
+.icon-sparkle {
+  color: var(--color-primary);
+}
+
+.selected-item {
+  background-color: var(--bg-hover);
+}

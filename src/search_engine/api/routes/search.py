@@ -52,14 +52,17 @@ def search(
 
     canonical_ranker = ALLOWED_RANKERS[clean_ranker_raw]
 
-    # 3. Execute Search and Measure Took Latency
+    # 3. Analyze Query (Query Understanding)
+    query_analysis = engine.analyze_query(clean_q)
+
+    # 4. Execute Search and Measure Took Latency
     t0 = time.perf_counter()
     search_results = engine.search(clean_q, top_k=top_k, ranker=canonical_ranker)
     t1 = time.perf_counter()
 
     took_ms = round((t1 - t0) * 1000.0, 4)
 
-    # 4. Map SearchResult objects to Pydantic Response Items
+    # 5. Map SearchResult objects to Pydantic Response Items
     item_responses: List[SearchResultItemResponse] = []
     for rank_idx, res in enumerate(search_results, start=1):
         cat = "N/A"
@@ -77,6 +80,7 @@ def search(
                 score=round(res.score, 4),
                 category=cat,
                 snippet=snip,
+                explanation=res.explanation,
             )
         )
 
@@ -87,4 +91,5 @@ def search(
         total_results=len(item_responses),
         took_ms=took_ms,
         results=item_responses,
+        query_analysis=query_analysis.to_dict(),
     )
