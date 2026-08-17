@@ -1,8 +1,9 @@
 from typing import List, Set
 
-from search_engine.boolean.ast import AndNode, ASTNode, NotNode, OrNode, TermNode
+from search_engine.boolean.ast import AndNode, ASTNode, NotNode, OrNode, PhraseNode, TermNode
 from search_engine.index.intersection import (
     difference_posting_lists,
+    intersect_positional_multi,
     union_posting_lists_sorted,
 )
 from search_engine.index.inverted_index import InvertedIndex
@@ -29,11 +30,12 @@ def _intersect_sorted_doc_ids(left: List[int], right: List[int]) -> List[int]:
 
 class BooleanQueryEvaluator:
     """
-    Evaluates a Boolean AST against an InvertedIndex using set operations:
-      - TermNode -> Retrieves sorted doc_ids from InvertedIndex
-      - AndNode  -> Intersects left and right doc_ids: O(N + M)
-      - OrNode   -> Unions left and right doc_ids: O(N + M)
-      - NotNode  -> Complements child doc_ids against total collection doc_ids: O(N + M)
+    Evaluates a Boolean & Phrase AST against an InvertedIndex using set and positional operations:
+      - TermNode   -> Retrieves sorted doc_ids from InvertedIndex
+      - PhraseNode -> Executes positional intersection across phrase terms
+      - AndNode    -> Intersects left and right doc_ids: O(N + M)
+      - OrNode     -> Unions left and right doc_ids: O(N + M)
+      - NotNode    -> Complements child doc_ids against total collection doc_ids: O(N + M)
     """
 
     def __init__(self, index: InvertedIndex) -> None:
@@ -49,6 +51,8 @@ class BooleanQueryEvaluator:
 
         if isinstance(node, TermNode):
             return self._evaluate_term(node)
+        elif isinstance(node, PhraseNode):
+            return self._evaluate_phrase(node)
         elif isinstance(node, AndNode):
             return self._evaluate_and(node)
         elif isinstance(node, OrNode):
@@ -61,15 +65,25 @@ class BooleanQueryEvaluator:
     def _evaluate_term(self, node: TermNode) -> List[int]:
         term = node.term
         if not self.index.contains(term):
-            # Unknown term returns empty list
             return []
         posting_list = self.index.get_postings(term)
         return [p.doc_id for p in posting_list]
 
+    def _evaluate_phrase(self, node: PhraseNode) -> List[int]:
+        if not node.terms:
+            return []
+
+        posting_lists = []
+        for term in node.terms:
+            if not self.index.contains(term):
+                return []
+            posting_lists.append(self.index.get_postings(term))
+
+        return intersect_positional_multi(posting_lists)
+
     def _evaluate_and(self, node: AndNode) -> List[int]:
         left_docs = self.evaluate(node.left)
         if not left_docs:
-            # Short-circuit: empty AND anything is empty
             return []
         right_docs = self.evaluate(node.right)
         return _intersect_sorted_doc_ids(left_docs, right_docs)

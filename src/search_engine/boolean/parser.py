@@ -1,6 +1,6 @@
 from typing import List, Optional
 
-from search_engine.boolean.ast import AndNode, ASTNode, NotNode, OrNode, TermNode
+from search_engine.boolean.ast import AndNode, ASTNode, NotNode, OrNode, PhraseNode, TermNode
 from search_engine.boolean.lexer import BooleanLexer, BooleanToken, TokenType
 from search_engine.query.processor import QueryProcessor
 
@@ -12,14 +12,14 @@ class BooleanSyntaxError(ValueError):
 
 class BooleanParser:
     """
-    Recursive Descent Parser for Boolean search queries.
+    Recursive Descent Parser for Boolean & Phrase search queries.
     
     Grammar:
       expression       := or_expression
       or_expression    := and_expression ("OR" and_expression)*
       and_expression   := unary_expression (("AND" | implicit_and) unary_expression)*
       unary_expression := "NOT" unary_expression | primary
-      primary          := TERM | "(" expression ")"
+      primary          := TERM | PHRASE | "(" expression ")"
       
     Precedence: NOT > AND > OR
     """
@@ -88,7 +88,9 @@ class BooleanParser:
     def _parse_and_expression(self) -> ASTNode:
         left = self._parse_unary_expression()
 
-        while self._current_token().type in (TokenType.AND, TokenType.NOT, TokenType.TERM, TokenType.LPAREN):
+        while self._current_token().type in (
+            TokenType.AND, TokenType.NOT, TokenType.TERM, TokenType.PHRASE, TokenType.LPAREN
+        ):
             if self._current_token().type == TokenType.AND:
                 self._consume(TokenType.AND)
             right = self._parse_unary_expression()
@@ -108,10 +110,16 @@ class BooleanParser:
 
         if token.type == TokenType.TERM:
             self._consume(TokenType.TERM)
-            # Normalize the term using QueryProcessor
             q = self.query_processor.process(token.value)
             norm_term = q.terms[0] if q.terms else token.value.lower()
             return TermNode(term=norm_term)
+
+        elif token.type == TokenType.PHRASE:
+            self._consume(TokenType.PHRASE)
+            raw_phrase = token.value
+            q = self.query_processor.process(raw_phrase)
+            norm_terms = q.terms
+            return PhraseNode(raw_phrase=raw_phrase, terms=norm_terms)
 
         elif token.type == TokenType.LPAREN:
             self._consume(TokenType.LPAREN)

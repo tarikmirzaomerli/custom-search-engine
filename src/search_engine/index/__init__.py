@@ -1,6 +1,8 @@
 from search_engine.index.index_builder import IndexBuilder
 from search_engine.index.intersection import (
     difference_posting_lists,
+    intersect_positional,
+    intersect_positional_multi,
     intersect_posting_lists,
     union_posting_lists_sorted,
 )
@@ -14,4 +16,6 @@ __all__ = [
     "intersect_posting_lists",
     "union_posting_lists_sorted",
     "difference_posting_lists",
+    "intersect_positional",
+    "intersect_positional_multi",
 ]

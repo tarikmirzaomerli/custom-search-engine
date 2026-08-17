@@ -21,6 +21,16 @@ class TermNode(ASTNode):
 
 
 @dataclass
+class PhraseNode(ASTNode):
+    """Represents a phrase search node containing raw phrase text and normalized terms."""
+    raw_phrase: str
+    terms: List[str]
+
+    def __repr__(self) -> str:
+        return f"PhraseNode('{self.raw_phrase}', terms={self.terms})"
+
+
+@dataclass
 class AndNode(ASTNode):
     """Represents a binary AND intersection node (left AND right)."""
     left: ASTNode

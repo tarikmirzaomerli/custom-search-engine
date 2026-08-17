@@ -1,6 +1,6 @@
 from typing import List, Optional, Set
 
-from search_engine.boolean.ast import AndNode, ASTNode, NotNode, OrNode, TermNode
+from search_engine.boolean.ast import AndNode, ASTNode, NotNode, OrNode, PhraseNode, TermNode
 from search_engine.boolean.evaluator import BooleanQueryEvaluator
 from search_engine.boolean.parser import BooleanParser, BooleanSyntaxError
 from search_engine.index.inverted_index import InvertedIndex
@@ -19,10 +19,11 @@ def _extract_positive_terms(node: Optional[ASTNode]) -> List[str]:
         return []
     if isinstance(node, TermNode):
         return [node.term]
+    elif isinstance(node, PhraseNode):
+        return node.terms
     elif isinstance(node, AndNode) or isinstance(node, OrNode):
         return _extract_positive_terms(node.left) + _extract_positive_terms(node.right)
     elif isinstance(node, NotNode):
-        # Do not include terms that are negated in positive terms list
         return []
     return []
 
@@ -31,7 +32,7 @@ class SearchEngine:
     """
     Main Search Engine Query Execution Engine.
     
-    Supports both Phase 5 Keyword Search and Phase 6 Boolean Query Search (AND, OR, NOT, Parentheses).
+    Supports Phase 5 Multi-term Keyword Search, Phase 6 Boolean Queries, and Phase 7 Phrase Queries.
     """
 
     def __init__(
@@ -52,33 +53,33 @@ class SearchEngine:
         self.boolean_parser: BooleanParser = BooleanParser(query_processor=self.query_processor)
         self.boolean_evaluator: BooleanQueryEvaluator = BooleanQueryEvaluator(index=self.index)
 
-    def _is_boolean_query(self, query_text: str) -> bool:
-        """Determines if query text contains Boolean operators or parentheses."""
+    def _is_boolean_or_phrase_query(self, query_text: str) -> bool:
+        """Determines if query text contains Boolean operators, parentheses, or phrase quotes."""
         tokens = query_text.upper().split()
         ops = {"AND", "OR", "NOT"}
-        if any(tok in ops for tok in tokens) or "(" in query_text or ")" in query_text:
+        if any(tok in ops for tok in tokens) or "(" in query_text or ")" in query_text or '"' in query_text:
             return True
         return False
 
     def search(self, query_text: str, top_k: int = 10) -> List[SearchResult]:
         """
-        Main search API. Auto-detects Boolean queries or falls back to multi-term keyword search.
+        Main search API. Auto-detects Boolean/Phrase queries or falls back to multi-term keyword search.
         """
         if not query_text or not isinstance(query_text, str) or not query_text.strip():
             return []
 
-        if self._is_boolean_query(query_text):
+        if self._is_boolean_or_phrase_query(query_text):
             try:
                 return self.search_boolean(query_text, top_k=top_k)
             except BooleanSyntaxError:
-                # Fallback to standard search if boolean parse fails gracefully
+                # Fallback to standard search if parse fails
                 pass
 
         return self._search_standard(query_text, top_k=top_k)
 
     def search_boolean(self, query_text: str, top_k: int = 10) -> List[SearchResult]:
         """
-        Executes a Boolean search query using Lexer -> Parser -> AST -> Evaluator.
+        Executes a Boolean or Phrase search query using Lexer -> Parser -> AST -> Evaluator.
         """
         if not query_text or not isinstance(query_text, str) or not query_text.strip():
             return []
@@ -87,7 +88,6 @@ class SearchEngine:
         if ast is None:
             return []
 
-        # Evaluate AST to get exact matching doc_ids
         matching_doc_ids = self.boolean_evaluator.evaluate(ast)
         if not matching_doc_ids:
             return []
@@ -98,12 +98,11 @@ class SearchEngine:
         results: List[SearchResult] = []
         for doc_id in matching_doc_ids:
             doc = self.doc_store.get(doc_id)
-            matched_terms = [t for t in unique_pos_terms if self.index.get_postings(t).contains(doc_id)]
+            matched_terms = [t for t in unique_pos_terms if self.index.contains(t) and self.index.get_postings(t).contains(doc_id)]
 
-            # Compute baseline score over positive terms
             score = BaselineRanker.score_document(doc_id, matched_terms, self.index)
             if score == 0.0:
-                score = 1.0  # Base score for docs matched via NOT query
+                score = 1.0
 
             title = doc.title if doc else f"Document #{doc_id}"
             snippet = (
