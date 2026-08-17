@@ -33,6 +33,14 @@ class DocumentStore:
         """Checks if a doc_id exists in the store."""
         return doc_id in self._store
 
+    def count(self) -> int:
+        """Returns the number of documents in the store."""
+        return len(self._store)
+
+    def get_all(self) -> Iterable[Document]:
+        """Returns iterable of all documents in the store."""
+        return list(self._store.values())
+
     def __len__(self) -> int:
         return len(self._store)
 

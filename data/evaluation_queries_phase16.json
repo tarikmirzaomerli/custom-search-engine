@@ -1,0 +1,934 @@
+[
+  {
+    "query_id": "q01",
+    "query": "binary search algorithm",
+    "query_type": "multi_term",
+    "judgments": {
+      "1": 3,
+      "11": 2,
+      "12": 1,
+      "36": 1
+    },
+    "judgment_rationale": {
+      "1": "Exact primary topic match for Binary Search Algorithm.",
+      "11": "Binary Search Tree uses binary search principles.",
+      "12": "Red-Black Tree is a self-balancing binary search tree.",
+      "36": "Mentions algorithm concepts in general."
+    }
+  },
+  {
+    "query_id": "q02",
+    "query": "dijkstra shortest path",
+    "query_type": "technical",
+    "judgments": {
+      "4": 3,
+      "6": 1,
+      "36": 1
+    },
+    "judgment_rationale": {
+      "4": "Exact primary match for Dijkstra's Shortest Path Algorithm.",
+      "6": "BFS finds unweighted shortest path.",
+      "36": "Dijkstra is a greedy algorithm discussed under greedy principles."
+    }
+  },
+  {
+    "query_id": "q03",
+    "query": "hash table map",
+    "query_type": "multi_term",
+    "judgments": {
+      "10": 3,
+      "8": 1
+    },
+    "judgment_rationale": {
+      "10": "Exact primary match for Hash Table and Hash Map.",
+      "8": "Array is a linear data structure often contrasted with hash tables."
+    }
+  },
+  {
+    "query_id": "q04",
+    "query": "process vs thread",
+    "query_type": "phrase",
+    "judgments": {
+      "15": 3,
+      "16": 1,
+      "19": 1
+    },
+    "judgment_rationale": {
+      "15": "Exact primary match for Process vs Thread in Operating Systems.",
+      "16": "CPU scheduling schedules processes and threads.",
+      "19": "Synchronization mechanisms apply to process/thread concurrency."
+    }
+  },
+  {
+    "query_id": "q05",
+    "query": "virtual memory paging",
+    "query_type": "technical",
+    "judgments": {
+      "17": 3,
+      "29": 1,
+      "39": 1
+    },
+    "judgment_rationale": {
+      "17": "Exact primary match for Virtual Memory and Paging.",
+      "29": "Garbage collection manages memory space.",
+      "39": "Operating Systems overview covers memory concepts."
+    }
+  },
+  {
+    "query_id": "q06",
+    "query": "database indexing b-tree",
+    "query_type": "multi_term",
+    "judgments": {
+      "22": 3,
+      "20": 2,
+      "11": 1,
+      "12": 1
+    },
+    "judgment_rationale": {
+      "22": "Exact primary match for Database Indexing and B-Tree Indexes.",
+      "20": "RDBMS relies heavily on indexing.",
+      "11": "B-Tree is related to search trees.",
+      "12": "Red-black tree is an alternative balanced search tree."
+    }
+  },
+  {
+    "query_id": "q07",
+    "query": "tcp ip protocol",
+    "query_type": "technical",
+    "judgments": {
+      "24": 3,
+      "26": 2,
+      "38": 1
+    },
+    "judgment_rationale": {
+      "24": "Exact primary match for TCP/IP Protocol Suite Architecture.",
+      "26": "UDP vs TCP compares transport protocols.",
+      "38": "General overview of networking."
+    }
+  },
+  {
+    "query_id": "q08",
+    "query": "sorting algorithms",
+    "query_type": "category_heavy",
+    "judgments": {
+      "2": 3,
+      "3": 3,
+      "1": 2,
+      "36": 1
+    },
+    "judgment_rationale": {
+      "2": "Quick sort is a primary sorting algorithm.",
+      "3": "Merge sort is a primary sorting algorithm.",
+      "1": "Binary search requires sorted array.",
+      "36": "Discusses algorithm paradigms."
+    }
+  },
+  {
+    "query_id": "q09",
+    "query": "graph traversal",
+    "query_type": "technical",
+    "judgments": {
+      "6": 3,
+      "7": 3,
+      "4": 2,
+      "37": 2
+    },
+    "judgment_rationale": {
+      "6": "BFS is a fundamental graph traversal algorithm.",
+      "7": "DFS is a fundamental graph traversal algorithm.",
+      "4": "Dijkstra traverses graphs for shortest paths.",
+      "37": "Graph representation provides adjacency structures for traversal."
+    }
+  },
+  {
+    "query_id": "q10",
+    "query": "binary tree",
+    "query_type": "multi_term",
+    "judgments": {
+      "11": 3,
+      "12": 3,
+      "13": 2,
+      "1": 1
+    },
+    "judgment_rationale": {
+      "11": "Binary Search Tree is a primary binary tree structure.",
+      "12": "Red-Black Tree is a self-balancing binary search tree.",
+      "13": "Binary Heap is implemented as a complete binary tree.",
+      "1": "Binary search algorithm operates on sorted ranges."
+    }
+  },
+  {
+    "query_id": "q11",
+    "query": "dynamic programming",
+    "query_type": "single_term",
+    "judgments": {
+      "5": 3,
+      "36": 1
+    },
+    "judgment_rationale": {
+      "5": "Exact primary match for Dynamic Programming Principles.",
+      "36": "Greedy algorithms are contrasted with dynamic programming."
+    }
+  },
+  {
+    "query_id": "q12",
+    "query": "acid database transactions",
+    "query_type": "technical",
+    "judgments": {
+      "23": 3,
+      "20": 2
+    },
+    "judgment_rationale": {
+      "23": "Exact primary match for ACID Properties in Database Transactions.",
+      "20": "RDBMS enforces ACID properties."
+    }
+  },
+  {
+    "query_id": "q13",
+    "query": "rest api architecture",
+    "query_type": "multi_term",
+    "judgments": {
+      "30": 3,
+      "32": 1
+    },
+    "judgment_rationale": {
+      "30": "Exact primary match for REST API Architectural Style.",
+      "32": "Microservices communicate via REST APIs."
+    }
+  },
+  {
+    "query_id": "q14",
+    "query": "solid design principles",
+    "query_type": "title_heavy",
+    "judgments": {
+      "31": 3,
+      "27": 1,
+      "28": 1
+    },
+    "judgment_rationale": {
+      "31": "Exact primary match for SOLID Design Principles.",
+      "27": "OOP principles relate closely to SOLID.",
+      "28": "Functional programming contrasts with OOP/SOLID."
+    }
+  },
+  {
+    "query_id": "q15",
+    "query": "unit testing tdd",
+    "query_type": "multi_term",
+    "judgments": {
+      "35": 3,
+      "33": 1
+    },
+    "judgment_rationale": {
+      "35": "Exact primary match for Unit Testing and TDD.",
+      "33": "CI/CD automates running unit tests."
+    }
+  },
+  {
+    "query_id": "q16",
+    "query": "microservices architecture",
+    "query_type": "multi_term",
+    "judgments": {
+      "32": 3,
+      "30": 1
+    },
+    "judgment_rationale": {
+      "32": "Exact primary match for Microservices vs Monolithic Architecture.",
+      "30": "REST API is commonly used in microservices."
+    }
+  },
+  {
+    "query_id": "q17",
+    "query": "cpu scheduling round robin",
+    "query_type": "technical",
+    "judgments": {
+      "16": 3,
+      "15": 1
+    },
+    "judgment_rationale": {
+      "16": "Exact primary match for CPU Scheduling Algorithms.",
+      "15": "Processes and threads are what CPU schedulers schedule."
+    }
+  },
+  {
+    "query_id": "q18",
+    "query": "garbage collection memory management",
+    "query_type": "multi_term",
+    "judgments": {
+      "29": 3,
+      "17": 2
+    },
+    "judgment_rationale": {
+      "29": "Exact primary match for Garbage Collection and Memory Management.",
+      "17": "Virtual memory is operating system level memory management."
+    }
+  },
+  {
+    "query_id": "q19",
+    "query": "trie prefix tree",
+    "query_type": "technical",
+    "judgments": {
+      "14": 3,
+      "11": 1
+    },
+    "judgment_rationale": {
+      "14": "Exact primary match for Trie Prefix Tree Data Structure.",
+      "11": "Binary search tree is another tree data structure."
+    }
+  },
+  {
+    "query_id": "q20",
+    "query": "deadlock coffman conditions",
+    "query_type": "technical",
+    "judgments": {
+      "18": 3,
+      "19": 1
+    },
+    "judgment_rationale": {
+      "18": "Exact primary match for Deadlock and Coffman Conditions.",
+      "19": "Mutexes and semaphores can cause or prevent deadlocks."
+    }
+  },
+  {
+    "query_id": "q21",
+    "query": "nosql database",
+    "query_type": "multi_term",
+    "judgments": {
+      "21": 3,
+      "20": 2
+    },
+    "judgment_rationale": {
+      "21": "Exact primary match for NoSQL Database Categories.",
+      "20": "RDBMS is contrasted with NoSQL databases."
+    }
+  },
+  {
+    "query_id": "q22",
+    "query": "greedy algorithms",
+    "query_type": "multi_term",
+    "judgments": {
+      "36": 3,
+      "4": 2
+    },
+    "judgment_rationale": {
+      "36": "Exact primary match for Greedy Algorithms Fundamentals.",
+      "4": "Dijkstra is a famous greedy algorithm."
+    }
+  },
+  {
+    "query_id": "q23",
+    "query": "dns resolution",
+    "query_type": "technical",
+    "judgments": {
+      "25": 3,
+      "24": 1
+    },
+    "judgment_rationale": {
+      "25": "Exact primary match for Domain Name System (DNS) Resolution Process.",
+      "24": "TCP/IP protocol suite provides underlying networking."
+    }
+  },
+  {
+    "query_id": "q24",
+    "query": "git version control",
+    "query_type": "multi_term",
+    "judgments": {
+      "34": 3,
+      "33": 1
+    },
+    "judgment_rationale": {
+      "34": "Exact primary match for Version Control Systems and Git Fundamentals.",
+      "33": "CI/CD integrates directly with version control systems."
+    }
+  },
+  {
+    "query_id": "q25",
+    "query": "singly linked list",
+    "query_type": "multi_term",
+    "judgments": {
+      "9": 3,
+      "8": 1
+    },
+    "judgment_rationale": {
+      "9": "Exact primary match for Singly Linked List.",
+      "8": "Array is contrasted with linked list memory allocations."
+    }
+  },
+  {
+    "query_id": "q26",
+    "query": "finding an item in an ordered collection",
+    "category": "Algorithms",
+    "judgments": {
+      "1": 3,
+      "64": 2,
+      "70": 1
+    }
+  },
+  {
+    "query_id": "q27",
+    "query": "communication protocol used for reliable byte streams",
+    "category": "Networking",
+    "judgments": {
+      "142": 3,
+      "154": 3,
+      "157": 2
+    }
+  },
+  {
+    "query_id": "q28",
+    "query": "memory abstraction that allows processes to use more address space",
+    "category": "Operating Systems",
+    "judgments": {
+      "100": 3,
+      "102": 2,
+      "272": 1
+    }
+  },
+  {
+    "query_id": "q29",
+    "query": "mapping domain names to IP addresses",
+    "category": "Networking",
+    "judgments": {
+      "148": 3,
+      "150": 2,
+      "267": 1
+    }
+  },
+  {
+    "query_id": "q30",
+    "query": "system call to clone a process",
+    "category": "Operating Systems",
+    "judgments": {
+      "288": 3,
+      "88": 2,
+      "278": 1
+    }
+  },
+  {
+    "query_id": "q31",
+    "query": "space efficient probabilistic set membership test",
+    "category": "Data Structures",
+    "judgments": {
+      "117": 3,
+      "118": 2,
+      "119": 1
+    }
+  },
+  {
+    "query_id": "q32",
+    "query": "technique to eliminate redundant subproblem calculations",
+    "category": "Algorithms",
+    "judgments": {
+      "28": 3,
+      "5": 3,
+      "40": 2
+    }
+  },
+  {
+    "query_id": "q33",
+    "query": "self balancing binary search tree with red black nodes",
+    "category": "Data Structures",
+    "judgments": {
+      "70": 3,
+      "64": 2,
+      "111": 2
+    }
+  },
+  {
+    "query_id": "q34",
+    "query": "protocol for routing packets across autonomous systems",
+    "category": "Networking",
+    "judgments": {
+      "256": 3,
+      "257": 2,
+      "258": 1
+    }
+  },
+  {
+    "query_id": "q35",
+    "query": "hardware component that translates virtual memory addresses",
+    "category": "Computer Architecture",
+    "judgments": {
+      "285": 3,
+      "275": 2,
+      "100": 2
+    }
+  },
+  {
+    "query_id": "q36",
+    "query": "data structure for prefix autocomplete search",
+    "category": "Data Structures",
+    "judgments": {
+      "82": 3,
+      "125": 2,
+      "138": 1
+    }
+  },
+  {
+    "query_id": "q37",
+    "query": "avoiding race conditions using mutual exclusion locks",
+    "category": "Operating Systems",
+    "judgments": {
+      "112": 3,
+      "260": 2,
+      "114": 1
+    }
+  },
+  {
+    "query_id": "q38",
+    "query": "guaranteeing transaction atomicity and durability",
+    "category": "Databases",
+    "judgments": {
+      "136": 3,
+      "221": 3,
+      "222": 2
+    }
+  },
+  {
+    "query_id": "q39",
+    "query": "asynchronous message queues and event stream processing",
+    "category": "Software Engineering",
+    "judgments": {
+      "231": 3,
+      "232": 3,
+      "233": 2
+    }
+  },
+  {
+    "query_id": "q40",
+    "query": "compiling high level source code into abstract syntax tree",
+    "category": "Programming Languages",
+    "judgments": {
+      "264": 3,
+      "265": 3,
+      "266": 2
+    }
+  },
+  {
+    "query_id": "q41",
+    "query": "minimum spanning tree kruskal prim algorithm",
+    "category": "Algorithms",
+    "judgments": {
+      "43": 3,
+      "44": 3,
+      "4": 1
+    }
+  },
+  {
+    "query_id": "q42",
+    "query": "floyd warshall all pairs shortest path",
+    "category": "Algorithms",
+    "judgments": {
+      "42": 3,
+      "41": 2,
+      "4": 1
+    }
+  },
+  {
+    "query_id": "q43",
+    "query": "kmp knuth morris pratt string searching",
+    "category": "Algorithms",
+    "judgments": {
+      "45": 3,
+      "46": 2,
+      "138": 1
+    }
+  },
+  {
+    "query_id": "q44",
+    "query": "topological sort directed acyclic graph kahn",
+    "category": "Algorithms",
+    "judgments": {
+      "50": 3,
+      "40": 2,
+      "34": 1
+    }
+  },
+  {
+    "query_id": "q45",
+    "query": "huffman coding lossless data compression",
+    "category": "Algorithms",
+    "judgments": {
+      "54": 3,
+      "78": 1
+    }
+  },
+  {
+    "query_id": "q46",
+    "query": "b tree vs b+ tree database index",
+    "category": "Data Structures",
+    "judgments": {
+      "112": 3,
+      "113": 3,
+      "130": 2
+    }
+  },
+  {
+    "query_id": "q47",
+    "query": "fenwick tree binary indexed tree prefix sums",
+    "category": "Data Structures",
+    "judgments": {
+      "115": 3,
+      "114": 2
+    }
+  },
+  {
+    "query_id": "q48",
+    "query": "disjoint set union find path compression",
+    "category": "Data Structures",
+    "judgments": {
+      "71": 3,
+      "120": 3,
+      "43": 2
+    }
+  },
+  {
+    "query_id": "q49",
+    "query": "skip list probabilistic search layers",
+    "category": "Data Structures",
+    "judgments": {
+      "116": 3,
+      "58": 1
+    }
+  },
+  {
+    "query_id": "q50",
+    "query": "hyperloglog count distinct cardinality estimation",
+    "category": "Data Structures",
+    "judgments": {
+      "119": 3,
+      "118": 2
+    }
+  },
+  {
+    "query_id": "q51",
+    "query": "page replacement algorithms lru fifo clock",
+    "category": "Operating Systems",
+    "judgments": {
+      "250": 3,
+      "100": 2,
+      "251": 2
+    }
+  },
+  {
+    "query_id": "q52",
+    "query": "inter process communication shared memory pipes",
+    "category": "Operating Systems",
+    "judgments": {
+      "252": 3,
+      "253": 3,
+      "90": 1
+    }
+  },
+  {
+    "query_id": "q53",
+    "query": "linux kernel inodes and file system architecture",
+    "category": "Operating Systems",
+    "judgments": {
+      "255": 3,
+      "256": 2,
+      "246": 2
+    }
+  },
+  {
+    "query_id": "q54",
+    "query": "cgroups and namespaces container isolation",
+    "category": "Operating Systems",
+    "judgments": {
+      "270": 3,
+      "271": 3,
+      "273": 2
+    }
+  },
+  {
+    "query_id": "q55",
+    "query": "bgp border gateway protocol autonomous systems",
+    "category": "Networking",
+    "judgments": {
+      "256": 3,
+      "257": 2,
+      "144": 1
+    }
+  },
+  {
+    "query_id": "q56",
+    "query": "tcp 3-way handshake syn ack connection",
+    "category": "Networking",
+    "judgments": {
+      "254": 3,
+      "142": 2,
+      "154": 2
+    }
+  },
+  {
+    "query_id": "q57",
+    "query": "nat network address translation private public ip",
+    "category": "Networking",
+    "judgments": {
+      "251": 3,
+      "248": 2
+    }
+  },
+  {
+    "query_id": "q58",
+    "query": "dhcp dynamic host configuration dora handshake",
+    "category": "Networking",
+    "judgments": {
+      "250": 3,
+      "148": 1
+    }
+  },
+  {
+    "query_id": "q59",
+    "query": "http/2 multiplexing vs http/3 quic protocol",
+    "category": "Networking",
+    "judgments": {
+      "252": 3,
+      "144": 2,
+      "180": 1
+    }
+  },
+  {
+    "query_id": "q60",
+    "query": "reverse proxy nginx load balancing ssl termination",
+    "category": "Networking",
+    "judgments": {
+      "273": 3,
+      "262": 2,
+      "180": 1
+    }
+  },
+  {
+    "query_id": "q61",
+    "query": "sql query optimizer execution plan join algorithms",
+    "category": "Databases",
+    "judgments": {
+      "216": 3,
+      "130": 2,
+      "118": 1
+    }
+  },
+  {
+    "query_id": "q62",
+    "query": "database normalization 1nf 2nf 3nf bcnf",
+    "category": "Databases",
+    "judgments": {
+      "217": 3,
+      "218": 3,
+      "118": 1
+    }
+  },
+  {
+    "query_id": "q63",
+    "query": "multi-version concurrency control mvcc postgresql",
+    "category": "Databases",
+    "judgments": {
+      "221": 3,
+      "220": 2,
+      "136": 2
+    }
+  },
+  {
+    "query_id": "q64",
+    "query": "write ahead logging wal crash recovery durability",
+    "category": "Databases",
+    "judgments": {
+      "222": 3,
+      "136": 2
+    }
+  },
+  {
+    "query_id": "q65",
+    "query": "cap theorem consistency availability partition tolerance",
+    "category": "Databases",
+    "judgments": {
+      "225": 3,
+      "226": 2,
+      "124": 1
+    }
+  },
+  {
+    "query_id": "q66",
+    "query": "design patterns gang of four creational structural behavioral",
+    "category": "Software Engineering",
+    "judgments": {
+      "278": 3,
+      "279": 2,
+      "280": 2
+    }
+  },
+  {
+    "query_id": "q67",
+    "query": "observer pattern pub sub event listener",
+    "category": "Software Engineering",
+    "judgments": {
+      "281": 3,
+      "231": 2
+    }
+  },
+  {
+    "query_id": "q68",
+    "query": "cqrs command query responsibility segregation event sourcing",
+    "category": "Software Engineering",
+    "judgments": {
+      "232": 3,
+      "233": 3,
+      "192": 1
+    }
+  },
+  {
+    "query_id": "q69",
+    "query": "circuit breaker pattern microservices resilience",
+    "category": "Software Engineering",
+    "judgments": {
+      "235": 3,
+      "192": 2
+    }
+  },
+  {
+    "query_id": "q70",
+    "query": "kubernetes container orchestration pods deployments",
+    "category": "Software Engineering",
+    "judgments": {
+      "246": 3,
+      "245": 2,
+      "196": 1
+    }
+  },
+  {
+    "query_id": "q71",
+    "query": "compilers lexer parser code generation pipeline",
+    "category": "Programming Languages",
+    "judgments": {
+      "264": 3,
+      "265": 3,
+      "266": 2
+    }
+  },
+  {
+    "query_id": "q72",
+    "query": "rust ownership borrow checker memory safety",
+    "category": "Programming Languages",
+    "judgments": {
+      "270": 3,
+      "172": 2
+    }
+  },
+  {
+    "query_id": "q73",
+    "query": "python global interpreter lock gil cpython",
+    "category": "Programming Languages",
+    "judgments": {
+      "272": 3,
+      "90": 1
+    }
+  },
+  {
+    "query_id": "q74",
+    "query": "javascript event loop microtask macrotask queue",
+    "category": "Programming Languages",
+    "judgments": {
+      "274": 3,
+      "34": 1
+    }
+  },
+  {
+    "query_id": "q75",
+    "query": "go goroutines and channels csp concurrency",
+    "category": "Programming Languages",
+    "judgments": {
+      "275": 3,
+      "90": 1
+    }
+  },
+  {
+    "query_id": "q76",
+    "query": "risc vs cisc instruction set architecture isa",
+    "category": "Computer Architecture",
+    "judgments": {
+      "277": 3,
+      "276": 2
+    }
+  },
+  {
+    "query_id": "q77",
+    "query": "cpu 5 stage pipeline hazards instruction fetch decode",
+    "category": "Computer Architecture",
+    "judgments": {
+      "278": 3,
+      "279": 3
+    }
+  },
+  {
+    "query_id": "q78",
+    "query": "l1 l2 l3 cpu cache hierarchy latencies",
+    "category": "Computer Architecture",
+    "judgments": {
+      "281": 3,
+      "282": 2
+    }
+  },
+  {
+    "query_id": "q79",
+    "query": "mesi protocol cache coherence bus snooping",
+    "category": "Computer Architecture",
+    "judgments": {
+      "282": 3,
+      "281": 2
+    }
+  },
+  {
+    "query_id": "q80",
+    "query": "out of order execution tomasulo algorithm reorder buffer",
+    "category": "Computer Architecture",
+    "judgments": {
+      "283": 3,
+      "278": 2
+    }
+  },
+  {
+    "query_id": "q81",
+    "query": "simd single instruction multiple data avx vector processing",
+    "category": "Computer Architecture",
+    "judgments": {
+      "284": 3,
+      "285": 2
+    }
+  },
+  {
+    "query_id": "q82",
+    "query": "numa non uniform memory access architecture",
+    "category": "Computer Architecture",
+    "judgments": {
+      "287": 3,
+      "100": 1
+    }
+  },
+  {
+    "query_id": "q83",
+    "query": "speculative execution spectre meltdown side channel",
+    "category": "Computer Architecture",
+    "judgments": {
+      "292": 3,
+      "280": 2
+    }
+  },
+  {
+    "query_id": "q84",
+    "query": "fpga vs asic hardware accelerator tpu",
+    "category": "Computer Architecture",
+    "judgments": {
+      "294": 3,
+      "295": 3
+    }
+  },
+  {
+    "query_id": "q85",
+    "query": "raft consensus algorithm leader election log replication",
+    "category": "Databases",
+    "judgments": {
+      "246": 3,
+      "136": 1
+    }
+  }
+]

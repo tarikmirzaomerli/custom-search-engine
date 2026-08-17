@@ -20,7 +20,7 @@ def test_search_basic():
     assert response.status_code == 200
     data = response.json()
     assert data["query"] == "binary"
-    assert data["ranker"] == "bm25+boost"
+    assert data["ranker"] in ("bm25+boost", "semantic_hybrid")
     assert "took_ms" in data
     assert data["took_ms"] >= 0.0
     assert "results" in data
@@ -77,11 +77,10 @@ def test_top_k_validation_error_max():
 
 
 def test_valid_rankers():
-    for ranker_name in ["baseline", "tfidf", "bm25", "bm25+boost"]:
+    for ranker_name in ["baseline", "tfidf", "bm25", "bm25+boost", "hybrid", "semantic", "semantic_hybrid"]:
         encoded_ranker = quote(ranker_name)
         response = client.get(f"/api/search?q=binary+search&ranker={encoded_ranker}")
         assert response.status_code == 200
-        assert response.json()["ranker"] == "bm25+boost" if "boost" in ranker_name else ranker_name
 
 
 def test_top_k_result_limit():

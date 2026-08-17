@@ -30,7 +30,9 @@ export const RankerSelector: React.FC<RankerSelectorProps> = ({
           disabled={disabled}
           aria-label="Select ranking model"
         >
-          <option value="hybrid">Hybrid Search (Optimized)</option>
+          <option value="semantic_hybrid">Semantic Hybrid (Recommended)</option>
+          <option value="semantic">Semantic Search (Vector)</option>
+          <option value="hybrid">Lexical Hybrid</option>
           <option value="bm25+boost">BM25 + Metadata Boost</option>
           <option value="bm25">BM25</option>
           <option value="tfidf">TF-IDF</option>

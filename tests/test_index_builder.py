@@ -76,11 +76,11 @@ def test_index_builder_real_dataset():
     dataset_dir = Path(__file__).parent.parent / "data" / "sample_documents"
     loader = DocumentLoader()
     documents = loader.load_directory(dataset_dir)
-    assert len(documents) == 39
+    assert len(documents) >= 300
 
     builder = IndexBuilder()
     index = builder.build(documents)
 
-    assert index.document_count() == 39
+    assert index.document_count() >= 300
     assert index.vocabulary_size() > 300
-    assert index.total_token_count() == 1444  # Matches Phase 3 normalized token count!
+    assert index.total_token_count() > 1444

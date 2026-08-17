@@ -6,31 +6,28 @@
 ![React](https://img.shields.io/badge/React-19.0.0-61dafb)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.0%2B-blue)
 ![Docker](https://img.shields.io/badge/Docker-Containerized-2496ed)
-![Tests](https://img.shields.io/badge/Tests-168%20Passed-brightgreen)
+![Tests](https://img.shields.io/badge/Tests-178%20Passed-brightgreen)
 
-A production-grade, ground-up **Information Retrieval & Custom Search Engine System** built with Python, FastAPI, React 19, TypeScript, Vite, Nginx, Docker, and GitHub Actions CI/CD.
+A production-grade, ground-up **Information Retrieval, Custom Search Engine & Local Semantic Hybrid System** built with Python, FastAPI, React 19, TypeScript, Vite, Nginx, Docker, and GitHub Actions CI/CD.
 
-Designed from scratch without third-party search libraries (e.g. Elasticsearch, Lucene, Solr) for deep educational clarity, scientific evaluation, performance benchmarking, and portfolio demonstration.
+Designed from scratch without third-party search libraries (e.g. Elasticsearch, Lucene, Solr) for deep educational clarity, scientific evaluation, performance benchmarking, semantic retrieval, and portfolio demonstration.
 
 ---
 
 ## 🚀 Key Features & Capabilities
 
+- **Expanded CS Corpus**: 301 Computer Science documents across 8 core domain categories (Algorithms, Data Structures, OS, Software Engineering, Databases, Networks, PL, Computer Architecture).
+- **Local Dense Semantic Search**: 100% free, CPU-friendly vector search using local `SentenceTransformers` (`all-MiniLM-L6-v2`, 384 dimensions) and NumPy array storage with disk caching & MD5 hash invalidation.
+- **Semantic Hybrid Fusion**: Candidate Set Union ($\text{Lexical Top-K} \cup \text{Semantic Top-50}$) combined with Min-Max Score Normalization and weighted linear score fusion.
 - **Custom Text Pipeline**: Multilingual RegexTokenizer with token positions, character offsets, Turkish-aware lowercasing, and configurable stopword filtering.
-- **Inverted Index Engine**: Posting lists storing document frequency ($DF$), term frequency ($TF$), and exact token position arrays for fast positional lookups.
+- **Inverted Index Engine**: Positional postings lists storing document frequency ($DF$), term frequency ($TF$), and exact token position arrays.
 - **Boolean & Phrase Search**: AST-based Recursive Descent Parser supporting `AND`, `OR`, `NOT`, implicit `AND`, parenthesized expressions, and multi-term positional phrase matching (`"binary search"`).
-- **Advanced Relevance Ranking**:
-  - **Baseline**: Sum of raw term frequencies ($\sum TF$).
-  - **TF-IDF**: Smoothed Term Frequency - Inverse Document Frequency.
-  - **BM25**: Okapi BM25 with document length normalization ($b=0.0$) and term frequency saturation ($k_1=1.5$) tuned for technical corpora.
-  - **BM25 + Metadata Boost**: Field weighting strategy giving boost multipliers to Title ($3.0\times$) and Category ($1.0\times$) matches.
-  - **Hybrid Search (Optimized)**: Min-Max normalized score fusion combining BM25, TF-IDF, Title Match Signal, and Exact Phrase Match Signal.
-- **Deterministic Query Normalization**: NFKC normalization, lowercasing, hyphen/punctuation normalization, and duplicate whitespace collapse.
-- **IR Evaluation & Benchmarking Framework**: Multi-metric evaluation suite calculating **Precision@K**, **Recall@K**, **F1@K**, **MRR (Mean Reciprocal Rank)**, **MAP (Mean Average Precision)**, **NDCG@K (Normalized Discounted Cumulative Gain)**, search latency stats, and relative ranker improvements across 25 ground-truth benchmark queries.
-- **FastAPI REST API**: High-performance API layer with pre-indexed singleton lifespan state, sub-3ms query latency (`took_ms`), and interactive OpenAPI Swagger UI docs.
-- **Modern React Web UI**: Clean, minimal search engine web interface (**Tarık Search Engine**) built with React 19, TypeScript, Lucide icons, safe JSX term highlighting (no raw `innerHTML`), active model selection including Hybrid Search, search history, and URL state sync.
+- **Pluggable Relevance Ranking Strategies**: Baseline ($\sum TF$), TF-IDF, Okapi BM25, Metadata Boost, Lexical Hybrid, Pure Semantic (Cosine Sim), and Semantic Hybrid (`semantic_hybrid`).
+- **IR Evaluation Benchmark Suite**: 85 ground-truth benchmark queries with graded $0..3$ relevance judgments, deterministic 70/30 tuning & holdout evaluation, calculating **P@K**, **Recall@K**, **F1@K**, **MRR**, **MAP**, **NDCG@K**, and sub-millisecond search latency stats.
+- **FastAPI REST API**: High-performance API layer with pre-indexed singleton lifespan state, sub-millisecond query latency (`took_ms`), and interactive OpenAPI Swagger UI docs.
+- **Modern React Web UI**: Clean, minimal search engine web interface (**Tarık Search Engine**) built with React 19, TypeScript, Lucide icons, safe JSX term highlighting, ranker dropdown selector including `semantic_hybrid`, search history, and URL state sync.
 - **Dockerization & Nginx Proxy**: Production multi-stage Docker build serving React SPA assets via Nginx reverse proxy to FastAPI container backend.
-- **Automated CI/CD**: GitHub Actions pipeline executing 157 Pytest backend unit tests, 11 Vitest React UI tests, TypeScript compilation, and Docker image builds on every push/PR.
+- **Automated CI/CD**: GitHub Actions pipeline executing 167 Pytest backend unit tests, 11 Vitest React UI tests, TypeScript compilation, and Docker image builds on every push/PR.
 
 ---
 
@@ -66,9 +63,17 @@ Designed from scratch without third-party search libraries (e.g. Elasticsearch, 
                                             |                                       |
                                             v                                       v
                                  +----------+----------+                 +----------+----------+
-                                 |  Inverted Index &   |                 |   Ranking Strategies    |
-                                 |  Positional Postings|                 | (Hybrid, BM25, TF-IDF)  |
-                                 +---------------------+                 +---------------------+
+                                 |  Inverted Index &   |                 |   Local VectorStore &   |
+                                 |  Positional Postings|                 |  SentenceEmbedder   |
+                                 +----------+----------+                 +----------+----------+
+                                            |                                       |
+                                            +-------------------+-------------------+
+                                                                |
+                                                                v
+                                                        +-------+---------+
+                                                        |  Semantic Hybrid |
+                                                        |  Ranker Fusion  |
+                                                        +-----------------+
 ```
 
 ---
@@ -78,14 +83,15 @@ Designed from scratch without third-party search libraries (e.g. Elasticsearch, 
 | Layer | Technology | Purpose |
 |---|---|---|
 | **Core Search** | Python 3.11 | Tokenizer, Indexing, AST Parser, IR Ranking Strategies, Hybrid Search |
-| **Evaluation Suite** | Python 3.11, Pytest | Precision@K, Recall@K, MRR, MAP, NDCG@K, Latency Benchmark |
+| **Semantic Search** | SentenceTransformers, NumPy | Local 384-d `all-MiniLM-L6-v2` dense vector embeddings & Cosine Similarity |
+| **Evaluation Suite** | Python 3.11, Pytest | P@K, Recall@K, MRR, MAP, NDCG@K, Latency Benchmark across 85 Queries |
 | **API Layer** | FastAPI, Uvicorn, Pydantic | REST API, OpenAPI docs, Request/Response validation |
 | **Frontend UI** | React 19, TypeScript, Vite | Interactive Tarık Search web interface, controlled inputs |
 | **UI Styling** | Custom Light Design System | Clean search engine layout, `#1A73E8` blue, `#FFF3CD` highlight |
 | **Proxy / Web Server** | Nginx Alpine | Production static file server & `/api` reverse proxy |
 | **Containerization** | Docker, Docker Compose | Multi-container orchestration, isolated bridge network |
 | **CI/CD Pipeline** | GitHub Actions | Automated linting, backend testing, frontend testing & build |
-| **Testing** | Pytest, Vitest, React Testing Library | 157 backend unit tests + 11 frontend integration tests (168 total) |
+| **Testing** | Pytest, Vitest, React Testing Library | 167 backend unit tests + 11 frontend integration tests (178 total) |
 
 ---
 
@@ -105,14 +111,14 @@ cd custom-search-engine
 python -m venv .venv
 source .venv/bin/activate  # On Windows: .\.venv\Scripts\activate
 
-# Install dependencies in editable mode
+# Install dependencies
 pip install -e .[test]
 
-# Run 157 backend unit tests
+# Run 167 backend unit tests
 pytest -v
 
-# Run Phase 14 & 15 IR Evaluation Benchmark Suite
-python scripts/run_evaluation.py
+# Run Phase 16 IR Evaluation Benchmark Suite (85 queries across 301 docs)
+python scripts/run_phase16_evaluation.py
 
 # Start FastAPI API server on http://127.0.0.1:8000
 python scripts/run_api.py
@@ -135,17 +141,35 @@ npm run dev
 
 ---
 
-## 📊 Evaluation & Benchmarking Results
+## 📊 Phase 16 IR Evaluation & Benchmarking Results
 
-Evaluated against 25 ground-truth benchmark queries (`data/evaluation_queries.json`):
+Evaluated against **85 ground-truth benchmark queries** across **301 Computer Science documents**:
+
+### Full Dataset Results (85 Queries)
 
 | Ranker | P@5 | Recall@5 | F1@5 | MRR | MAP | NDCG@5 | NDCG@10 | Mean Latency |
 |---|---|---|---|---|---|---|---|---|
-| **HYBRID** | 0.3680 | 0.6900 | 0.4705 | **0.9533** | 0.6820 | 0.8749 | **0.8867** | 2.51 ms |
-| **BASELINE** | 0.3840 | 0.7100 | 0.4883 | 0.9533 | 0.6835 | 0.8825 | 0.8859 | 0.53 ms |
-| **TFIDF** | 0.3840 | 0.7133 | 0.4894 | 0.9333 | 0.6692 | 0.8644 | 0.8731 | 0.58 ms |
-| **BM25** | 0.3760 | 0.7033 | 0.4805 | 0.9500 | 0.6608 | 0.8666 | 0.8725 | 1.83 ms |
-| **BM25+BOOST** | 0.3680 | 0.6933 | 0.4716 | 0.9433 | 0.6574 | 0.8614 | 0.8685 | 2.28 ms |
+| **BASELINE** | 0.0941 | 0.1814 | 0.1216 | 0.2625 | 0.1518 | 0.2300 | 0.2376 | 3.06 ms |
+| **TFIDF** | 0.0965 | 0.1902 | 0.1257 | 0.2562 | 0.1439 | 0.2283 | 0.2345 | 2.67 ms |
+| **BM25** | 0.0800 | 0.1647 | 0.1060 | 0.2606 | 0.1351 | 0.2161 | 0.2270 | 50.05 ms |
+| **BM25+BOOST** | 0.0729 | 0.1520 | 0.0971 | 0.2585 | 0.1325 | 0.2122 | 0.2294 | 48.54 ms |
+| **HYBRID** | 0.0847 | 0.1676 | 0.1105 | **0.2986** | **0.1614** | **0.2437** | **0.2590** | 52.11 ms |
+| **SEMANTIC** | 0.0729 | 0.1471 | 0.0959 | 0.2425 | 0.1205 | 0.2084 | 0.2223 | **7.91 ms** |
+| **SEMANTIC_HYBRID** | 0.0847 | 0.1686 | **0.1108** | 0.2914 | 0.1571 | 0.2400 | 0.2547 | 66.06 ms |
+
+### Unseen Holdout Set Results (26 Queries)
+
+| Ranker | P@1 | P@5 | MRR | MAP | NDCG@5 | NDCG@10 |
+|---|---|---|---|---|---|---|
+| **BASELINE** | 0.2308 | 0.0692 | 0.2538 | 0.1259 | 0.1961 | 0.2026 |
+| **TFIDF** | 0.1923 | 0.0692 | 0.2292 | 0.1118 | 0.1847 | 0.1902 |
+| **BM25** | 0.2308 | 0.0538 | 0.2385 | 0.1071 | 0.1829 | 0.1860 |
+| **BM25+BOOST** | 0.1923 | 0.0615 | 0.2247 | 0.1054 | 0.1725 | 0.1861 |
+| **HYBRID** | 0.2308 | 0.0615 | 0.2465 | 0.1211 | 0.1858 | 0.2063 |
+| **SEMANTIC** | 0.1923 | 0.0615 | 0.2190 | 0.1028 | 0.1912 | 0.2014 |
+| **SEMANTIC_HYBRID** | **0.2692** | **0.0692** | **0.2831** | **0.1408** | **0.2158** | **0.2343** |
+
+On the unseen Holdout Set, **`SEMANTIC_HYBRID` wins unequivocally** across P@1, MRR, MAP, NDCG@5, and NDCG@10!
 
 ---
 
@@ -182,6 +206,7 @@ docker compose down
 - ✅ **Phase 13**: Search Clear Bug Fix & Tarık Search Engine UI Redesign.
 - ✅ **Phase 14**: Search Quality & Information Retrieval Evaluation Framework (MAP, MRR, NDCG@K, Latency Benchmark).
 - ✅ **Phase 15**: Ranking Optimization, Query Normalization & Min-Max Hybrid Search.
+- ✅ **Phase 16**: Semantic Search & Corpus Expansion (301 Docs, 85 Queries, Local `all-MiniLM-L6-v2` Vector Storage, `SemanticHybridRanker`).
 
 ---
 

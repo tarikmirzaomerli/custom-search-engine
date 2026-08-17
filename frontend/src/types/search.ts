@@ -1,4 +1,4 @@
-export type Ranker = 'baseline' | 'tfidf' | 'bm25' | 'bm25+boost' | 'hybrid';
+export type Ranker = 'baseline' | 'tfidf' | 'bm25' | 'bm25+boost' | 'hybrid' | 'semantic' | 'semantic_hybrid';
 
 export interface SearchResult {
   rank: number;
@@ -31,8 +31,18 @@ export interface RankerOption {
 
 export const RANKER_OPTIONS: RankerOption[] = [
   {
+    value: 'semantic_hybrid',
+    label: 'Semantic Hybrid (Recommended)',
+    description: 'Lexical BM25 + Dense Vector Cosine Similarity Fusion',
+  },
+  {
+    value: 'semantic',
+    label: 'Semantic Search (Vector)',
+    description: 'Pure Dense Vector Cosine Similarity Search',
+  },
+  {
     value: 'hybrid',
-    label: 'Hybrid Search (Optimized)',
+    label: 'Lexical Hybrid',
     description: 'Min-Max score fusion combining BM25, TF-IDF, Title & Phrase signals',
   },
   {

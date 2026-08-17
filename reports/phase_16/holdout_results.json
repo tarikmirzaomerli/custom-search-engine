@@ -1,0 +1,4667 @@
+{
+  "summary": {
+    "baseline": {
+      "p_at_1": 0.23076923076923078,
+      "p_at_5": 0.06923076923076923,
+      "p_at_10": 0.04615384615384616,
+      "r_at_1": 0.08974358974358973,
+      "r_at_5": 0.14102564102564102,
+      "r_at_10": 0.18589743589743588,
+      "f1_at_5": 0.09203296703296705,
+      "mrr": 0.25384615384615383,
+      "map": 0.12592592592592594,
+      "ndcg_at_5": 0.196062573728798,
+      "ndcg_at_10": 0.2026045229093324,
+      "avg_latency_ms": 2.94090384312977,
+      "min_latency_ms": 0.09380001574754715,
+      "max_latency_ms": 11.868800036609173,
+      "median_latency_ms": 1.6441000043414533
+    },
+    "tfidf": {
+      "p_at_1": 0.19230769230769232,
+      "p_at_5": 0.06923076923076923,
+      "p_at_10": 0.04230769230769231,
+      "r_at_1": 0.07692307692307693,
+      "r_at_5": 0.14102564102564102,
+      "r_at_10": 0.17307692307692307,
+      "f1_at_5": 0.09203296703296705,
+      "mrr": 0.22916666666666666,
+      "map": 0.11180555555555556,
+      "ndcg_at_5": 0.18474113278152757,
+      "ndcg_at_10": 0.19020166978240452,
+      "avg_latency_ms": 2.9368653777055442,
+      "min_latency_ms": 0.13499998021870852,
+      "max_latency_ms": 8.872300037182868,
+      "median_latency_ms": 1.9246999872848392
+    },
+    "bm25": {
+      "p_at_1": 0.23076923076923078,
+      "p_at_5": 0.05384615384615385,
+      "p_at_10": 0.03461538461538462,
+      "r_at_1": 0.09615384615384616,
+      "r_at_5": 0.11538461538461539,
+      "r_at_10": 0.14102564102564102,
+      "f1_at_5": 0.07280219780219781,
+      "mrr": 0.23846153846153847,
+      "map": 0.10712250712250712,
+      "ndcg_at_5": 0.18288700050517004,
+      "ndcg_at_10": 0.18599591350155095,
+      "avg_latency_ms": 46.745888463472234,
+      "min_latency_ms": 0.1281999284401536,
+      "max_latency_ms": 140.90090000536293,
+      "median_latency_ms": 29.713300056755543
+    },
+    "bm25+boost": {
+      "p_at_1": 0.19230769230769232,
+      "p_at_5": 0.06153846153846154,
+      "p_at_10": 0.038461538461538464,
+      "r_at_1": 0.08333333333333333,
+      "r_at_5": 0.1282051282051282,
+      "r_at_10": 0.16025641025641027,
+      "f1_at_5": 0.08241758241758243,
+      "mrr": 0.2247252747252747,
+      "map": 0.10535714285714286,
+      "ndcg_at_5": 0.17249629307289507,
+      "ndcg_at_10": 0.1861439934541738,
+      "avg_latency_ms": 54.88992308696302,
+      "min_latency_ms": 0.13840000610798597,
+      "max_latency_ms": 158.71920005884022,
+      "median_latency_ms": 37.59260004153475
+    },
+    "hybrid": {
+      "p_at_1": 0.23076923076923078,
+      "p_at_5": 0.06153846153846154,
+      "p_at_10": 0.04230769230769231,
+      "r_at_1": 0.09615384615384616,
+      "r_at_5": 0.1282051282051282,
+      "r_at_10": 0.1794871794871795,
+      "f1_at_5": 0.08241758241758243,
+      "mrr": 0.24652014652014653,
+      "map": 0.12112332112332112,
+      "ndcg_at_5": 0.18582075478770418,
+      "ndcg_at_10": 0.20632202585256815,
+      "avg_latency_ms": 51.10444615218932,
+      "min_latency_ms": 0.14220003504306078,
+      "max_latency_ms": 149.04859999660403,
+      "median_latency_ms": 33.96475000772625
+    },
+    "semantic": {
+      "p_at_1": 0.19230769230769232,
+      "p_at_5": 0.06153846153846154,
+      "p_at_10": 0.038461538461538464,
+      "r_at_1": 0.07692307692307693,
+      "r_at_5": 0.1346153846153846,
+      "r_at_10": 0.16025641025641027,
+      "f1_at_5": 0.0837912087912088,
+      "mrr": 0.21901709401709402,
+      "map": 0.10284391534391535,
+      "ndcg_at_5": 0.19120619066087455,
+      "ndcg_at_10": 0.20141154023187088,
+      "avg_latency_ms": 9.182100005161304,
+      "min_latency_ms": 2.5682999985292554,
+      "max_latency_ms": 21.333400043658912,
+      "median_latency_ms": 6.478800030890852
+    },
+    "semantic_hybrid": {
+      "p_at_1": 0.2692307692307692,
+      "p_at_5": 0.06923076923076923,
+      "p_at_10": 0.05,
+      "r_at_1": 0.11538461538461539,
+      "r_at_5": 0.1474358974358974,
+      "r_at_10": 0.21153846153846154,
+      "f1_at_5": 0.09340659340659342,
+      "mrr": 0.2831196581196581,
+      "map": 0.140758547008547,
+      "ndcg_at_5": 0.21576801284130445,
+      "ndcg_at_10": 0.2343016625010908,
+      "avg_latency_ms": 64.57501922537071,
+      "min_latency_ms": 0.11720007751137018,
+      "max_latency_ms": 154.0375999175012,
+      "median_latency_ms": 46.542300027795136
+    }
+  },
+  "per_query_winners": {
+    "q04": "Tie",
+    "q05": "Tie",
+    "q12": "Tie",
+    "q14": "hybrid",
+    "q15": "Tie",
+    "q18": "Tie",
+    "q26": "Tie",
+    "q28": "Tie",
+    "q29": "Tie",
+    "q30": "Tie",
+    "q32": "baseline",
+    "q36": "Tie",
+    "q38": "Tie",
+    "q52": "Tie",
+    "q54": "Tie",
+    "q55": "Tie",
+    "q56": "Tie",
+    "q58": "Tie",
+    "q65": "Tie",
+    "q70": "Tie",
+    "q73": "Tie",
+    "q76": "Tie",
+    "q79": "Tie",
+    "q80": "Tie",
+    "q82": "Tie",
+    "q83": "Tie"
+  },
+  "rankers": {
+    "baseline": [
+      {
+        "query_id": "q04",
+        "query": "process vs thread",
+        "retrieved_doc_ids": [
+          15,
+          144,
+          18,
+          114,
+          126,
+          135,
+          145,
+          146,
+          301,
+          16
+        ],
+        "relevant_doc_ids": [
+          16,
+          19,
+          15
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.8964614192019325,
+        "latency_ms": 2.850599936209619
+      },
+      {
+        "query_id": "q05",
+        "query": "virtual memory paging",
+        "retrieved_doc_ids": [
+          17,
+          141,
+          129,
+          133,
+          249,
+          282,
+          284,
+          15,
+          29,
+          115
+        ],
+        "relevant_doc_ids": [
+          17,
+          29,
+          39
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.8979329814597219,
+        "latency_ms": 4.734199959784746
+      },
+      {
+        "query_id": "q12",
+        "query": "acid database transactions",
+        "retrieved_doc_ids": [
+          166,
+          152,
+          22,
+          147,
+          148,
+          151,
+          153,
+          154,
+          155,
+          163
+        ],
+        "relevant_doc_ids": [
+          20,
+          23
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 1.3053000438958406
+      },
+      {
+        "query_id": "q14",
+        "query": "solid design principles",
+        "retrieved_doc_ids": [
+          31,
+          288,
+          20,
+          27,
+          53,
+          157,
+          210,
+          216,
+          255,
+          256
+        ],
+        "relevant_doc_ids": [
+          27,
+          28,
+          31
+        ],
+        "precision_at_5": 0.4,
+        "recall_at_5": 0.6666666666666666,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9138778446351128,
+        "latency_ms": 0.6410999922081828
+      },
+      {
+        "query_id": "q15",
+        "query": "unit testing tdd",
+        "retrieved_doc_ids": [
+          35,
+          228,
+          15,
+          32,
+          142,
+          229,
+          239,
+          284,
+          290
+        ],
+        "relevant_doc_ids": [
+          33,
+          35
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9173194127129571,
+        "latency_ms": 0.8579000132158399
+      },
+      {
+        "query_id": "q18",
+        "query": "garbage collection memory management",
+        "retrieved_doc_ids": [
+          249,
+          29,
+          17,
+          129,
+          133,
+          141,
+          282,
+          284,
+          15,
+          132
+        ],
+        "relevant_doc_ids": [
+          17,
+          29
+        ],
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "mrr": 0.5,
+        "ndcg_at_10": 0.6653152460429406,
+        "latency_ms": 3.6356999771669507
+      },
+      {
+        "query_id": "q26",
+        "query": "finding an item in an ordered collection",
+        "retrieved_doc_ids": [
+          104,
+          6,
+          24,
+          29,
+          36,
+          38,
+          52,
+          58,
+          62,
+          76
+        ],
+        "relevant_doc_ids": [
+          64,
+          1,
+          70
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 1.2583999196067452
+      },
+      {
+        "query_id": "q28",
+        "query": "memory abstraction that allows processes to use more address space",
+        "retrieved_doc_ids": [
+          15,
+          17,
+          129,
+          132,
+          141,
+          183,
+          115,
+          118,
+          128,
+          133
+        ],
+        "relevant_doc_ids": [
+          272,
+          100,
+          102
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 6.76339992787689
+      },
+      {
+        "query_id": "q29",
+        "query": "mapping domain names to IP addresses",
+        "retrieved_doc_ids": [
+          25,
+          180,
+          179,
+          183,
+          24,
+          181,
+          182,
+          216,
+          284,
+          10
+        ],
+        "relevant_doc_ids": [
+          267,
+          148,
+          150
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 1.4440999366343021
+      },
+      {
+        "query_id": "q30",
+        "query": "system call to clone a process",
+        "retrieved_doc_ids": [
+          146,
+          15,
+          18,
+          112,
+          135,
+          144,
+          25,
+          117,
+          122,
+          123
+        ],
+        "relevant_doc_ids": [
+          288,
+          88,
+          278
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 3.1611000886186957
+      },
+      {
+        "query_id": "q32",
+        "query": "technique to eliminate redundant subproblem calculations",
+        "retrieved_doc_ids": [
+          5,
+          51,
+          58,
+          59,
+          60,
+          69,
+          71,
+          142,
+          204,
+          224
+        ],
+        "relevant_doc_ids": [
+          40,
+          28,
+          5
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.541942129480027,
+        "latency_ms": 0.9216000325977802
+      },
+      {
+        "query_id": "q36",
+        "query": "data structure for prefix autocomplete search",
+        "retrieved_doc_ids": [
+          14,
+          22,
+          1,
+          11,
+          262,
+          299,
+          6,
+          7,
+          8,
+          9
+        ],
+        "relevant_doc_ids": [
+          82,
+          125,
+          138
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 6.701699923723936
+      },
+      {
+        "query_id": "q38",
+        "query": "guaranteeing transaction atomicity and durability",
+        "retrieved_doc_ids": [],
+        "relevant_doc_ids": [
+          136,
+          221,
+          222
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 0.1015000743791461
+      },
+      {
+        "query_id": "q52",
+        "query": "inter process communication shared memory pipes",
+        "retrieved_doc_ids": [
+          301,
+          118,
+          15,
+          144,
+          17,
+          119,
+          129,
+          133,
+          135,
+          141
+        ],
+        "relevant_doc_ids": [
+          90,
+          252,
+          253
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 4.543200018815696
+      },
+      {
+        "query_id": "q54",
+        "query": "cgroups and namespaces container isolation",
+        "retrieved_doc_ids": [],
+        "relevant_doc_ids": [
+          273,
+          270,
+          271
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 0.09380001574754715
+      },
+      {
+        "query_id": "q55",
+        "query": "bgp border gateway protocol autonomous systems",
+        "retrieved_doc_ids": [
+          188,
+          189,
+          300,
+          26,
+          121,
+          21,
+          24,
+          46,
+          75,
+          110
+        ],
+        "relevant_doc_ids": [
+          256,
+          257,
+          144
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 1.7033000476658344
+      },
+      {
+        "query_id": "q56",
+        "query": "tcp 3-way handshake syn ack connection",
+        "retrieved_doc_ids": [
+          186,
+          184,
+          24,
+          195,
+          26,
+          74,
+          163,
+          187,
+          38,
+          128
+        ],
+        "relevant_doc_ids": [
+          154,
+          142,
+          254
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 1.5457000117748976
+      },
+      {
+        "query_id": "q58",
+        "query": "dhcp dynamic host configuration dora handshake",
+        "retrieved_doc_ids": [
+          182,
+          138,
+          5,
+          38,
+          57,
+          74,
+          75,
+          76,
+          77,
+          106
+        ],
+        "relevant_doc_ids": [
+          250,
+          148
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 1.150700030848384
+      },
+      {
+        "query_id": "q65",
+        "query": "cap theorem consistency availability partition tolerance",
+        "retrieved_doc_ids": [
+          156,
+          157,
+          23,
+          49,
+          103,
+          122,
+          126,
+          142,
+          204,
+          217
+        ],
+        "relevant_doc_ids": [
+          225,
+          226,
+          124
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 0.7163999835029244
+      },
+      {
+        "query_id": "q70",
+        "query": "kubernetes container orchestration pods deployments",
+        "retrieved_doc_ids": [
+          232,
+          231,
+          59,
+          83,
+          136
+        ],
+        "relevant_doc_ids": [
+          196,
+          245,
+          246
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 0.39329996798187494
+      },
+      {
+        "query_id": "q73",
+        "query": "python global interpreter lock gil cpython",
+        "retrieved_doc_ids": [
+          252,
+          126,
+          298,
+          29,
+          52,
+          127,
+          131,
+          137,
+          188,
+          211
+        ],
+        "relevant_doc_ids": [
+          272,
+          90
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 1.5848999610170722
+      },
+      {
+        "query_id": "q76",
+        "query": "risc vs cisc instruction set architecture isa",
+        "retrieved_doc_ids": [
+          272,
+          32,
+          67,
+          271,
+          274,
+          18,
+          39,
+          65,
+          68,
+          90
+        ],
+        "relevant_doc_ids": [
+          276,
+          277
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 3.3780999947339296
+      },
+      {
+        "query_id": "q79",
+        "query": "mesi protocol cache coherence bus snooping",
+        "retrieved_doc_ids": [
+          276,
+          277,
+          293,
+          294,
+          300,
+          26,
+          292,
+          188,
+          189,
+          281
+        ],
+        "relevant_doc_ids": [
+          281,
+          282
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.1,
+        "ndcg_at_10": 0.09751658939953338,
+        "latency_ms": 3.279200056567788
+      },
+      {
+        "query_id": "q80",
+        "query": "out of order execution tomasulo algorithm reorder buffer",
+        "retrieved_doc_ids": [
+          278,
+          298,
+          36,
+          40,
+          48,
+          54,
+          80,
+          116,
+          120,
+          287
+        ],
+        "relevant_doc_ids": [
+          283,
+          278
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.3373519727104165,
+        "latency_ms": 11.868800036609173
+      },
+      {
+        "query_id": "q82",
+        "query": "numa non uniform memory access architecture",
+        "retrieved_doc_ids": [
+          282,
+          17,
+          141,
+          125,
+          129,
+          133,
+          249,
+          271,
+          281,
+          15
+        ],
+        "relevant_doc_ids": [
+          100,
+          287
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 9.934999980032444
+      },
+      {
+        "query_id": "q83",
+        "query": "speculative execution spectre meltdown side channel",
+        "retrieved_doc_ids": [
+          287,
+          15,
+          16,
+          28,
+          93,
+          113,
+          114,
+          115,
+          128,
+          131
+        ],
+        "relevant_doc_ids": [
+          280,
+          292
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 1.894499990157783
+      }
+    ],
+    "tfidf": [
+      {
+        "query_id": "q04",
+        "query": "process vs thread",
+        "retrieved_doc_ids": [
+          15,
+          144,
+          126,
+          114,
+          146,
+          18,
+          135,
+          145,
+          301,
+          19
+        ],
+        "relevant_doc_ids": [
+          16,
+          19,
+          15
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.8964614192019325,
+        "latency_ms": 2.20320001244545
+      },
+      {
+        "query_id": "q05",
+        "query": "virtual memory paging",
+        "retrieved_doc_ids": [
+          17,
+          141,
+          284,
+          129,
+          133,
+          249,
+          282,
+          264,
+          115,
+          140
+        ],
+        "relevant_doc_ids": [
+          17,
+          29,
+          39
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.8609101556836468,
+        "latency_ms": 4.902099957689643
+      },
+      {
+        "query_id": "q12",
+        "query": "acid database transactions",
+        "retrieved_doc_ids": [
+          166,
+          152,
+          151,
+          164,
+          22,
+          147,
+          148,
+          153,
+          154,
+          155
+        ],
+        "relevant_doc_ids": [
+          20,
+          23
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 1.7513999482616782
+      },
+      {
+        "query_id": "q14",
+        "query": "solid design principles",
+        "retrieved_doc_ids": [
+          31,
+          288,
+          20,
+          27,
+          255,
+          53,
+          157,
+          210,
+          216,
+          256
+        ],
+        "relevant_doc_ids": [
+          27,
+          28,
+          31
+        ],
+        "precision_at_5": 0.4,
+        "recall_at_5": 0.6666666666666666,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9138778446351128,
+        "latency_ms": 0.7582999533042312
+      },
+      {
+        "query_id": "q15",
+        "query": "unit testing tdd",
+        "retrieved_doc_ids": [
+          35,
+          228,
+          229,
+          239,
+          15,
+          32,
+          142,
+          284,
+          290
+        ],
+        "relevant_doc_ids": [
+          33,
+          35
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9173194127129571,
+        "latency_ms": 0.6982999620959163
+      },
+      {
+        "query_id": "q18",
+        "query": "garbage collection memory management",
+        "retrieved_doc_ids": [
+          249,
+          29,
+          284,
+          17,
+          129,
+          133,
+          141,
+          282,
+          250,
+          134
+        ],
+        "relevant_doc_ids": [
+          17,
+          29
+        ],
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "mrr": 0.5,
+        "ndcg_at_10": 0.6419288461539238,
+        "latency_ms": 4.536000080406666
+      },
+      {
+        "query_id": "q26",
+        "query": "finding an item in an ordered collection",
+        "retrieved_doc_ids": [
+          104,
+          24,
+          89,
+          29,
+          76,
+          79,
+          159,
+          6,
+          36,
+          38
+        ],
+        "relevant_doc_ids": [
+          64,
+          1,
+          70
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 1.8636999884620309
+      },
+      {
+        "query_id": "q28",
+        "query": "memory abstraction that allows processes to use more address space",
+        "retrieved_doc_ids": [
+          17,
+          15,
+          129,
+          183,
+          141,
+          132,
+          128,
+          115,
+          118,
+          301
+        ],
+        "relevant_doc_ids": [
+          272,
+          100,
+          102
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 8.450399967841804
+      },
+      {
+        "query_id": "q29",
+        "query": "mapping domain names to IP addresses",
+        "retrieved_doc_ids": [
+          25,
+          180,
+          179,
+          183,
+          181,
+          216,
+          284,
+          182,
+          24,
+          10
+        ],
+        "relevant_doc_ids": [
+          267,
+          148,
+          150
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 1.838600030168891
+      },
+      {
+        "query_id": "q30",
+        "query": "system call to clone a process",
+        "retrieved_doc_ids": [
+          146,
+          15,
+          144,
+          18,
+          135,
+          112,
+          145,
+          301,
+          25,
+          117
+        ],
+        "relevant_doc_ids": [
+          288,
+          88,
+          278
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 4.1380999609827995
+      },
+      {
+        "query_id": "q32",
+        "query": "technique to eliminate redundant subproblem calculations",
+        "retrieved_doc_ids": [
+          60,
+          224,
+          5,
+          69,
+          142,
+          204,
+          285,
+          51,
+          58,
+          59
+        ],
+        "relevant_doc_ids": [
+          40,
+          28,
+          5
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.3333333333333333,
+        "mrr": 0.3333333333333333,
+        "ndcg_at_10": 0.2709710647400135,
+        "latency_ms": 1.233199960552156
+      },
+      {
+        "query_id": "q36",
+        "query": "data structure for prefix autocomplete search",
+        "retrieved_doc_ids": [
+          14,
+          1,
+          22,
+          11,
+          50,
+          299,
+          262,
+          88,
+          6,
+          7
+        ],
+        "relevant_doc_ids": [
+          82,
+          125,
+          138
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 8.872300037182868
+      },
+      {
+        "query_id": "q38",
+        "query": "guaranteeing transaction atomicity and durability",
+        "retrieved_doc_ids": [],
+        "relevant_doc_ids": [
+          136,
+          221,
+          222
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 0.13499998021870852
+      },
+      {
+        "query_id": "q52",
+        "query": "inter process communication shared memory pipes",
+        "retrieved_doc_ids": [
+          301,
+          118,
+          15,
+          144,
+          119,
+          17,
+          135,
+          145,
+          129,
+          133
+        ],
+        "relevant_doc_ids": [
+          90,
+          252,
+          253
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 6.557399989105761
+      },
+      {
+        "query_id": "q54",
+        "query": "cgroups and namespaces container isolation",
+        "retrieved_doc_ids": [],
+        "relevant_doc_ids": [
+          273,
+          270,
+          271
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 0.15400000847876072
+      },
+      {
+        "query_id": "q55",
+        "query": "bgp border gateway protocol autonomous systems",
+        "retrieved_doc_ids": [
+          188,
+          189,
+          300,
+          26,
+          121,
+          220,
+          21,
+          24,
+          46,
+          75
+        ],
+        "relevant_doc_ids": [
+          256,
+          257,
+          144
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 2.3646000772714615
+      },
+      {
+        "query_id": "q56",
+        "query": "tcp 3-way handshake syn ack connection",
+        "retrieved_doc_ids": [
+          186,
+          184,
+          195,
+          24,
+          74,
+          26,
+          163,
+          187,
+          182,
+          185
+        ],
+        "relevant_doc_ids": [
+          154,
+          142,
+          254
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 2.084599924273789
+      },
+      {
+        "query_id": "q58",
+        "query": "dhcp dynamic host configuration dora handshake",
+        "retrieved_doc_ids": [
+          182,
+          138,
+          139,
+          211,
+          185,
+          186,
+          195,
+          5,
+          38,
+          57
+        ],
+        "relevant_doc_ids": [
+          250,
+          148
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 1.4990000054240227
+      },
+      {
+        "query_id": "q65",
+        "query": "cap theorem consistency availability partition tolerance",
+        "retrieved_doc_ids": [
+          156,
+          157,
+          23,
+          49,
+          103,
+          126,
+          122,
+          142,
+          204,
+          217
+        ],
+        "relevant_doc_ids": [
+          225,
+          226,
+          124
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 0.9353000205010176
+      },
+      {
+        "query_id": "q70",
+        "query": "kubernetes container orchestration pods deployments",
+        "retrieved_doc_ids": [
+          232,
+          231,
+          59,
+          83,
+          136
+        ],
+        "relevant_doc_ids": [
+          196,
+          245,
+          246
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 0.493600033223629
+      },
+      {
+        "query_id": "q73",
+        "query": "python global interpreter lock gil cpython",
+        "retrieved_doc_ids": [
+          252,
+          126,
+          298,
+          264,
+          127,
+          131,
+          52,
+          137,
+          188,
+          211
+        ],
+        "relevant_doc_ids": [
+          272,
+          90
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 1.6401999164372683
+      },
+      {
+        "query_id": "q76",
+        "query": "risc vs cisc instruction set architecture isa",
+        "retrieved_doc_ids": [
+          272,
+          274,
+          32,
+          271,
+          67,
+          279,
+          285,
+          295,
+          216,
+          217
+        ],
+        "relevant_doc_ids": [
+          276,
+          277
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 1.9657999509945512
+      },
+      {
+        "query_id": "q79",
+        "query": "mesi protocol cache coherence bus snooping",
+        "retrieved_doc_ids": [
+          277,
+          276,
+          294,
+          293,
+          300,
+          292,
+          26,
+          281,
+          291,
+          188
+        ],
+        "relevant_doc_ids": [
+          281,
+          282
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.125,
+        "ndcg_at_10": 0.10642269850451405,
+        "latency_ms": 2.0343000069260597
+      },
+      {
+        "query_id": "q80",
+        "query": "out of order execution tomasulo algorithm reorder buffer",
+        "retrieved_doc_ids": [
+          278,
+          298,
+          80,
+          48,
+          287,
+          36,
+          40,
+          54,
+          116,
+          120
+        ],
+        "relevant_doc_ids": [
+          283,
+          278
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.3373519727104165,
+        "latency_ms": 7.329400046728551
+      },
+      {
+        "query_id": "q82",
+        "query": "numa non uniform memory access architecture",
+        "retrieved_doc_ids": [
+          282,
+          17,
+          141,
+          271,
+          281,
+          125,
+          32,
+          129,
+          133,
+          249
+        ],
+        "relevant_doc_ids": [
+          100,
+          287
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 6.036099977791309
+      },
+      {
+        "query_id": "q83",
+        "query": "speculative execution spectre meltdown side channel",
+        "retrieved_doc_ids": [
+          287,
+          281,
+          28,
+          256,
+          15,
+          16,
+          93,
+          113,
+          114,
+          115
+        ],
+        "relevant_doc_ids": [
+          280,
+          292
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 1.8836000235751271
+      }
+    ],
+    "bm25": [
+      {
+        "query_id": "q04",
+        "query": "process vs thread",
+        "retrieved_doc_ids": [
+          15,
+          114,
+          146,
+          126,
+          211,
+          144,
+          131,
+          145,
+          19,
+          135
+        ],
+        "relevant_doc_ids": [
+          16,
+          19,
+          15
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.8979329814597219,
+        "latency_ms": 37.26229991298169
+      },
+      {
+        "query_id": "q05",
+        "query": "virtual memory paging",
+        "retrieved_doc_ids": [
+          17,
+          284,
+          141,
+          140,
+          115,
+          264,
+          169,
+          260,
+          173,
+          139
+        ],
+        "relevant_doc_ids": [
+          17,
+          29,
+          39
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.8609101556836468,
+        "latency_ms": 69.35969996266067
+      },
+      {
+        "query_id": "q12",
+        "query": "acid database transactions",
+        "retrieved_doc_ids": [
+          166,
+          152,
+          151,
+          164,
+          153,
+          163,
+          148,
+          155,
+          168,
+          147
+        ],
+        "relevant_doc_ids": [
+          20,
+          23
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 29.44850001949817
+      },
+      {
+        "query_id": "q14",
+        "query": "solid design principles",
+        "retrieved_doc_ids": [
+          31,
+          288,
+          255,
+          210,
+          216,
+          27,
+          157,
+          256,
+          20,
+          53
+        ],
+        "relevant_doc_ids": [
+          27,
+          28,
+          31
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9047190678134756,
+        "latency_ms": 14.170899987220764
+      },
+      {
+        "query_id": "q15",
+        "query": "unit testing tdd",
+        "retrieved_doc_ids": [
+          35,
+          228,
+          229,
+          239,
+          284,
+          290,
+          32,
+          142,
+          15
+        ],
+        "relevant_doc_ids": [
+          33,
+          35
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9173194127129571,
+        "latency_ms": 12.483500060625374
+      },
+      {
+        "query_id": "q18",
+        "query": "garbage collection memory management",
+        "retrieved_doc_ids": [
+          29,
+          249,
+          284,
+          250,
+          134,
+          251,
+          253,
+          76,
+          79,
+          104
+        ],
+        "relevant_doc_ids": [
+          17,
+          29
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.7871546029909718,
+        "latency_ms": 99.22820003703237
+      },
+      {
+        "query_id": "q26",
+        "query": "finding an item in an ordered collection",
+        "retrieved_doc_ids": [
+          104,
+          89,
+          76,
+          79,
+          24,
+          29,
+          159,
+          62,
+          52,
+          38
+        ],
+        "relevant_doc_ids": [
+          64,
+          1,
+          70
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 25.28659999370575
+      },
+      {
+        "query_id": "q28",
+        "query": "memory abstraction that allows processes to use more address space",
+        "retrieved_doc_ids": [
+          15,
+          17,
+          129,
+          128,
+          183,
+          135,
+          118,
+          115,
+          214,
+          301
+        ],
+        "relevant_doc_ids": [
+          272,
+          100,
+          102
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 134.71239991486073
+      },
+      {
+        "query_id": "q29",
+        "query": "mapping domain names to IP addresses",
+        "retrieved_doc_ids": [
+          25,
+          180,
+          179,
+          182,
+          284,
+          216,
+          181,
+          292,
+          183,
+          10
+        ],
+        "relevant_doc_ids": [
+          267,
+          148,
+          150
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 29.978100094012916
+      },
+      {
+        "query_id": "q30",
+        "query": "system call to clone a process",
+        "retrieved_doc_ids": [
+          146,
+          135,
+          18,
+          117,
+          137,
+          25,
+          261,
+          144,
+          196,
+          254
+        ],
+        "relevant_doc_ids": [
+          288,
+          88,
+          278
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 66.51939998846501
+      },
+      {
+        "query_id": "q32",
+        "query": "technique to eliminate redundant subproblem calculations",
+        "retrieved_doc_ids": [
+          224,
+          60,
+          285,
+          69,
+          258,
+          204,
+          237,
+          51,
+          71,
+          142
+        ],
+        "relevant_doc_ids": [
+          40,
+          28,
+          5
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 17.402000026777387
+      },
+      {
+        "query_id": "q36",
+        "query": "data structure for prefix autocomplete search",
+        "retrieved_doc_ids": [
+          14,
+          22,
+          88,
+          11,
+          89,
+          41,
+          50,
+          7,
+          10,
+          6
+        ],
+        "relevant_doc_ids": [
+          82,
+          125,
+          138
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 140.90090000536293
+      },
+      {
+        "query_id": "q38",
+        "query": "guaranteeing transaction atomicity and durability",
+        "retrieved_doc_ids": [],
+        "relevant_doc_ids": [
+          136,
+          221,
+          222
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 0.17819995991885662
+      },
+      {
+        "query_id": "q52",
+        "query": "inter process communication shared memory pipes",
+        "retrieved_doc_ids": [
+          118,
+          301,
+          119,
+          144,
+          15,
+          145,
+          271,
+          135,
+          17,
+          276
+        ],
+        "relevant_doc_ids": [
+          90,
+          252,
+          253
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 103.16120006609708
+      },
+      {
+        "query_id": "q54",
+        "query": "cgroups and namespaces container isolation",
+        "retrieved_doc_ids": [],
+        "relevant_doc_ids": [
+          273,
+          270,
+          271
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 0.1281999284401536
+      },
+      {
+        "query_id": "q55",
+        "query": "bgp border gateway protocol autonomous systems",
+        "retrieved_doc_ids": [
+          188,
+          189,
+          220,
+          300,
+          26,
+          121,
+          178,
+          221,
+          167,
+          182
+        ],
+        "relevant_doc_ids": [
+          256,
+          257,
+          144
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 33.35549996700138
+      },
+      {
+        "query_id": "q56",
+        "query": "tcp 3-way handshake syn ack connection",
+        "retrieved_doc_ids": [
+          186,
+          184,
+          195,
+          74,
+          163,
+          26,
+          24,
+          187,
+          182,
+          185
+        ],
+        "relevant_doc_ids": [
+          154,
+          142,
+          254
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 27.170800021849573
+      },
+      {
+        "query_id": "q58",
+        "query": "dhcp dynamic host configuration dora handshake",
+        "retrieved_doc_ids": [
+          182,
+          138,
+          211,
+          139,
+          195,
+          185,
+          186,
+          106,
+          74,
+          260
+        ],
+        "relevant_doc_ids": [
+          250,
+          148
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 22.518199984915555
+      },
+      {
+        "query_id": "q65",
+        "query": "cap theorem consistency availability partition tolerance",
+        "retrieved_doc_ids": [
+          156,
+          157,
+          23,
+          103,
+          126,
+          217,
+          49,
+          204,
+          122,
+          142
+        ],
+        "relevant_doc_ids": [
+          225,
+          226,
+          124
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 13.043800019659102
+      },
+      {
+        "query_id": "q70",
+        "query": "kubernetes container orchestration pods deployments",
+        "retrieved_doc_ids": [
+          232,
+          231,
+          83,
+          136,
+          59
+        ],
+        "relevant_doc_ids": [
+          196,
+          245,
+          246
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 6.73400005325675
+      },
+      {
+        "query_id": "q73",
+        "query": "python global interpreter lock gil cpython",
+        "retrieved_doc_ids": [
+          252,
+          126,
+          264,
+          127,
+          131,
+          211,
+          188,
+          269,
+          137,
+          52
+        ],
+        "relevant_doc_ids": [
+          272,
+          90
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 21.68010000605136
+      },
+      {
+        "query_id": "q76",
+        "query": "risc vs cisc instruction set architecture isa",
+        "retrieved_doc_ids": [
+          272,
+          274,
+          271,
+          285,
+          32,
+          295,
+          279,
+          67,
+          231,
+          216
+        ],
+        "relevant_doc_ids": [
+          276,
+          277
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 29.253700049594045
+      },
+      {
+        "query_id": "q79",
+        "query": "mesi protocol cache coherence bus snooping",
+        "retrieved_doc_ids": [
+          277,
+          294,
+          276,
+          293,
+          281,
+          292,
+          300,
+          26,
+          291,
+          283
+        ],
+        "relevant_doc_ids": [
+          281,
+          282
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 0.2,
+        "ndcg_at_10": 0.1305055576691351,
+        "latency_ms": 32.184200012125075
+      },
+      {
+        "query_id": "q80",
+        "query": "out of order execution tomasulo algorithm reorder buffer",
+        "retrieved_doc_ids": [
+          278,
+          80,
+          48,
+          141,
+          165,
+          296,
+          75,
+          287,
+          28,
+          11
+        ],
+        "relevant_doc_ids": [
+          283,
+          278
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.3373519727104165,
+        "latency_ms": 100.34699994139373
+      },
+      {
+        "query_id": "q82",
+        "query": "numa non uniform memory access architecture",
+        "retrieved_doc_ids": [
+          282,
+          271,
+          17,
+          281,
+          141,
+          125,
+          107,
+          135,
+          146,
+          32
+        ],
+        "relevant_doc_ids": [
+          100,
+          287
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 108.60250005498528
+      },
+      {
+        "query_id": "q83",
+        "query": "speculative execution spectre meltdown side channel",
+        "retrieved_doc_ids": [
+          287,
+          281,
+          256,
+          28,
+          285,
+          257,
+          268,
+          114,
+          261,
+          278
+        ],
+        "relevant_doc_ids": [
+          280,
+          292
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 40.28319998178631
+      }
+    ],
+    "bm25+boost": [
+      {
+        "query_id": "q04",
+        "query": "process vs thread",
+        "retrieved_doc_ids": [
+          15,
+          144,
+          131,
+          130,
+          118,
+          25,
+          114,
+          146,
+          126,
+          211
+        ],
+        "relevant_doc_ids": [
+          16,
+          19,
+          15
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.8609101556836468,
+        "latency_ms": 41.50559997651726
+      },
+      {
+        "query_id": "q05",
+        "query": "virtual memory paging",
+        "retrieved_doc_ids": [
+          140,
+          17,
+          284,
+          264,
+          260,
+          139,
+          123,
+          133,
+          129,
+          282
+        ],
+        "relevant_doc_ids": [
+          17,
+          29,
+          39
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.3333333333333333,
+        "mrr": 0.5,
+        "ndcg_at_10": 0.5431738323726484,
+        "latency_ms": 77.7092999778688
+      },
+      {
+        "query_id": "q12",
+        "query": "acid database transactions",
+        "retrieved_doc_ids": [
+          166,
+          164,
+          152,
+          163,
+          148,
+          155,
+          154,
+          151,
+          22,
+          169
+        ],
+        "relevant_doc_ids": [
+          20,
+          23
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 33.91890006605536
+      },
+      {
+        "query_id": "q14",
+        "query": "solid design principles",
+        "retrieved_doc_ids": [
+          31,
+          288,
+          210,
+          216,
+          27,
+          255,
+          157,
+          256,
+          20,
+          53
+        ],
+        "relevant_doc_ids": [
+          27,
+          28,
+          31
+        ],
+        "precision_at_5": 0.4,
+        "recall_at_5": 0.6666666666666666,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9084880857554961,
+        "latency_ms": 15.601600054651499
+      },
+      {
+        "query_id": "q15",
+        "query": "unit testing tdd",
+        "retrieved_doc_ids": [
+          35,
+          228,
+          229,
+          284,
+          239,
+          290,
+          32,
+          142,
+          15
+        ],
+        "relevant_doc_ids": [
+          33,
+          35
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9173194127129571,
+        "latency_ms": 15.024300082586706
+      },
+      {
+        "query_id": "q18",
+        "query": "garbage collection memory management",
+        "retrieved_doc_ids": [
+          29,
+          249,
+          284,
+          134,
+          133,
+          129,
+          282,
+          17,
+          281,
+          132
+        ],
+        "relevant_doc_ids": [
+          17,
+          29
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.8935773014954859,
+        "latency_ms": 106.30469990428537
+      },
+      {
+        "query_id": "q26",
+        "query": "finding an item in an ordered collection",
+        "retrieved_doc_ids": [
+          29,
+          104,
+          89,
+          76,
+          79,
+          24,
+          159,
+          62,
+          52,
+          38
+        ],
+        "relevant_doc_ids": [
+          64,
+          1,
+          70
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 24.329799925908446
+      },
+      {
+        "query_id": "q28",
+        "query": "memory abstraction that allows processes to use more address space",
+        "retrieved_doc_ids": [
+          17,
+          129,
+          128,
+          183,
+          135,
+          140,
+          123,
+          132,
+          294,
+          179
+        ],
+        "relevant_doc_ids": [
+          272,
+          100,
+          102
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 158.71920005884022
+      },
+      {
+        "query_id": "q29",
+        "query": "mapping domain names to IP addresses",
+        "retrieved_doc_ids": [
+          25,
+          179,
+          216,
+          24,
+          180,
+          182,
+          284,
+          181,
+          292,
+          183
+        ],
+        "relevant_doc_ids": [
+          267,
+          148,
+          150
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 37.84520004410297
+      },
+      {
+        "query_id": "q30",
+        "query": "system call to clone a process",
+        "retrieved_doc_ids": [
+          146,
+          25,
+          112,
+          123,
+          122,
+          135,
+          18,
+          117,
+          137,
+          261
+        ],
+        "relevant_doc_ids": [
+          288,
+          88,
+          278
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 84.61329992860556
+      },
+      {
+        "query_id": "q32",
+        "query": "technique to eliminate redundant subproblem calculations",
+        "retrieved_doc_ids": [
+          51,
+          58,
+          59,
+          224,
+          60,
+          285,
+          69,
+          258,
+          204,
+          237
+        ],
+        "relevant_doc_ids": [
+          40,
+          28,
+          5
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 22.26890006568283
+      },
+      {
+        "query_id": "q36",
+        "query": "data structure for prefix autocomplete search",
+        "retrieved_doc_ids": [
+          14,
+          89,
+          11,
+          22,
+          91,
+          8,
+          82,
+          108,
+          88,
+          81
+        ],
+        "relevant_doc_ids": [
+          82,
+          125,
+          138
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.14285714285714285,
+        "ndcg_at_10": 0.24841751140873256,
+        "latency_ms": 153.0048999702558
+      },
+      {
+        "query_id": "q38",
+        "query": "guaranteeing transaction atomicity and durability",
+        "retrieved_doc_ids": [],
+        "relevant_doc_ids": [
+          136,
+          221,
+          222
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 0.13840000610798597
+      },
+      {
+        "query_id": "q52",
+        "query": "inter process communication shared memory pipes",
+        "retrieved_doc_ids": [
+          118,
+          119,
+          144,
+          15,
+          301,
+          145,
+          135,
+          17,
+          134,
+          140
+        ],
+        "relevant_doc_ids": [
+          90,
+          252,
+          253
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 110.4928000131622
+      },
+      {
+        "query_id": "q54",
+        "query": "cgroups and namespaces container isolation",
+        "retrieved_doc_ids": [],
+        "relevant_doc_ids": [
+          273,
+          270,
+          271
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 0.15670002903789282
+      },
+      {
+        "query_id": "q55",
+        "query": "bgp border gateway protocol autonomous systems",
+        "retrieved_doc_ids": [
+          188,
+          189,
+          220,
+          26,
+          121,
+          167,
+          182,
+          190,
+          196,
+          277
+        ],
+        "relevant_doc_ids": [
+          256,
+          257,
+          144
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 42.19900001771748
+      },
+      {
+        "query_id": "q56",
+        "query": "tcp 3-way handshake syn ack connection",
+        "retrieved_doc_ids": [
+          186,
+          184,
+          163,
+          26,
+          24,
+          187,
+          185,
+          195,
+          74,
+          182
+        ],
+        "relevant_doc_ids": [
+          154,
+          142,
+          254
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 34.416800015605986
+      },
+      {
+        "query_id": "q58",
+        "query": "dhcp dynamic host configuration dora handshake",
+        "retrieved_doc_ids": [
+          182,
+          185,
+          186,
+          74,
+          76,
+          5,
+          138,
+          211,
+          139,
+          195
+        ],
+        "relevant_doc_ids": [
+          250,
+          148
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 27.696299948729575
+      },
+      {
+        "query_id": "q65",
+        "query": "cap theorem consistency availability partition tolerance",
+        "retrieved_doc_ids": [
+          156,
+          157,
+          103,
+          23,
+          126,
+          217,
+          49,
+          204,
+          122,
+          142
+        ],
+        "relevant_doc_ids": [
+          225,
+          226,
+          124
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 16.126599977724254
+      },
+      {
+        "query_id": "q70",
+        "query": "kubernetes container orchestration pods deployments",
+        "retrieved_doc_ids": [
+          232,
+          231,
+          83,
+          136,
+          59
+        ],
+        "relevant_doc_ids": [
+          196,
+          245,
+          246
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 8.019100059755147
+      },
+      {
+        "query_id": "q73",
+        "query": "python global interpreter lock gil cpython",
+        "retrieved_doc_ids": [
+          252,
+          126,
+          264,
+          127,
+          131,
+          211,
+          188,
+          269,
+          137,
+          52
+        ],
+        "relevant_doc_ids": [
+          272,
+          90
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 27.597000007517636
+      },
+      {
+        "query_id": "q76",
+        "query": "risc vs cisc instruction set architecture isa",
+        "retrieved_doc_ids": [
+          272,
+          271,
+          282,
+          32,
+          67,
+          231,
+          217,
+          109,
+          117,
+          90
+        ],
+        "relevant_doc_ids": [
+          276,
+          277
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 37.34000003896654
+      },
+      {
+        "query_id": "q79",
+        "query": "mesi protocol cache coherence bus snooping",
+        "retrieved_doc_ids": [
+          277,
+          294,
+          276,
+          293,
+          281,
+          292,
+          26,
+          291,
+          283,
+          189
+        ],
+        "relevant_doc_ids": [
+          281,
+          282
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 0.2,
+        "ndcg_at_10": 0.1305055576691351,
+        "latency_ms": 40.79030000139028
+      },
+      {
+        "query_id": "q80",
+        "query": "out of order execution tomasulo algorithm reorder buffer",
+        "retrieved_doc_ids": [
+          278,
+          80,
+          141,
+          48,
+          296,
+          287,
+          40,
+          36,
+          69,
+          70
+        ],
+        "relevant_doc_ids": [
+          283,
+          278
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.3373519727104165,
+        "latency_ms": 125.77170005533844
+      },
+      {
+        "query_id": "q82",
+        "query": "numa non uniform memory access architecture",
+        "retrieved_doc_ids": [
+          282,
+          271,
+          281,
+          125,
+          17,
+          272,
+          135,
+          32,
+          119,
+          231
+        ],
+        "relevant_doc_ids": [
+          100,
+          287
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 134.22580005135387
+      },
+      {
+        "query_id": "q83",
+        "query": "speculative execution spectre meltdown side channel",
+        "retrieved_doc_ids": [
+          287,
+          278,
+          273,
+          147,
+          246,
+          281,
+          256,
+          28,
+          285,
+          257
+        ],
+        "relevant_doc_ids": [
+          280,
+          292
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 51.321799983270466
+      }
+    ],
+    "hybrid": [
+      {
+        "query_id": "q04",
+        "query": "process vs thread",
+        "retrieved_doc_ids": [
+          15,
+          144,
+          114,
+          146,
+          126,
+          131,
+          18,
+          135,
+          145,
+          301
+        ],
+        "relevant_doc_ids": [
+          16,
+          19,
+          15
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.8609101556836468,
+        "latency_ms": 53.13190002925694
+      },
+      {
+        "query_id": "q05",
+        "query": "virtual memory paging",
+        "retrieved_doc_ids": [
+          17,
+          140,
+          141,
+          284,
+          264,
+          129,
+          133,
+          249,
+          282,
+          115
+        ],
+        "relevant_doc_ids": [
+          17,
+          29,
+          39
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.8609101556836468,
+        "latency_ms": 89.76100001018494
+      },
+      {
+        "query_id": "q12",
+        "query": "acid database transactions",
+        "retrieved_doc_ids": [
+          166,
+          152,
+          164,
+          151,
+          22,
+          148,
+          154,
+          155,
+          163,
+          23
+        ],
+        "relevant_doc_ids": [
+          20,
+          23
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.1,
+        "ndcg_at_10": 0.22753870859891123,
+        "latency_ms": 35.64249991904944
+      },
+      {
+        "query_id": "q14",
+        "query": "solid design principles",
+        "retrieved_doc_ids": [
+          31,
+          288,
+          27,
+          210,
+          216,
+          20,
+          255,
+          53,
+          157,
+          256
+        ],
+        "relevant_doc_ids": [
+          27,
+          28,
+          31
+        ],
+        "precision_at_5": 0.4,
+        "recall_at_5": 0.6666666666666666,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9224037382324788,
+        "latency_ms": 17.33469997998327
+      },
+      {
+        "query_id": "q15",
+        "query": "unit testing tdd",
+        "retrieved_doc_ids": [
+          35,
+          228,
+          229,
+          284,
+          239,
+          15,
+          32,
+          142,
+          290
+        ],
+        "relevant_doc_ids": [
+          33,
+          35
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9173194127129571,
+        "latency_ms": 15.320400008931756
+      },
+      {
+        "query_id": "q18",
+        "query": "garbage collection memory management",
+        "retrieved_doc_ids": [
+          29,
+          249,
+          284,
+          17,
+          129,
+          133,
+          282,
+          134,
+          250,
+          132
+        ],
+        "relevant_doc_ids": [
+          17,
+          29
+        ],
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9324441894571632,
+        "latency_ms": 82.79919996857643
+      },
+      {
+        "query_id": "q26",
+        "query": "finding an item in an ordered collection",
+        "retrieved_doc_ids": [
+          104,
+          29,
+          24,
+          89,
+          76,
+          79,
+          159,
+          6,
+          36,
+          38
+        ],
+        "relevant_doc_ids": [
+          64,
+          1,
+          70
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 20.082399947568774
+      },
+      {
+        "query_id": "q28",
+        "query": "memory abstraction that allows processes to use more address space",
+        "retrieved_doc_ids": [
+          17,
+          15,
+          129,
+          183,
+          128,
+          135,
+          132,
+          123,
+          294,
+          115
+        ],
+        "relevant_doc_ids": [
+          272,
+          100,
+          102
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 142.958200071007
+      },
+      {
+        "query_id": "q29",
+        "query": "mapping domain names to IP addresses",
+        "retrieved_doc_ids": [
+          25,
+          179,
+          180,
+          216,
+          24,
+          182,
+          183,
+          181,
+          284,
+          10
+        ],
+        "relevant_doc_ids": [
+          267,
+          148,
+          150
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 32.560399966314435
+      },
+      {
+        "query_id": "q30",
+        "query": "system call to clone a process",
+        "retrieved_doc_ids": [
+          146,
+          15,
+          144,
+          25,
+          112,
+          18,
+          135,
+          122,
+          123,
+          261
+        ],
+        "relevant_doc_ids": [
+          288,
+          88,
+          278
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 84.59520002361387
+      },
+      {
+        "query_id": "q32",
+        "query": "technique to eliminate redundant subproblem calculations",
+        "retrieved_doc_ids": [
+          60,
+          224,
+          51,
+          58,
+          59,
+          5,
+          69,
+          142,
+          204,
+          285
+        ],
+        "relevant_doc_ids": [
+          40,
+          28,
+          5
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.16666666666666666,
+        "ndcg_at_10": 0.19304368151741194,
+        "latency_ms": 21.996099967509508
+      },
+      {
+        "query_id": "q36",
+        "query": "data structure for prefix autocomplete search",
+        "retrieved_doc_ids": [
+          14,
+          1,
+          22,
+          299,
+          11,
+          50,
+          89,
+          8,
+          91,
+          96
+        ],
+        "relevant_doc_ids": [
+          82,
+          125,
+          138
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 149.04859999660403
+      },
+      {
+        "query_id": "q38",
+        "query": "guaranteeing transaction atomicity and durability",
+        "retrieved_doc_ids": [],
+        "relevant_doc_ids": [
+          136,
+          221,
+          222
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 0.14220003504306078
+      },
+      {
+        "query_id": "q52",
+        "query": "inter process communication shared memory pipes",
+        "retrieved_doc_ids": [
+          118,
+          301,
+          119,
+          15,
+          144,
+          17,
+          135,
+          145,
+          129,
+          133
+        ],
+        "relevant_doc_ids": [
+          90,
+          252,
+          253
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 107.59639996103942
+      },
+      {
+        "query_id": "q54",
+        "query": "cgroups and namespaces container isolation",
+        "retrieved_doc_ids": [],
+        "relevant_doc_ids": [
+          273,
+          270,
+          271
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 0.21970004308968782
+      },
+      {
+        "query_id": "q55",
+        "query": "bgp border gateway protocol autonomous systems",
+        "retrieved_doc_ids": [
+          188,
+          189,
+          26,
+          220,
+          24,
+          167,
+          181,
+          182,
+          184,
+          190
+        ],
+        "relevant_doc_ids": [
+          256,
+          257,
+          144
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 38.534299936145544
+      },
+      {
+        "query_id": "q56",
+        "query": "tcp 3-way handshake syn ack connection",
+        "retrieved_doc_ids": [
+          186,
+          184,
+          24,
+          187,
+          195,
+          26,
+          163,
+          185,
+          74,
+          182
+        ],
+        "relevant_doc_ids": [
+          154,
+          142,
+          254
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 31.273899949155748
+      },
+      {
+        "query_id": "q58",
+        "query": "dhcp dynamic host configuration dora handshake",
+        "retrieved_doc_ids": [
+          182,
+          138,
+          185,
+          186,
+          5,
+          74,
+          76,
+          139,
+          211,
+          195
+        ],
+        "relevant_doc_ids": [
+          250,
+          148
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 22.834200062789023
+      },
+      {
+        "query_id": "q65",
+        "query": "cap theorem consistency availability partition tolerance",
+        "retrieved_doc_ids": [
+          156,
+          157,
+          103,
+          23,
+          49,
+          126,
+          122,
+          142,
+          204,
+          217
+        ],
+        "relevant_doc_ids": [
+          225,
+          226,
+          124
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 13.520400039851665
+      },
+      {
+        "query_id": "q70",
+        "query": "kubernetes container orchestration pods deployments",
+        "retrieved_doc_ids": [
+          232,
+          231,
+          59,
+          83,
+          136
+        ],
+        "relevant_doc_ids": [
+          196,
+          245,
+          246
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 6.913799908943474
+      },
+      {
+        "query_id": "q73",
+        "query": "python global interpreter lock gil cpython",
+        "retrieved_doc_ids": [
+          252,
+          126,
+          298,
+          264,
+          127,
+          131,
+          52,
+          137,
+          188,
+          211
+        ],
+        "relevant_doc_ids": [
+          272,
+          90
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 23.552200058475137
+      },
+      {
+        "query_id": "q76",
+        "query": "risc vs cisc instruction set architecture isa",
+        "retrieved_doc_ids": [
+          272,
+          32,
+          271,
+          274,
+          67,
+          217,
+          231,
+          282,
+          90,
+          93
+        ],
+        "relevant_doc_ids": [
+          276,
+          277
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 31.910100020468235
+      },
+      {
+        "query_id": "q79",
+        "query": "mesi protocol cache coherence bus snooping",
+        "retrieved_doc_ids": [
+          277,
+          276,
+          294,
+          293,
+          292,
+          26,
+          281,
+          291,
+          188,
+          189
+        ],
+        "relevant_doc_ids": [
+          281,
+          282
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.14285714285714285,
+        "ndcg_at_10": 0.11245065757013882,
+        "latency_ms": 35.36910004913807
+      },
+      {
+        "query_id": "q80",
+        "query": "out of order execution tomasulo algorithm reorder buffer",
+        "retrieved_doc_ids": [
+          278,
+          80,
+          298,
+          141,
+          287,
+          296,
+          36,
+          40,
+          116,
+          120
+        ],
+        "relevant_doc_ids": [
+          283,
+          278
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.3373519727104165,
+        "latency_ms": 111.26820009667426
+      },
+      {
+        "query_id": "q82",
+        "query": "numa non uniform memory access architecture",
+        "retrieved_doc_ids": [
+          282,
+          17,
+          125,
+          32,
+          271,
+          281,
+          129,
+          133,
+          249,
+          217
+        ],
+        "relevant_doc_ids": [
+          100,
+          287
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 115.31429993920028
+      },
+      {
+        "query_id": "q83",
+        "query": "speculative execution spectre meltdown side channel",
+        "retrieved_doc_ids": [
+          287,
+          147,
+          246,
+          273,
+          278,
+          281,
+          28,
+          256,
+          15,
+          16
+        ],
+        "relevant_doc_ids": [
+          280,
+          292
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 45.03619996830821
+      }
+    ],
+    "semantic": [
+      {
+        "query_id": "q04",
+        "query": "process vs thread",
+        "retrieved_doc_ids": [
+          15,
+          130,
+          224,
+          226,
+          168,
+          258,
+          144,
+          246,
+          139,
+          57
+        ],
+        "relevant_doc_ids": [
+          16,
+          19,
+          15
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.8609101556836468,
+        "latency_ms": 6.474000052548945
+      },
+      {
+        "query_id": "q05",
+        "query": "virtual memory paging",
+        "retrieved_doc_ids": [
+          17,
+          132,
+          129,
+          281,
+          284,
+          249,
+          29,
+          270,
+          282,
+          119
+        ],
+        "relevant_doc_ids": [
+          17,
+          29,
+          39
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9019058773828681,
+        "latency_ms": 5.444800015538931
+      },
+      {
+        "query_id": "q12",
+        "query": "acid database transactions",
+        "retrieved_doc_ids": [
+          23,
+          111,
+          190,
+          180,
+          166,
+          164,
+          152,
+          160,
+          188,
+          148
+        ],
+        "relevant_doc_ids": [
+          20,
+          23
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.7871546029909718,
+        "latency_ms": 2.5682999985292554
+      },
+      {
+        "query_id": "q14",
+        "query": "solid design principles",
+        "retrieved_doc_ids": [
+          31,
+          117,
+          107,
+          265,
+          100,
+          18,
+          136,
+          210,
+          257,
+          214
+        ],
+        "relevant_doc_ids": [
+          27,
+          28,
+          31
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.8609101556836468,
+        "latency_ms": 4.234599997289479
+      },
+      {
+        "query_id": "q15",
+        "query": "unit testing tdd",
+        "retrieved_doc_ids": [
+          35,
+          228,
+          162,
+          112,
+          284,
+          126,
+          127,
+          99,
+          8,
+          134
+        ],
+        "relevant_doc_ids": [
+          33,
+          35
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9173194127129571,
+        "latency_ms": 4.614499979652464
+      },
+      {
+        "query_id": "q18",
+        "query": "garbage collection memory management",
+        "retrieved_doc_ids": [
+          249,
+          284,
+          29,
+          17,
+          20,
+          132,
+          129,
+          281,
+          270,
+          282
+        ],
+        "relevant_doc_ids": [
+          17,
+          29
+        ],
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "mrr": 0.3333333333333333,
+        "ndcg_at_10": 0.5388668879616774,
+        "latency_ms": 5.203600041568279
+      },
+      {
+        "query_id": "q26",
+        "query": "finding an item in an ordered collection",
+        "retrieved_doc_ids": [
+          61,
+          84,
+          174,
+          231,
+          216,
+          179,
+          93,
+          29,
+          262,
+          67
+        ],
+        "relevant_doc_ids": [
+          64,
+          1,
+          70
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 13.265699963085353
+      },
+      {
+        "query_id": "q28",
+        "query": "memory abstraction that allows processes to use more address space",
+        "retrieved_doc_ids": [
+          17,
+          132,
+          249,
+          129,
+          281,
+          284,
+          29,
+          270,
+          282,
+          119
+        ],
+        "relevant_doc_ids": [
+          272,
+          100,
+          102
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 19.446599995717406
+      },
+      {
+        "query_id": "q29",
+        "query": "mapping domain names to IP addresses",
+        "retrieved_doc_ids": [
+          25,
+          199,
+          230,
+          87,
+          179,
+          107,
+          215,
+          112,
+          14,
+          219
+        ],
+        "relevant_doc_ids": [
+          267,
+          148,
+          150
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 13.82950006518513
+      },
+      {
+        "query_id": "q30",
+        "query": "system call to clone a process",
+        "retrieved_doc_ids": [
+          238,
+          177,
+          294,
+          112,
+          123,
+          121,
+          146,
+          25,
+          122,
+          199
+        ],
+        "relevant_doc_ids": [
+          288,
+          88,
+          278
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 21.333400043658912
+      },
+      {
+        "query_id": "q32",
+        "query": "technique to eliminate redundant subproblem calculations",
+        "retrieved_doc_ids": [
+          59,
+          131,
+          258,
+          58,
+          237,
+          51,
+          13,
+          142,
+          193,
+          1
+        ],
+        "relevant_doc_ids": [
+          40,
+          28,
+          5
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 18.741799984127283
+      },
+      {
+        "query_id": "q36",
+        "query": "data structure for prefix autocomplete search",
+        "retrieved_doc_ids": [
+          108,
+          81,
+          299,
+          106,
+          8,
+          175,
+          50,
+          14,
+          82,
+          274
+        ],
+        "relevant_doc_ids": [
+          82,
+          125,
+          138
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.1111111111111111,
+        "ndcg_at_10": 0.22434336714668326,
+        "latency_ms": 13.505700044333935
+      },
+      {
+        "query_id": "q38",
+        "query": "guaranteeing transaction atomicity and durability",
+        "retrieved_doc_ids": [
+          48,
+          150,
+          291,
+          195,
+          51,
+          168,
+          228,
+          99,
+          63,
+          153
+        ],
+        "relevant_doc_ids": [
+          136,
+          221,
+          222
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 18.0311999283731
+      },
+      {
+        "query_id": "q52",
+        "query": "inter process communication shared memory pipes",
+        "retrieved_doc_ids": [
+          270,
+          119,
+          15,
+          224,
+          226,
+          17,
+          130,
+          132,
+          129,
+          281
+        ],
+        "relevant_doc_ids": [
+          90,
+          252,
+          253
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 8.40499997138977
+      },
+      {
+        "query_id": "q54",
+        "query": "cgroups and namespaces container isolation",
+        "retrieved_doc_ids": [
+          136,
+          243,
+          137,
+          139,
+          232,
+          169,
+          231,
+          151,
+          240,
+          26
+        ],
+        "relevant_doc_ids": [
+          273,
+          270,
+          271
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 16.46479999180883
+      },
+      {
+        "query_id": "q55",
+        "query": "bgp border gateway protocol autonomous systems",
+        "retrieved_doc_ids": [
+          188,
+          181,
+          24,
+          232,
+          300,
+          184,
+          182,
+          190,
+          26,
+          138
+        ],
+        "relevant_doc_ids": [
+          256,
+          257,
+          144
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 4.439800046384335
+      },
+      {
+        "query_id": "q56",
+        "query": "tcp 3-way handshake syn ack connection",
+        "retrieved_doc_ids": [
+          186,
+          54,
+          187,
+          26,
+          209,
+          163,
+          31,
+          147,
+          264,
+          109
+        ],
+        "relevant_doc_ids": [
+          154,
+          142,
+          254
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 4.40790003631264
+      },
+      {
+        "query_id": "q58",
+        "query": "dhcp dynamic host configuration dora handshake",
+        "retrieved_doc_ids": [
+          182,
+          5,
+          275,
+          229,
+          76,
+          247,
+          74,
+          33,
+          239,
+          38
+        ],
+        "relevant_doc_ids": [
+          250,
+          148
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 5.4438000079244375
+      },
+      {
+        "query_id": "q65",
+        "query": "cap theorem consistency availability partition tolerance",
+        "retrieved_doc_ids": [
+          156,
+          227,
+          247,
+          40,
+          201,
+          193,
+          100,
+          25,
+          39,
+          205
+        ],
+        "relevant_doc_ids": [
+          225,
+          226,
+          124
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 6.462099961936474
+      },
+      {
+        "query_id": "q70",
+        "query": "kubernetes container orchestration pods deployments",
+        "retrieved_doc_ids": [
+          232,
+          258,
+          233,
+          3,
+          15,
+          21,
+          137,
+          231,
+          288,
+          165
+        ],
+        "relevant_doc_ids": [
+          196,
+          245,
+          246
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 4.266899893991649
+      },
+      {
+        "query_id": "q73",
+        "query": "python global interpreter lock gil cpython",
+        "retrieved_doc_ids": [
+          252,
+          34,
+          111,
+          143,
+          99,
+          200,
+          137,
+          211,
+          298,
+          52
+        ],
+        "relevant_doc_ids": [
+          272,
+          90
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 6.4836000092327595
+      },
+      {
+        "query_id": "q76",
+        "query": "risc vs cisc instruction set architecture isa",
+        "retrieved_doc_ids": [
+          34,
+          272,
+          57,
+          139,
+          15,
+          246,
+          280,
+          252,
+          26,
+          168
+        ],
+        "relevant_doc_ids": [
+          276,
+          277
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 8.213900029659271
+      },
+      {
+        "query_id": "q79",
+        "query": "mesi protocol cache coherence bus snooping",
+        "retrieved_doc_ids": [
+          69,
+          277,
+          181,
+          291,
+          24,
+          292,
+          300,
+          192,
+          241,
+          184
+        ],
+        "relevant_doc_ids": [
+          281,
+          282
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 5.121599999256432
+      },
+      {
+        "query_id": "q80",
+        "query": "out of order execution tomasulo algorithm reorder buffer",
+        "retrieved_doc_ids": [
+          290,
+          238,
+          287,
+          278,
+          134,
+          45,
+          246,
+          3,
+          117,
+          43
+        ],
+        "relevant_doc_ids": [
+          283,
+          278
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 0.25,
+        "ndcg_at_10": 0.14528958646619142,
+        "latency_ms": 10.998600046150386
+      },
+      {
+        "query_id": "q82",
+        "query": "numa non uniform memory access architecture",
+        "retrieved_doc_ids": [
+          270,
+          66,
+          282,
+          92,
+          17,
+          132,
+          109,
+          129,
+          178,
+          281
+        ],
+        "relevant_doc_ids": [
+          100,
+          287
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 7.26590002886951
+      },
+      {
+        "query_id": "q83",
+        "query": "speculative execution spectre meltdown side channel",
+        "retrieved_doc_ids": [
+          287,
+          290,
+          278,
+          246,
+          224,
+          286,
+          174,
+          276,
+          147,
+          279
+        ],
+        "relevant_doc_ids": [
+          280,
+          292
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 4.06700000166893
+      }
+    ],
+    "semantic_hybrid": [
+      {
+        "query_id": "q04",
+        "query": "process vs thread",
+        "retrieved_doc_ids": [
+          15,
+          130,
+          144,
+          114,
+          146,
+          126,
+          131,
+          226,
+          168,
+          135
+        ],
+        "relevant_doc_ids": [
+          16,
+          19,
+          15
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.8609101556836468,
+        "latency_ms": 72.66100007109344
+      },
+      {
+        "query_id": "q05",
+        "query": "virtual memory paging",
+        "retrieved_doc_ids": [
+          17,
+          284,
+          129,
+          249,
+          132,
+          281,
+          282,
+          29,
+          140,
+          133
+        ],
+        "relevant_doc_ids": [
+          17,
+          29,
+          39
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.3333333333333333,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.8997082865674074,
+        "latency_ms": 88.19479995872825
+      },
+      {
+        "query_id": "q12",
+        "query": "acid database transactions",
+        "retrieved_doc_ids": [
+          23,
+          166,
+          152,
+          164,
+          151,
+          148,
+          163,
+          22,
+          155,
+          154
+        ],
+        "relevant_doc_ids": [
+          20,
+          23
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.7871546029909718,
+        "latency_ms": 40.4522999888286
+      },
+      {
+        "query_id": "q14",
+        "query": "solid design principles",
+        "retrieved_doc_ids": [
+          31,
+          288,
+          210,
+          27,
+          216,
+          117,
+          107,
+          265,
+          53,
+          20
+        ],
+        "relevant_doc_ids": [
+          27,
+          28,
+          31
+        ],
+        "precision_at_5": 0.4,
+        "recall_at_5": 0.6666666666666666,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9138778446351128,
+        "latency_ms": 39.282500045374036
+      },
+      {
+        "query_id": "q15",
+        "query": "unit testing tdd",
+        "retrieved_doc_ids": [
+          35,
+          228,
+          284,
+          229,
+          32,
+          239,
+          142,
+          15,
+          290,
+          162
+        ],
+        "relevant_doc_ids": [
+          33,
+          35
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9173194127129571,
+        "latency_ms": 32.91029995307326
+      },
+      {
+        "query_id": "q18",
+        "query": "garbage collection memory management",
+        "retrieved_doc_ids": [
+          29,
+          249,
+          284,
+          17,
+          129,
+          132,
+          281,
+          282,
+          133,
+          134
+        ],
+        "relevant_doc_ids": [
+          17,
+          29
+        ],
+        "precision_at_5": 0.4,
+        "recall_at_5": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.9324441894571632,
+        "latency_ms": 102.1377999568358
+      },
+      {
+        "query_id": "q26",
+        "query": "finding an item in an ordered collection",
+        "retrieved_doc_ids": [
+          104,
+          29,
+          61,
+          58,
+          84,
+          174,
+          298,
+          62,
+          52,
+          89
+        ],
+        "relevant_doc_ids": [
+          64,
+          1,
+          70
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 53.679100004956126
+      },
+      {
+        "query_id": "q28",
+        "query": "memory abstraction that allows processes to use more address space",
+        "retrieved_doc_ids": [
+          17,
+          129,
+          132,
+          249,
+          15,
+          281,
+          284,
+          29,
+          282,
+          183
+        ],
+        "relevant_doc_ids": [
+          272,
+          100,
+          102
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 154.0375999175012
+      },
+      {
+        "query_id": "q29",
+        "query": "mapping domain names to IP addresses",
+        "retrieved_doc_ids": [
+          25,
+          179,
+          199,
+          216,
+          180,
+          24,
+          230,
+          181,
+          182,
+          284
+        ],
+        "relevant_doc_ids": [
+          267,
+          148,
+          150
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 48.768999986350536
+      },
+      {
+        "query_id": "q30",
+        "query": "system call to clone a process",
+        "retrieved_doc_ids": [
+          146,
+          112,
+          294,
+          25,
+          123,
+          15,
+          122,
+          18,
+          121,
+          144
+        ],
+        "relevant_doc_ids": [
+          288,
+          88,
+          278
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 130.47269999515265
+      },
+      {
+        "query_id": "q32",
+        "query": "technique to eliminate redundant subproblem calculations",
+        "retrieved_doc_ids": [
+          59,
+          58,
+          51,
+          224,
+          60,
+          258,
+          237,
+          142,
+          204,
+          285
+        ],
+        "relevant_doc_ids": [
+          40,
+          28,
+          5
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 23.938899976201355
+      },
+      {
+        "query_id": "q36",
+        "query": "data structure for prefix autocomplete search",
+        "retrieved_doc_ids": [
+          14,
+          299,
+          108,
+          81,
+          8,
+          50,
+          22,
+          82,
+          175,
+          1
+        ],
+        "relevant_doc_ids": [
+          82,
+          125,
+          138
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.125,
+        "ndcg_at_10": 0.23510099888391953,
+        "latency_ms": 145.27649991214275
+      },
+      {
+        "query_id": "q38",
+        "query": "guaranteeing transaction atomicity and durability",
+        "retrieved_doc_ids": [],
+        "relevant_doc_ids": [
+          136,
+          221,
+          222
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 0.13800000306218863
+      },
+      {
+        "query_id": "q52",
+        "query": "inter process communication shared memory pipes",
+        "retrieved_doc_ids": [
+          118,
+          301,
+          119,
+          15,
+          270,
+          17,
+          144,
+          129,
+          249,
+          132
+        ],
+        "relevant_doc_ids": [
+          90,
+          252,
+          253
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 111.45079997368157
+      },
+      {
+        "query_id": "q54",
+        "query": "cgroups and namespaces container isolation",
+        "retrieved_doc_ids": [],
+        "relevant_doc_ids": [
+          273,
+          270,
+          271
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 0.11720007751137018
+      },
+      {
+        "query_id": "q55",
+        "query": "bgp border gateway protocol autonomous systems",
+        "retrieved_doc_ids": [
+          188,
+          189,
+          26,
+          181,
+          24,
+          184,
+          300,
+          182,
+          190,
+          220
+        ],
+        "relevant_doc_ids": [
+          256,
+          257,
+          144
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 44.315600069239736
+      },
+      {
+        "query_id": "q56",
+        "query": "tcp 3-way handshake syn ack connection",
+        "retrieved_doc_ids": [
+          186,
+          187,
+          184,
+          26,
+          24,
+          54,
+          163,
+          195,
+          185,
+          74
+        ],
+        "relevant_doc_ids": [
+          154,
+          142,
+          254
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 40.34579999279231
+      },
+      {
+        "query_id": "q58",
+        "query": "dhcp dynamic host configuration dora handshake",
+        "retrieved_doc_ids": [
+          182,
+          5,
+          76,
+          74,
+          138,
+          186,
+          185,
+          275,
+          229,
+          38
+        ],
+        "relevant_doc_ids": [
+          250,
+          148
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 40.85949994623661
+      },
+      {
+        "query_id": "q65",
+        "query": "cap theorem consistency availability partition tolerance",
+        "retrieved_doc_ids": [
+          156,
+          157,
+          227,
+          247,
+          103,
+          23,
+          49,
+          126,
+          204,
+          122
+        ],
+        "relevant_doc_ids": [
+          225,
+          226,
+          124
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 28.02600001450628
+      },
+      {
+        "query_id": "q70",
+        "query": "kubernetes container orchestration pods deployments",
+        "retrieved_doc_ids": [
+          232,
+          231,
+          83,
+          59,
+          136,
+          258,
+          137,
+          233,
+          3,
+          15
+        ],
+        "relevant_doc_ids": [
+          196,
+          245,
+          246
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 22.608799976296723
+      },
+      {
+        "query_id": "q73",
+        "query": "python global interpreter lock gil cpython",
+        "retrieved_doc_ids": [
+          252,
+          126,
+          298,
+          264,
+          137,
+          211,
+          52,
+          34,
+          127,
+          131
+        ],
+        "relevant_doc_ids": [
+          272,
+          90
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 38.51280000526458
+      },
+      {
+        "query_id": "q76",
+        "query": "risc vs cisc instruction set architecture isa",
+        "retrieved_doc_ids": [
+          272,
+          32,
+          271,
+          67,
+          274,
+          34,
+          217,
+          282,
+          90,
+          231
+        ],
+        "relevant_doc_ids": [
+          276,
+          277
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 69.45119996089488
+      },
+      {
+        "query_id": "q79",
+        "query": "mesi protocol cache coherence bus snooping",
+        "retrieved_doc_ids": [
+          277,
+          276,
+          294,
+          292,
+          293,
+          69,
+          291,
+          281,
+          26,
+          181
+        ],
+        "relevant_doc_ids": [
+          281,
+          282
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.125,
+        "ndcg_at_10": 0.10642269850451405,
+        "latency_ms": 44.253300060518086
+      },
+      {
+        "query_id": "q80",
+        "query": "out of order execution tomasulo algorithm reorder buffer",
+        "retrieved_doc_ids": [
+          278,
+          287,
+          45,
+          246,
+          290,
+          141,
+          80,
+          3,
+          238,
+          43
+        ],
+        "relevant_doc_ids": [
+          283,
+          278
+        ],
+        "precision_at_5": 0.2,
+        "recall_at_5": 0.5,
+        "mrr": 1.0,
+        "ndcg_at_10": 0.3373519727104165,
+        "latency_ms": 114.43469999358058
+      },
+      {
+        "query_id": "q82",
+        "query": "numa non uniform memory access architecture",
+        "retrieved_doc_ids": [
+          282,
+          17,
+          270,
+          125,
+          281,
+          129,
+          249,
+          271,
+          132,
+          32
+        ],
+        "relevant_doc_ids": [
+          100,
+          287
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_10": 0.0,
+        "latency_ms": 130.35900006070733
+      },
+      {
+        "query_id": "q83",
+        "query": "speculative execution spectre meltdown side channel",
+        "retrieved_doc_ids": [
+          287,
+          278,
+          290,
+          246,
+          147,
+          273,
+          286,
+          224,
+          280,
+          281
+        ],
+        "relevant_doc_ids": [
+          280,
+          292
+        ],
+        "precision_at_5": 0.0,
+        "recall_at_5": 0.0,
+        "mrr": 0.1111111111111111,
+        "ndcg_at_10": 0.10155306288225219,
+        "latency_ms": 62.26529995910823
+      }
+    ]
+  }
+}

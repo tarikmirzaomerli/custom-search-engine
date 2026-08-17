@@ -128,9 +128,15 @@ class RankerFactory:
             elif name == "hybrid":
                 from search_engine.search.hybrid_ranker import HybridRanker
                 return HybridRanker()
+            elif name in ("semantic", "semantic_ranker"):
+                from search_engine.search.semantic_ranker import SemanticRanker
+                return SemanticRanker()
+            elif name in ("semantic_hybrid", "semantic-hybrid", "semantic hybrid"):
+                from search_engine.search.semantic_ranker import SemanticHybridRanker
+                return SemanticHybridRanker()
             else:
                 raise ValueError(
-                    f"Unknown ranker name '{ranker_arg}'. Supported: 'baseline', 'tfidf', 'bm25', 'hybrid'."
+                    f"Unknown ranker name '{ranker_arg}'. Supported: 'baseline', 'tfidf', 'bm25', 'hybrid', 'semantic', 'semantic_hybrid'."
                 )
 
         raise TypeError(f"Invalid ranker type: {type(ranker_arg)}. Expected str or RankingStrategy.")

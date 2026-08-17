@@ -1,4 +1,4 @@
-from typing import List, Optional, Set, Union
+from typing import Dict, List, Optional, Set, Union
 
 from search_engine.boolean.ast import AndNode, ASTNode, NotNode, OrNode, PhraseNode, TermNode
 from search_engine.boolean.evaluator import BooleanQueryEvaluator
@@ -13,7 +13,10 @@ from search_engine.search.field_boost import FieldBoostConfig, FieldBooster
 from search_engine.search.hybrid_ranker import HybridRanker
 from search_engine.search.ranking import BaselineRanker, RankerFactory
 from search_engine.search.ranking_strategy import RankingStrategy
+from search_engine.search.semantic_ranker import SemanticHybridRanker, SemanticRanker
 from search_engine.search.snippet import SnippetGenerator
+from search_engine.semantic.retriever import SemanticRetriever
+from search_engine.semantic.store import VectorStore
 from search_engine.storage.document_store import DocumentStore
 
 
@@ -37,7 +40,7 @@ class SearchEngine:
     Main Search Engine Query Execution Engine.
     
     Supports Multi-term Keyword Search, Boolean Queries, Phrase Queries,
-    Pluggable Relevance Ranking Strategies (Baseline, TF-IDF, BM25, Hybrid),
+    Pluggable Relevance Ranking Strategies (Baseline, TF-IDF, BM25, Hybrid, Semantic, Semantic Hybrid),
     Query Normalization, and Field Weighting & Metadata Boosting.
     """
 
@@ -49,6 +52,8 @@ class SearchEngine:
         snippet_generator: Optional[SnippetGenerator] = None,
         default_ranker: Union[str, RankingStrategy] = "baseline",
         field_booster: Optional[FieldBooster] = None,
+        vector_store: Optional[VectorStore] = None,
+        semantic_retriever: Optional[SemanticRetriever] = None,
     ) -> None:
         self.index: InvertedIndex = index
         self.doc_store: DocumentStore = doc_store
@@ -62,6 +67,19 @@ class SearchEngine:
         self.boolean_evaluator: BooleanQueryEvaluator = BooleanQueryEvaluator(index=self.index)
         self.default_ranker: RankingStrategy = RankerFactory.get_ranker(default_ranker)
         self.field_booster: Optional[FieldBooster] = field_booster
+
+        # Initialize Semantic Vector Storage and Retriever
+        self.vector_store: Optional[VectorStore] = vector_store
+        if self.vector_store is None and len(doc_store) > 0:
+            self.vector_store = VectorStore()
+            self.vector_store.build_or_load(list(doc_store.get_all()))
+
+        if semantic_retriever is not None:
+            self.semantic_retriever: Optional[SemanticRetriever] = semantic_retriever
+        elif self.vector_store is not None:
+            self.semantic_retriever = SemanticRetriever(vector_store=self.vector_store)
+        else:
+            self.semantic_retriever = None
 
     def _is_boolean_or_phrase_query(self, query_text: str) -> bool:
         """Determines if query text contains Boolean operators, parentheses, or phrase quotes."""
@@ -80,14 +98,7 @@ class SearchEngine:
         field_booster: Optional[FieldBooster] = None,
     ) -> List[SearchResult]:
         """
-        Main search API. Auto-detects Boolean/Phrase queries or falls back to multi-term keyword search.
-        
-        Args:
-            query_text (str): Query string.
-            top_k (int): Maximum number of top results to return.
-            ranker (Optional[Union[str, RankingStrategy]]): Ranker name ('baseline', 'tfidf', 'bm25', 'bm25+boost', 'hybrid') or RankingStrategy.
-            enable_field_boosting (bool): Enables Field Weighting & Metadata Boosting if True.
-            field_booster (Optional[FieldBooster]): Custom FieldBooster instance.
+        Main search API. Auto-detects Boolean/Phrase queries or falls back to multi-term keyword/semantic search.
         """
         if not query_text or not isinstance(query_text, str) or not query_text.strip():
             return []
@@ -95,7 +106,7 @@ class SearchEngine:
         # Apply query normalization
         normalized_query = QueryNormalizer.normalize(query_text)
 
-        # Check if ranker name contains '+boost' suffix (e.g. 'bm25+boost')
+        # Check if ranker name contains '+boost' suffix
         boost_enabled = enable_field_boosting
         ranker_input = ranker
 
@@ -111,6 +122,13 @@ class SearchEngine:
         if boost_enabled and active_booster is None:
             active_booster = FieldBooster()
 
+        # Pure Semantic Search Execution Path
+        if isinstance(active_ranker, SemanticRanker) or (
+            isinstance(ranker_input, str) and ranker_input.lower().strip() == "semantic"
+        ):
+            return self._search_semantic(query_text, top_k=top_k, field_booster=active_booster)
+
+        # Boolean or Phrase Query Execution Path
         if self._is_boolean_or_phrase_query(query_text):
             try:
                 return self.search_boolean(
@@ -124,6 +142,55 @@ class SearchEngine:
             query_text if query_text else normalized_query, top_k=top_k, ranker=active_ranker, field_booster=active_booster
         )
 
+    def _search_semantic(
+        self,
+        query_text: str,
+        top_k: int = 10,
+        field_booster: Optional[FieldBooster] = None,
+    ) -> List[SearchResult]:
+        """Executes pure Semantic Vector Cosine Similarity Search."""
+        if not self.semantic_retriever:
+            return []
+
+        scores = self.semantic_retriever.compute_similarity_all(query_text)
+        query = self.query_processor.process(query_text)
+        matched_terms = query.unique_terms
+
+        results: List[SearchResult] = []
+        sorted_doc_ids = sorted(scores.keys(), key=lambda d: (-scores[d], d))
+
+        for doc_id in sorted_doc_ids:
+            score = scores[doc_id]
+            if score <= 0.0:
+                continue
+
+            doc = self.doc_store.get(doc_id)
+            if not doc:
+                continue
+
+            doc_terms = [t for t in matched_terms if self.index.contains(t) and self.index.get_postings(t).contains(doc_id)]
+
+            if field_booster:
+                final_score = field_booster.apply_boost(score, doc, doc_terms, query_text)
+            else:
+                final_score = score
+
+            snippet = self.snippet_generator.generate(doc.content, doc_terms if doc_terms else query_text.split())
+
+            results.append(
+                SearchResult(
+                    doc_id=doc_id,
+                    score=final_score,
+                    matched_terms=doc_terms,
+                    title=doc.title,
+                    snippet=snippet,
+                    metadata=doc.metadata,
+                )
+            )
+
+        results.sort(key=lambda r: (-r.score, r.doc_id))
+        return results[:top_k]
+
     def search_boolean(
         self,
         query_text: str,
@@ -132,7 +199,7 @@ class SearchEngine:
         field_booster: Optional[FieldBooster] = None,
     ) -> List[SearchResult]:
         """
-        Executes a Boolean or Phrase search query using Lexer -> Parser -> AST -> Evaluator -> RankingStrategy -> FieldBooster.
+        Executes a Boolean or Phrase search query.
         """
         if not query_text or not isinstance(query_text, str) or not query_text.strip():
             return []
@@ -163,7 +230,16 @@ class SearchEngine:
                 if self.index.contains(t) and self.index.get_postings(t).contains(doc_id)
             ]
 
-        if isinstance(active_ranker, HybridRanker):
+        if isinstance(active_ranker, SemanticHybridRanker):
+            active_ranker.semantic_retriever = self.semantic_retriever
+            scores = active_ranker.score_batch(
+                candidate_doc_ids=list(matching_doc_ids),
+                matched_terms_map=matched_terms_map,
+                index=self.index,
+                doc_map=doc_map,
+                raw_query=query_text,
+            )
+        elif isinstance(active_ranker, HybridRanker):
             scores = active_ranker.score_batch(
                 candidate_doc_ids=list(matching_doc_ids),
                 matched_terms_map=matched_terms_map,
@@ -217,31 +293,65 @@ class SearchEngine:
         ranker: Optional[Union[str, RankingStrategy]] = None,
         field_booster: Optional[FieldBooster] = None,
     ) -> List[SearchResult]:
-        """Phase 5 Standard Keyword Search with Ranker Strategy and Field Booster."""
+        """Standard Keyword Search with Candidate Union (Lexical ∪ Semantic)."""
         active_ranker = (
             RankerFactory.get_ranker(ranker) if ranker is not None else self.default_ranker
         )
 
         query: Query = self.query_processor.process(query_text)
-        if query.is_empty:
-            return []
-
         unique_terms = query.unique_terms
+
+        # 1. Lexical Candidate Retrieval
+        lexical_candidate_ids: Set[int] = set()
+        matched_terms_map: Dict[int, List[str]] = {}
+
         term_postings = {}
         for term in unique_terms:
             if self.index.contains(term):
                 term_postings[term] = self.index.get_postings(term)
 
-        if not term_postings:
+        if term_postings:
+            doc_matches = union_posting_lists(term_postings)
+            lexical_candidate_ids = set(doc_matches.keys())
+            for doc_id in lexical_candidate_ids:
+                matched_terms_map[doc_id] = doc_matches[doc_id]["matched_terms"]
+
+        # 2. Semantic Candidate Retrieval (Top 50 semantic candidates)
+        semantic_candidate_ids: Set[int] = set()
+        if self.semantic_retriever and isinstance(active_ranker, SemanticHybridRanker):
+            sem_top = self.semantic_retriever.retrieve(query_text, top_k=50)
+            semantic_candidate_ids = {doc_id for doc_id, sim in sem_top if sim > 0.05}
+
+        # 3. Candidate Set Union
+        candidate_ids = list(lexical_candidate_ids.union(semantic_candidate_ids))
+        if not candidate_ids:
             return []
 
-        doc_matches = union_posting_lists(term_postings)
-        candidate_ids = list(doc_matches.keys())
+        doc_map = {
+            doc_id: self.doc_store.get(doc_id)
+            for doc_id in candidate_ids
+            if self.doc_store.get(doc_id)
+        }
 
-        matched_terms_map = {doc_id: doc_matches[doc_id]["matched_terms"] for doc_id in candidate_ids}
-        doc_map = {doc_id: self.doc_store.get(doc_id) for doc_id in candidate_ids if self.doc_store.get(doc_id)}
+        # Fill matched_terms_map for pure semantic candidates
+        for doc_id in candidate_ids:
+            if doc_id not in matched_terms_map:
+                matched_terms_map[doc_id] = [
+                    t for t in unique_terms
+                    if self.index.contains(t) and self.index.get_postings(t).contains(doc_id)
+                ]
 
-        if isinstance(active_ranker, HybridRanker):
+        # 4. Scoring Batch Strategy Execution
+        if isinstance(active_ranker, SemanticHybridRanker):
+            active_ranker.semantic_retriever = self.semantic_retriever
+            scores = active_ranker.score_batch(
+                candidate_doc_ids=candidate_ids,
+                matched_terms_map=matched_terms_map,
+                index=self.index,
+                doc_map=doc_map,
+                raw_query=query_text,
+            )
+        elif isinstance(active_ranker, HybridRanker):
             scores = active_ranker.score_batch(
                 candidate_doc_ids=candidate_ids,
                 matched_terms_map=matched_terms_map,
@@ -257,7 +367,7 @@ class SearchEngine:
 
         results: List[SearchResult] = []
         for doc_id in candidate_ids:
-            matched_terms = matched_terms_map[doc_id]
+            matched_terms = matched_terms_map.get(doc_id, [])
             base_score = scores.get(doc_id, 0.0)
             doc = doc_map.get(doc_id)
 
@@ -268,7 +378,7 @@ class SearchEngine:
 
             title = doc.title if doc else f"Document #{doc_id}"
             snippet = (
-                self.snippet_generator.generate(doc.content, matched_terms) if doc else ""
+                self.snippet_generator.generate(doc.content, matched_terms if matched_terms else query_text.split()) if doc else ""
             )
             metadata = doc.metadata if doc else {}
 
