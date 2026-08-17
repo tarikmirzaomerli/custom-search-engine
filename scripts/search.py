@@ -30,14 +30,19 @@ def main():
 
     engine = SearchEngine(index=index, doc_store=doc_store)
 
-    print(f"[Ready] Indexed {index.document_count()} docs | {index.vocabulary_size()} terms in vocabulary.\n")
-    print("Supports Boolean Queries: AND, OR, NOT, Parentheses ()")
-    print("Example: 'binary AND search', 'algorithm OR structure', 'search NOT tree'")
+    current_ranker = "bm25"
+
+    print(f"[Ready] Indexed {index.document_count()} docs | {index.vocabulary_size()} terms in vocabulary.")
+    print("Supports Boolean & Phrase Queries and Ranking Strategies (Baseline, TF-IDF, BM25)")
+    print("Commands:")
+    print("  :ranker baseline  -> Switch to Baseline TF Ranker")
+    print("  :ranker tfidf     -> Switch to TF-IDF Ranker")
+    print("  :ranker bm25      -> Switch to BM25 Ranker (Default)")
     print("Type your query and press Enter. (Type 'exit' or 'quit' to exit)\n")
 
     while True:
         try:
-            query = input("Search > ").strip()
+            query = input(f"Search [{current_ranker.upper()}] > ").strip()
             if query.lower() in {"exit", "quit", ":q"}:
                 print("Exiting Search Engine CLI. Goodbye!")
                 break
@@ -45,19 +50,28 @@ def main():
             if not query:
                 continue
 
-            try:
-                results = engine.search(query, top_k=5)
-            except BooleanSyntaxError as e:
-                print(f"[Invalid Boolean Query Syntax]: {e}\n")
+            if query.lower().startswith(":ranker "):
+                rank_type = query.split(maxsplit=1)[1].lower().strip()
+                if rank_type in {"baseline", "tfidf", "bm25"}:
+                    current_ranker = rank_type
+                    print(f"[Ranker switched to: {current_ranker.upper()}]\n")
+                else:
+                    print(f"[Unknown ranker: '{rank_type}'. Supported: baseline, tfidf, bm25]\n")
                 continue
 
-            print(f"\n--- Search Results for '{query}' (Found {len(results)} matches) ---")
+            try:
+                results = engine.search(query, top_k=5, ranker=current_ranker)
+            except BooleanSyntaxError as e:
+                print(f"[Invalid Query Syntax]: {e}\n")
+                continue
+
+            print(f"\n--- Search Results for '{query}' using {current_ranker.upper()} (Found {len(results)} matches) ---")
             if not results:
                 print("No documents matched your query.\n")
                 continue
 
             for idx, res in enumerate(results, 1):
-                print(f"[{idx}] {res.title} (DocID: {res.doc_id:02d}) | Score: {res.score:.1f}")
+                print(f"[{idx}] {res.title} (DocID: {res.doc_id:02d}) | Score: {res.score:.4f}")
                 print(f"    Matched Terms: {res.matched_terms}")
                 print(f"    Snippet: \"{res.snippet}\"\n")
 

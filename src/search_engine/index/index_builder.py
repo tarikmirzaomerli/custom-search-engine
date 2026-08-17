@@ -51,6 +51,9 @@ class IndexBuilder:
             # 2. Process through NormalizerPipeline (lowercasing, stopword filtering)
             norm_tokens = self.normalizer.process(raw_tokens)
 
+            # Record document normalized token length
+            index.set_doc_length(doc.doc_id, len(norm_tokens))
+
             # 3. Insert normalized terms into InvertedIndex
             for token in norm_tokens:
                 index.add_term(

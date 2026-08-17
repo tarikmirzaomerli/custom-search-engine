@@ -21,6 +21,7 @@ class InvertedIndex:
         self._dictionary: Dict[str, PostingList] = {}
         self._document_count: int = 0
         self._indexed_doc_ids: Set[int] = set()
+        self._doc_lengths: Dict[int, int] = {}
 
     def register_document(self, doc_id: int) -> None:
         """
@@ -29,7 +30,7 @@ class InvertedIndex:
         Raises ValueError if doc_id was already indexed.
         """
         if not isinstance(doc_id, int) or doc_id <= 0:
-            raise ValueError(f"doc_id must be a positive integer (> 0), got: {doc_id}")
+            raise ValueError(f"doc_id must be a positive integer (> 0), got: {self.doc_id}")
 
         if doc_id in self._indexed_doc_ids:
             raise ValueError(
@@ -38,6 +39,23 @@ class InvertedIndex:
 
         self._indexed_doc_ids.add(doc_id)
         self._document_count += 1
+        self._doc_lengths[doc_id] = 0
+
+    def set_doc_length(self, doc_id: int, length: int) -> None:
+        """Sets total normalized token length for a document."""
+        if doc_id not in self._indexed_doc_ids:
+            self.register_document(doc_id)
+        self._doc_lengths[doc_id] = max(0, length)
+
+    def doc_length(self, doc_id: int) -> int:
+        """Returns normalized token length for a document (defaults to 0)."""
+        return self._doc_lengths.get(doc_id, 0)
+
+    def avg_doc_length(self) -> float:
+        """Returns average normalized document length across indexed documents (defaults to 0.0)."""
+        if self._document_count == 0:
+            return 0.0
+        return float(self.total_token_count()) / float(self._document_count)
 
     def add_term(self, term: str, doc_id: int, position: int) -> None:
         """
@@ -109,5 +127,5 @@ class InvertedIndex:
     def __repr__(self) -> str:
         return (
             f"<InvertedIndex Docs={self.document_count()} Vocab={self.vocabulary_size()} "
-            f"Postings={self.total_posting_count()} Tokens={self.total_token_count()}>"
+            f"Postings={self.total_posting_count()} Tokens={self.total_token_count()} AvgDL={self.avg_doc_length():.1f}>"
         )

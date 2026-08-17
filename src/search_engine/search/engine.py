@@ -1,4 +1,4 @@
-from typing import List, Optional, Set
+from typing import List, Optional, Set, Union
 
 from search_engine.boolean.ast import AndNode, ASTNode, NotNode, OrNode, PhraseNode, TermNode
 from search_engine.boolean.evaluator import BooleanQueryEvaluator
@@ -8,7 +8,8 @@ from search_engine.models.query import Query
 from search_engine.models.search_result import SearchResult
 from search_engine.query.processor import QueryProcessor
 from search_engine.query.union import union_posting_lists
-from search_engine.search.ranking import BaselineRanker
+from search_engine.search.ranking import BaselineRanker, RankerFactory
+from search_engine.search.ranking_strategy import RankingStrategy
 from search_engine.search.snippet import SnippetGenerator
 from search_engine.storage.document_store import DocumentStore
 
@@ -32,7 +33,8 @@ class SearchEngine:
     """
     Main Search Engine Query Execution Engine.
     
-    Supports Phase 5 Multi-term Keyword Search, Phase 6 Boolean Queries, and Phase 7 Phrase Queries.
+    Supports Multi-term Keyword Search, Boolean Queries, Phrase Queries,
+    and Pluggable Relevance Ranking Strategies (Baseline, TF-IDF, BM25).
     """
 
     def __init__(
@@ -41,6 +43,7 @@ class SearchEngine:
         doc_store: DocumentStore,
         query_processor: Optional[QueryProcessor] = None,
         snippet_generator: Optional[SnippetGenerator] = None,
+        default_ranker: Union[str, RankingStrategy] = "baseline",
     ) -> None:
         self.index: InvertedIndex = index
         self.doc_store: DocumentStore = doc_store
@@ -52,6 +55,7 @@ class SearchEngine:
         )
         self.boolean_parser: BooleanParser = BooleanParser(query_processor=self.query_processor)
         self.boolean_evaluator: BooleanQueryEvaluator = BooleanQueryEvaluator(index=self.index)
+        self.default_ranker: RankingStrategy = RankerFactory.get_ranker(default_ranker)
 
     def _is_boolean_or_phrase_query(self, query_text: str) -> bool:
         """Determines if query text contains Boolean operators, parentheses, or phrase quotes."""
@@ -61,28 +65,52 @@ class SearchEngine:
             return True
         return False
 
-    def search(self, query_text: str, top_k: int = 10) -> List[SearchResult]:
+    def search(
+        self,
+        query_text: str,
+        top_k: int = 10,
+        ranker: Optional[Union[str, RankingStrategy]] = None,
+    ) -> List[SearchResult]:
         """
         Main search API. Auto-detects Boolean/Phrase queries or falls back to multi-term keyword search.
+        
+        Args:
+            query_text (str): Query string.
+            top_k (int): Maximum number of top results to return.
+            ranker (Optional[Union[str, RankingStrategy]]): Ranker name ('baseline', 'tfidf', 'bm25') or RankingStrategy instance.
+                                                             Defaults to engine's default_ranker ('baseline').
         """
         if not query_text or not isinstance(query_text, str) or not query_text.strip():
             return []
 
+        active_ranker = (
+            RankerFactory.get_ranker(ranker) if ranker is not None else self.default_ranker
+        )
+
         if self._is_boolean_or_phrase_query(query_text):
             try:
-                return self.search_boolean(query_text, top_k=top_k)
+                return self.search_boolean(query_text, top_k=top_k, ranker=active_ranker)
             except BooleanSyntaxError:
                 # Fallback to standard search if parse fails
                 pass
 
-        return self._search_standard(query_text, top_k=top_k)
+        return self._search_standard(query_text, top_k=top_k, ranker=active_ranker)
 
-    def search_boolean(self, query_text: str, top_k: int = 10) -> List[SearchResult]:
+    def search_boolean(
+        self,
+        query_text: str,
+        top_k: int = 10,
+        ranker: Optional[Union[str, RankingStrategy]] = None,
+    ) -> List[SearchResult]:
         """
-        Executes a Boolean or Phrase search query using Lexer -> Parser -> AST -> Evaluator.
+        Executes a Boolean or Phrase search query using Lexer -> Parser -> AST -> Evaluator -> RankingStrategy.
         """
         if not query_text or not isinstance(query_text, str) or not query_text.strip():
             return []
+
+        active_ranker = (
+            RankerFactory.get_ranker(ranker) if ranker is not None else self.default_ranker
+        )
 
         ast = self.boolean_parser.parse(query_text)
         if ast is None:
@@ -98,11 +126,14 @@ class SearchEngine:
         results: List[SearchResult] = []
         for doc_id in matching_doc_ids:
             doc = self.doc_store.get(doc_id)
-            matched_terms = [t for t in unique_pos_terms if self.index.contains(t) and self.index.get_postings(t).contains(doc_id)]
+            matched_terms = [
+                t for t in unique_pos_terms
+                if self.index.contains(t) and self.index.get_postings(t).contains(doc_id)
+            ]
 
-            score = BaselineRanker.score_document(doc_id, matched_terms, self.index)
+            score = active_ranker.score_document(doc_id, matched_terms, self.index)
             if score == 0.0:
-                score = 1.0
+                score = 1.0  # Base score for docs matched via NOT queries
 
             title = doc.title if doc else f"Document #{doc_id}"
             snippet = (
@@ -124,8 +155,17 @@ class SearchEngine:
         results.sort(key=lambda r: (-r.score, r.doc_id))
         return results[:top_k]
 
-    def _search_standard(self, query_text: str, top_k: int = 10) -> List[SearchResult]:
-        """Phase 5 Standard Keyword Search (Multi-term OR fallback)."""
+    def _search_standard(
+        self,
+        query_text: str,
+        top_k: int = 10,
+        ranker: Optional[Union[str, RankingStrategy]] = None,
+    ) -> List[SearchResult]:
+        """Phase 5 Standard Keyword Search with Ranker Strategy."""
+        active_ranker = (
+            RankerFactory.get_ranker(ranker) if ranker is not None else self.default_ranker
+        )
+
         query: Query = self.query_processor.process(query_text)
         if query.is_empty:
             return []
@@ -144,8 +184,7 @@ class SearchEngine:
 
         for doc_id, match_info in doc_matches.items():
             matched_terms = match_info["matched_terms"]
-            term_freqs = match_info["term_frequencies"]
-            score = float(sum(term_freqs.values()))
+            score = active_ranker.score_document(doc_id, matched_terms, self.index)
 
             doc = self.doc_store.get(doc_id)
             title = doc.title if doc else f"Document #{doc_id}"
