@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { fetchHealth, search } from '../api/searchApi';
 import type { Ranker, SearchResponse } from '../types/search';
 
@@ -15,6 +15,7 @@ export function useSearch() {
   const [healthStatus, setHealthStatus] = useState<'online' | 'offline' | 'checking'>('checking');
   const [history, setHistory] = useState<string[]>([]);
   const [hasSearched, setHasSearched] = useState<boolean>(false);
+  const initialLoadRef = useRef<boolean>(false);
 
   // Load search history from localStorage
   useEffect(() => {
@@ -167,8 +168,11 @@ export function useSearch() {
     }
   };
 
-  // Parse URL on initial load
+  // Parse URL on initial load ONCE
   useEffect(() => {
+    if (initialLoadRef.current) return;
+    initialLoadRef.current = true;
+
     if (typeof window === 'undefined') return;
     const urlParams = new URLSearchParams(window.location.search);
     const initialQ = urlParams.get('q');

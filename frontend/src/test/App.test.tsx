@@ -26,6 +26,24 @@ describe('Tarık Search Engine Frontend UI', () => {
     ],
   };
 
+  const mockSecondSearchSuccess: SearchResponse = {
+    query: 'binary search trees',
+    ranker: 'semantic_hybrid',
+    top_k: 10,
+    total_results: 1,
+    took_ms: 3.2,
+    results: [
+      {
+        rank: 1,
+        doc_id: 2,
+        title: 'Binary Search Trees Overview',
+        score: 35.12,
+        category: 'Data Structures',
+        snippet: 'Binary search trees maintain sorted order for fast lookup.',
+      },
+    ],
+  };
+
   beforeEach(() => {
     vi.resetAllMocks();
     localStorage.clear();
@@ -34,9 +52,9 @@ describe('Tarık Search Engine Frontend UI', () => {
     vi.mocked(searchApi.search).mockResolvedValue(mockSearchSuccess);
   });
 
-  const findTitleElement = () =>
+  const findTitleElement = (titleText: string = 'Binary Search Algorithm') =>
     screen.getByText(
-      (_, element) => element?.tagName.toLowerCase() === 'a' && element.textContent?.includes('Binary Search Algorithm') === true
+      (_, element) => element?.tagName.toLowerCase() === 'a' && element.textContent?.includes(titleText) === true
     );
 
   it('1. renders Tarık Search branding and search input field', () => {
@@ -44,6 +62,7 @@ describe('Tarık Search Engine Frontend UI', () => {
     expect(screen.getAllByText('Tarık Search').length).toBeGreaterThan(0);
     const input = screen.getByPlaceholderText(/Search algorithms, data structures/i);
     expect(input).toBeInTheDocument();
+    expect(input).not.toBeDisabled();
   });
 
   it('2. renders search button', () => {
@@ -212,5 +231,63 @@ describe('Tarık Search Engine Frontend UI', () => {
     await waitFor(() => {
       expect(window.location.search).toContain('q=dijkstra');
     });
+  });
+
+  it('12. REGRESSION TEST: input remains editable and handles Backspace/editing after search without reverting to old query', async () => {
+    render(<App />);
+    const input = screen.getByPlaceholderText(/Search algorithms, data structures/i) as HTMLInputElement;
+    const button = screen.getByRole('button', { name: /Submit search/i });
+
+    // Step 1: Type initial query and submit
+    fireEvent.change(input, { target: { value: 'binary search algorithm' } });
+    fireEvent.click(button);
+
+    await waitFor(() => {
+      expect(findTitleElement()).toBeInTheDocument();
+    });
+
+    // Verify input value is preserved and enabled after search
+    const headerInput = screen.getByPlaceholderText(/Search algorithms, data structures/i) as HTMLInputElement;
+    expect(headerInput).toHaveValue('binary search algorithm');
+    expect(headerInput).not.toBeDisabled();
+
+    // Step 2: Backspace / edit text (change value to "binary search")
+    fireEvent.change(headerInput, { target: { value: 'binary search' } });
+    expect(headerInput).toHaveValue('binary search');
+
+    // Step 3: Type new characters ("binary search trees")
+    fireEvent.change(headerInput, { target: { value: 'binary search trees' } });
+    expect(headerInput).toHaveValue('binary search trees');
+  });
+
+  it('13. REGRESSION TEST: user can submit a second search with modified query', async () => {
+    vi.mocked(searchApi.search)
+      .mockResolvedValueOnce(mockSearchSuccess)
+      .mockResolvedValueOnce(mockSecondSearchSuccess);
+
+    render(<App />);
+    const input = screen.getByPlaceholderText(/Search algorithms, data structures/i);
+    const button = screen.getByRole('button', { name: /Submit search/i });
+
+    // Initial search
+    fireEvent.change(input, { target: { value: 'binary search' } });
+    fireEvent.click(button);
+
+    await waitFor(() => {
+      expect(findTitleElement('Binary Search Algorithm')).toBeInTheDocument();
+    });
+
+    // Modify query and submit second search
+    const headerInput = screen.getByPlaceholderText(/Search algorithms, data structures/i);
+    const form = headerInput.closest('form')!;
+
+    fireEvent.change(headerInput, { target: { value: 'binary search trees' } });
+    fireEvent.submit(form);
+
+    await waitFor(() => {
+      expect(findTitleElement('Binary Search Trees Overview')).toBeInTheDocument();
+    });
+
+    expect(screen.getByText('Data Structures')).toBeInTheDocument();
   });
 });
