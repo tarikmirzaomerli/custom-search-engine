@@ -1,0 +1,28 @@
+# Git & IDEs
+.git
+.gitignore
+.idea
+.vscode
+.gemini
+
+# Python
+.venv
+venv
+ENV
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache
+.coverage
+htmlcov
+
+# Node & Frontend
+frontend/node_modules
+frontend/dist
+frontend/.vite
+frontend/.pytest_cache
+
+# OS junk
+.DS_Store
+Thumbs.db

@@ -1,4 +1,5 @@
 from contextlib import asynccontextmanager
+import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from search_engine.api.dependencies import initialize_search_engine
@@ -26,12 +27,19 @@ app = FastAPI(
 )
 
 # CORS Configuration for React / Vite Frontend Integration
-ORIGINS = [
-    "http://localhost:5173",
-    "http://127.0.0.1:5173",
-    "http://localhost:3000",
-    "http://127.0.0.1:3000",
-]
+cors_origins_env = os.getenv("CORS_ORIGINS")
+if cors_origins_env:
+    ORIGINS = [origin.strip() for origin in cors_origins_env.split(",") if origin.strip()]
+else:
+    ORIGINS = [
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+        "http://localhost",
+        "http://127.0.0.1",
+        "*",
+    ]
 
 app.add_middleware(
     CORSMiddleware,
