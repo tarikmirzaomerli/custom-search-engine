@@ -125,9 +125,3 @@ Tarayıcınızdan `http://localhost:8080` adresine giderek arama motorunu kullan
 - **Aşama 12-15:** Çok Katmanlı Docker Mimarisi, IR Değerlendirme Çerçevesi (MRR, MAP, NDCG) ve Min-Max Skor Füzyonu.
 - **Aşama 16-17:** 301 Dokümanlık Korpus, Yerel Vektörel Arama (`all-MiniLM-L6-v2`), Sorgu Anlama ve Sonuç Açıklanabilirlik Panelleri.
 - **Aşama 18-21:** Uyarlanabilir Sıralama (Adaptive Ranking), Önbellekleme (Caching), Model Ön-Isıtma (Pre-warmup) ve Sıfır Maliyetli Canlı Dağıtım ($0 Render Deployment).
-
----
-
-## 📜 Lisans
-
-Bu proje eğitim ve kişisel gelişim amaçlı geliştirilmiş olup MIT Lisansı altındadır.
