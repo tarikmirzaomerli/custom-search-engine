@@ -52,7 +52,7 @@ export async function fetchSuggestions(query: string, limit: number = 5): Promis
 
 export async function search(
   query: string,
-  ranker: Ranker = 'semantic_hybrid',
+  ranker: Ranker = 'semantic',
   topK: number = 10
 ): Promise<SearchResponse> {
   const cleanQuery = query.trim();
@@ -84,11 +84,21 @@ export async function search(
       } catch {
         // Ignore json parse error
       }
+      if (import.meta.env.DEV) {
+        console.error(`[SearchApi Error] URL: ${url}, Status: ${response.status}, Detail: ${errorDetail}`);
+      }
       throw new ApiError(errorDetail, response.status);
     }
 
-    return await response.json();
+    const data = await response.json();
+    if (import.meta.env.DEV) {
+      console.debug(`[SearchApi Success] URL: ${url}, Status: ${response.status}, Results: ${data.results?.length ?? 0}`);
+    }
+    return data;
   } catch (error) {
+    if (import.meta.env.DEV) {
+      console.error(`[SearchApi Network/Fetch Error] URL: ${url}, Error:`, error);
+    }
     if (error instanceof ApiError) throw error;
     throw new ApiError('Unable to connect to the search server. Please verify backend service is running.', 0);
   }

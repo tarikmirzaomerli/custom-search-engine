@@ -7,7 +7,7 @@ const MAX_HISTORY = 5;
 
 export function useSearch() {
   const [query, setQuery] = useState<string>('');
-  const [ranker, setRankerState] = useState<Ranker>('semantic_hybrid');
+  const [ranker, setRankerState] = useState<Ranker>('semantic');
   const [topK, setTopKState] = useState<number>(10);
   const [searchResponse, setSearchResponse] = useState<SearchResponse | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
@@ -180,8 +180,20 @@ export function useSearch() {
     const initialTopK = urlParams.get('top_k');
 
     if (initialQ && initialQ.trim()) {
-      const validRankers: Ranker[] = ['baseline', 'tfidf', 'bm25', 'bm25+boost', 'hybrid', 'semantic', 'semantic_hybrid'];
-      const r = initialRanker && validRankers.includes(initialRanker) ? initialRanker : 'semantic_hybrid';
+      const validRankers: Ranker[] = [
+        'semantic',
+        'quality_adaptive_ranker',
+        'semantic_hybrid',
+        'semantic_hybrid_v2',
+        'adaptive_semantic_hybrid',
+        'phase20_ranker',
+        'hybrid',
+        'bm25+boost',
+        'bm25',
+        'tfidf',
+        'baseline',
+      ];
+      const r = initialRanker && validRankers.includes(initialRanker) ? initialRanker : 'semantic';
       const k = initialTopK ? parseInt(initialTopK, 10) : 10;
       const validK = [5, 10, 20].includes(k) ? k : 10;
 

@@ -1,4 +1,15 @@
-export type Ranker = 'baseline' | 'tfidf' | 'bm25' | 'bm25+boost' | 'hybrid' | 'semantic' | 'semantic_hybrid';
+export type Ranker =
+  | 'semantic'
+  | 'quality_adaptive_ranker'
+  | 'semantic_hybrid'
+  | 'semantic_hybrid_v2'
+  | 'adaptive_semantic_hybrid'
+  | 'phase20_ranker'
+  | 'hybrid'
+  | 'bm25+boost'
+  | 'bm25'
+  | 'tfidf'
+  | 'baseline';
 
 export interface ResultExplanation {
   semantic_similarity?: number | null;
@@ -59,14 +70,19 @@ export interface RankerOption {
 
 export const RANKER_OPTIONS: RankerOption[] = [
   {
-    value: 'semantic_hybrid',
-    label: 'Semantic Hybrid (Recommended)',
-    description: 'Lexical BM25 + Dense Vector Cosine Similarity Fusion',
+    value: 'semantic',
+    label: 'Semantic Search (Production Default)',
+    description: 'Dense Vector Cosine Similarity Search',
   },
   {
-    value: 'semantic',
-    label: 'Semantic Search (Vector)',
-    description: 'Pure Dense Vector Cosine Similarity Search',
+    value: 'quality_adaptive_ranker',
+    label: 'Quality Adaptive Ranker (Phase 21)',
+    description: 'Query-Aware Dense Vector Semantic Anchor with Selective Signal Gating',
+  },
+  {
+    value: 'semantic_hybrid',
+    label: 'Semantic Hybrid',
+    description: 'Lexical BM25 + Dense Vector Cosine Similarity Fusion',
   },
   {
     value: 'hybrid',

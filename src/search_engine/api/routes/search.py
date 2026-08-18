@@ -45,7 +45,7 @@ ALLOWED_RANKERS = {
 @router.get("/search", response_model=SearchResponse, summary="Execute Search Query")
 def search(
     q: Optional[str] = Query(None, description="Search query string"),
-    ranker: str = Query("semantic_hybrid", description="Active ranking strategy (baseline, tfidf, bm25, bm25+boost, hybrid, semantic, semantic_hybrid)"),
+    ranker: str = Query("semantic", description="Active ranking strategy (semantic, quality_adaptive_ranker, baseline, tfidf, bm25, bm25+boost, hybrid, semantic_hybrid)"),
     top_k: int = Query(10, ge=1, le=100, description="Maximum number of top results to return (1-100)"),
     engine: SearchEngine = Depends(get_search_engine),
 ) -> SearchResponse:

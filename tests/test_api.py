@@ -20,7 +20,7 @@ def test_search_basic():
     assert response.status_code == 200
     data = response.json()
     assert data["query"] == "binary"
-    assert data["ranker"] in ("bm25+boost", "semantic_hybrid")
+    assert data["ranker"] in ("bm25+boost", "semantic_hybrid", "semantic")
     assert "took_ms" in data
     assert data["took_ms"] >= 0.0
     assert "results" in data

@@ -30,6 +30,12 @@ def initialize_search_engine(dataset_dir: Optional[Path] = None) -> SearchEngine
     index = builder.build(documents)
 
     _ENGINE_INSTANCE = SearchEngine(index=index, doc_store=doc_store)
+    # Pre-warm semantic embeddings model during app startup for sub-50ms initial latency
+    if _ENGINE_INSTANCE.semantic_retriever:
+        try:
+            _ENGINE_INSTANCE.semantic_retriever.retrieve("warmup", top_k=1)
+        except Exception:
+            pass
     return _ENGINE_INSTANCE
 
 
