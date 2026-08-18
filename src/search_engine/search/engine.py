@@ -499,7 +499,10 @@ class SearchEngine:
 
         # 2. Semantic Candidate Retrieval (Top candidate_k semantic candidates)
         semantic_candidate_ids: Set[int] = set()
-        if self.semantic_retriever and isinstance(active_ranker, (SemanticHybridRanker, SemanticHybridRankerV2)):
+        if self.semantic_retriever and (
+            hasattr(active_ranker, "semantic_retriever")
+            or isinstance(active_ranker, (SemanticHybridRanker, SemanticHybridRankerV2))
+        ):
             sem_top = self.semantic_retriever.retrieve(query_text, top_k=cand_limit)
             semantic_candidate_ids = {doc_id for doc_id, sim in sem_top if sim > 0.05}
 

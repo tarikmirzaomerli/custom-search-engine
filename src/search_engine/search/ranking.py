@@ -143,9 +143,12 @@ class RankerFactory:
             elif name in ("phase20_ranker", "phase20_reranker", "phase20", "search_quality_2_0"):
                 from search_engine.search.phase20_ranker import Phase20AdaptiveRanker
                 return Phase20AdaptiveRanker()
+            elif name in ("quality_adaptive_ranker", "quality_adaptive", "quality_ranker", "phase21_ranker", "phase21"):
+                from search_engine.search.quality_adaptive_ranker import QualityAdaptiveRanker
+                return QualityAdaptiveRanker()
             else:
                 raise ValueError(
-                    f"Unknown ranker name '{ranker_arg}'. Supported: 'baseline', 'tfidf', 'bm25', 'hybrid', 'semantic', 'semantic_hybrid', 'semantic_hybrid_v2', 'adaptive_semantic_hybrid', 'phase20_ranker'."
+                    f"Unknown ranker name '{ranker_arg}'. Supported: 'baseline', 'tfidf', 'bm25', 'hybrid', 'semantic', 'semantic_hybrid', 'semantic_hybrid_v2', 'adaptive_semantic_hybrid', 'phase20_ranker', 'quality_adaptive_ranker'."
                 )
 
         raise TypeError(f"Invalid ranker type: {type(ranker_arg)}. Expected str or RankingStrategy.")

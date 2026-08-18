@@ -34,6 +34,11 @@ ALLOWED_RANKERS = {
     "phase20_ranker": "phase20_ranker",
     "phase20_reranker": "phase20_ranker",
     "phase20": "phase20_ranker",
+    "quality_adaptive_ranker": "quality_adaptive_ranker",
+    "quality_adaptive": "quality_adaptive_ranker",
+    "quality_ranker": "quality_adaptive_ranker",
+    "phase21_ranker": "quality_adaptive_ranker",
+    "phase21": "quality_adaptive_ranker",
 }
 
 
