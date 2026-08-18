@@ -1,66 +1,87 @@
 # Tarık Search Engine
 
-Bilgi Getirimi (Information Retrieval - IR) ve arama motorlarının temel çalışma prensiplerini öğrenmek amacıyla geliştirilmiş bir **öğrenci projesidir**. 
+Bilgi Getirimi (Information Retrieval - IR) ve arama motoru mimarilerinin temel prensiplerini incelemek ve uygulamak amacıyla geliştirilmiş bir **arama motoru ve bilgi getirimi projesidir**.
 
-Hazır arama kütüphaneleri (Elasticsearch, Apache Lucene, Solr vb.) kullanılmadan; metin işleme, indeksleme, boolean/öbek arama, klasik ve semantik sıralama algoritmaları sıfırdan **Python** ve **React / TypeScript** ile yazılmıştır.
+Arama motorunun ters dizin (inverted index) oluşturma, boolean ve öbek sorgusu ayrıştırma, metin normalizasyonu ve sıralama (ranking) mantığı proje içerisinde sıfırdan uygulanmıştır; hazır bir arama motoru kütüphanesine (Elasticsearch, Apache Lucene, Solr vb.) dayanmamaktadır. Yoğun vektör (dense embedding) çıkarımı ve tensör işlemleri için SentenceTransformers, PyTorch (CPU-only), NumPy ve scikit-learn kütüphanelerinden faydalanılmıştır.
 
-🔗 **Canlı Demo:** [https://custom-search-engine-5w7w.onrender.com](https://custom-search-engine-5w7w.onrender.com)
-
----
-
-## 📌 Projenin Amacı ve Kapsamı
-
-Bu projenin temel hedefleri:
-1. Ters Dizin (Inverted Index) ve pozisyonel postings listelerinin veri yapıları seviyesinde nasıl çalıştığını anlamak.
-2. Klasik bilgi getirimi algoritmaları (TF-IDF, Okapi BM25) ile modern yoğun vektör (Dense Vector Semantic Search) yaklaşımlarını birleştirmek (Hybrid Search).
-3. Sıralama kalitesini standart IR metrikleri (P@K, MRR, MAP, NDCG@K) ile bilimsel olarak ölçmek ve optimize etmek.
-4. FastAPI ve React kullanarak hafif, anlaşılır ve uçtan uca çalışan bir web arama motoru ortaya koymak.
+🔗 **Canlı Demo:** [https://custom-search-engine-5w7w.onrender.com](https://custom-search-engine-5w7w.onrender.com)  
+*(Bu proje mevcut haliyle Render'ın ücretsiz web service katmanında deploy edilmiştir.)*
 
 ---
 
-## 🚀 Temel Özellikler
+## 📌 Projenin Amacı
+
+1. **Düşük Seviyeli İndeksleme:** Ters Dizin (Inverted Index) ve pozisyonel postings listelerinin veri yapıları düzeyinde nasıl çalıştığını anlamak.
+2. **Sözcüksel & Semantik Hibrit Arama:** Klasik probabilistic sıralama (Okapi BM25) ile modern yoğun vektör (Dense Vector Cosine Similarity) yaklaşımlarını birleştirmek.
+3. **Ölçülebilir Kalite Değerlendirmesi:** Arama ve sıralama kalitesini standart Information Retrieval metrikleri (P@K, Recall@K, MRR, MAP, NDCG@K) ile ölçmek.
+4. **Uçtan Uca Mimari:** FastAPI REST API, React SPA arayüzü, Nginx ters vekil sunucusu ve Docker container mimarisiyle çalışan tam teşekküllü bir sistem kurmak.
+
+---
+
+## 🚀 Temel Özellikler ve Mimari Bileşenler
 
 ### 1. Metin İşleme ve İndeksleme (Text Pipeline & Inverted Index)
-- **Özel Tokenizer:** Türkçe karakter ve Unicode uyumlu, noktalama temizleyen ve token pozisyonlarını saklayan regex tabanlı tokenizer.
-- **Inverted Index:** Doküman frekansı ($DF$), terim frekansı ($TF$) ve kesin kelime pozisyonlarını tutan pozisyonel ters dizin mimarisi.
+- **Özel Tokenizer & Normalizer:** Unicode ve Türkçe karakter duyarlı (`I/ı`, `İ/i`), noktalama temizleyen, token pozisyonlarını ve karakter ofsetlerini saklayan regex tabanlı tokenizer.
+- **Pozisyonel Ters Dizin (Positional Inverted Index):** Doküman frekansı ($DF$), terim frekansı ($TF$) ve kelime pozisyon dizilerini saklayan bellek-içi (in-memory) postings listesi.
 
-### 2. Arama ve Sorgu İşleme
-- **Boolean ve Öbek Arama:** `AND`, `OR`, `NOT` mantıksal operatörlerini ve parantezli ifadeleri ayrıştıran AST ayrıştırıcı (Recursive Descent Parser). Tam eşleşme sağlayan çift tırnaklı öbek arama (`"binary search"`).
-- **Sorgu Anlama (Query Understanding):** Sorgunun amacını tespit eden (tanım, karşılaştırma, kavramsal vb.) ve zayıf sorgularda kullanıcıyı bilgilendiren kural tabanlı analiz katmanı.
-- **Otomatik Tamamlama (Suggestions):** Başlıklar ve terimler üzerinden CPU üzerinde hızlı çalışan prefix tamamlama servisi (`/api/suggestions`).
+### 2. Sorgu İşleme ve Arama Türleri
+- **Boolean AST Ayrıştırıcı:** `AND`, `OR`, `NOT`, örtük (implicit) `AND` ve parantezli ifadeleri ayrıştıran Recursive Descent Parser ve Abstract Syntax Tree (AST) değerlendiricisi.
+- **Pozisyonel Öbek Arama (Phrase Search):** Pozisyonel kesişim algoritmasıyla çift tırnaklı tam öbek eşleşmesi (`"binary search"`).
+- **Kural Tabanlı Sorgu Anlama (Rule-Based Query Understanding):** Sorgu amacını (tanım, soru, karşılaştırma, kavramsal vb.) sınıflandıran ve zayıf sorgularda kullanıcıya geri bildirim sağlayan analiz katmanı.
+- **Otomatik Tamamlama (Suggestions):** İndekslenmiş korpus başlıkları ve terimler üzerinden CPU üzerinde çalışan prefix eşleştirme servisi (`/api/suggestions`).
 
 ### 3. Sıralama Stratejileri (Ranking Strategies)
-Sistem içinde farklı sıralama yöntemleri karşılaştırmalı olarak seçilebilir:
+Sistemde farklı sıralama modelleri bağımsız olarak test edilebilir ve karşılaştırılabilir:
 - **Baseline:** Basit terim frekansı toplamı ($\sum TF$).
-- **TF-IDF:** Logaritmik düzeltmeli terim ağırlıklandırma.
-- **Okapi BM25:** Doküman uzunluğu normalizasyonu ve doygunluk parametreli ($k_1, b$) endüstri standardı sıralayıcı.
-- **BM25 + Boost:** Başlık ve kategori alanlarına ek ağırlık veren metadata destekli sıralama.
-- **Semantik Arama (Semantic - Üretim Varsayılanı):** `sentence-transformers/all-MiniLM-L6-v2` modeli kullanılarak yerel CPU üzerinde 384 boyutlu vektörlerle kosinüs benzerliği araması.
-- **Semantik Hibrit (Semantic Hybrid):** Sözcüksel (BM25) ve vektörel sinyallerin Min-Max normalizasyonu ile birleştirildiği hibrit sıralama.
-- **Quality Adaptive Ranker:** Sorgu türüne göre ağırlıkları dinamik ayarlayan uyarlanabilir sıralayıcı.
+- **TF-IDF:** Logaritmik düzeltmeli terim frekansı - ters doküman frekansı.
+- **Okapi BM25:** Doküman uzunluk normalizasyonu ($b$) ve terim doygunluk parametreli ($k_1$) probabilistic sıralama yaklaşımı.
+- **BM25 + Boost:** Başlık ve kategori alanlarına ek katsayılar uygulayan metadata destekli sıralama.
+- **Semantic Search (Üretim Varsayılanı):** `sentence-transformers/all-MiniLM-L6-v2` modeli kullanılarak CPU üzerinde 384 boyutlu vektörlerle kosinüs benzerliği (Cosine Similarity) hesaplayan semantik arama.
+- **Semantic Hybrid:** BM25 ve yoğun vektör skorlarının Min-Max normalizasyonu ve aday birleşimi ($\text{Lexical} \cup \text{Semantic}$) ile harmanlandığı hibrit sıralama.
+- **Quality Adaptive Ranker:** Sorgu türüne göre sinyal ağırlıklarını dinamik olarak dengeleyen uyarlanabilir sıralayıcı.
 
-### 4. Sonuç Açıklanabilirliği (Explainability)
-- Her arama sonucunun altında *"Bu sonuç neden çıktı?"* paneli yer alır.
-- BM25 puanı, semantik benzerlik oranı, başlık eşleşmesi ve eşleşen terimler şeffaf olarak gösterilir.
-
-### 5. Ölçüm ve Değerlendirme (IR Evaluation)
-- 301 dokümanlık Bilgisayar Bilimleri (CS) veri seti.
-- 85 adet etiketli test sorgusu ve $0..3$ ölçekli alaka düzeyi değerlendirmeleri.
-- **P@K**, **Recall@K**, **MRR** (Mean Reciprocal Rank), **MAP** (Mean Average Precision) ve **NDCG@K** metrikleriyle otomatik başarım raporlaması.
-
----
-
-## 🛠️ Kullanılan Teknolojiler
-
-- **Backend:** Python 3.11, FastAPI, Uvicorn, Pydantic
-- **Vektör & ML:** SentenceTransformers (`all-MiniLM-L6-v2`), PyTorch (CPU-only), NumPy, Scikit-learn
-- **Frontend:** React 19, TypeScript, Vite, Vanilla CSS
-- **Test:** Pytest (218 backend testi), Vitest & React Testing Library (16 frontend testi)
-- **Sunucu & DevOps:** Docker (Multi-stage build), Nginx, Render Free Web Service, GitHub Actions CI/CD
+### 4. Sonuç Açıklanabilirliği (Search Result Explainability)
+Arayüzde her arama sonucunun altında yer alan *"Bu sonuç neden çıktı?"* panelinde gerçek skor bileşenleri sunulur:
+- `semantic_similarity` (Vektörel benzerlik skoru)
+- `bm25_score` (Sözcüksel BM25 skoru)
+- `tfidf_score` (TF-IDF skoru)
+- `title_match` ve `phrase_match` (Başlık ve öbek eşleşme bayrakları)
+- `matched_terms` (Sorguyla eşleşen anahtar kelimeler)
+- `reason` (Eşleşme gerekçesi özeti)
 
 ---
 
-## 💻 Yerel Geliştirme (Local Setup)
+## 📊 Information Retrieval (IR) Değerlendirme Çerçevesi
+
+Sıralama kalitesini ölçmek amacıyla 85 adet etiketli test sorgusu ve $0..3$ ölçekli alaka düzeyi değerlendirmeleri içeren bir benchmark altyapısı kurulmuştur.
+
+Değerlendirilen temel metrikler:
+- **Precision@K (P@1, P@5, P@10):** İlk K sonuç içindeki alakalı doküman oranı.
+- **Recall@K (Recall@5, Recall@10):** Toplam alakalı dokümanların yakalanma oranı.
+- **MRR (Mean Reciprocal Rank):** İlk alakalı sonucun sıralamadaki konumunun harmonik ortalaması.
+- **MAP (Mean Average Precision):** Farklı geri çağırma noktalarındaki kesinliklerin ortalaması.
+- **NDCG@K (NDCG@5, NDCG@10):** Dereceli alaka düzeylerini ve sıralama derinliğini cezalandıran kazanç metriği.
+
+*Korpus Verisi:* 8 temel bilgisayar bilimleri kategorisine (Algoritmalar, Veri Yapıları, İşletim Sistemleri, Veritabanları, Ağlar, Yazılım Mühendisliği, Programlama Dilleri, Bilgisayar Mimarisi) yayılmış **301 doküman**.
+
+---
+
+## 🛠️ Teknoloji Yığını
+
+| Katman | Teknoloji / Kütüphane | Kullanım Amacı |
+|---|---|---|
+| **Arama Motoru Çekirdeği** | Python 3.11 | Tokenizer, Ters Dizin, AST Parser, BM25, TF-IDF, Hibrit Skorlama |
+| **Yoğun Vektör / ML** | SentenceTransformers, PyTorch (CPU), NumPy, Scikit-learn | 384 boyutlu `all-MiniLM-L6-v2` embedding çıkarımı ve Kosinüs Benzerliği |
+| **API Servisi** | FastAPI, Uvicorn, Pydantic | REST API (`/api/search`, `/api/health`, `/api/suggestions`), OpenAPI/Swagger |
+| **Kullanıcı Arayüzü** | React 19, TypeScript, Vite | Arama arayüzü, otomatik tamamlama, açıklanabilirlik akordeonları, URL durum senkronizasyonu |
+| **Stil ve Tasarım** | Vanilla CSS | Temiz, responsive arama motoru arayüzü |
+| **Ters Vekil / Web Sunucu** | Nginx | Statik dosya sunumu ve `/api` ters vekil yönlendirmesi |
+| **Konteynerleştirme** | Docker (Multi-stage build) | Node 20 derleme + Python 3.11 / Nginx çalışma ortamı |
+| **Test Altyapısı** | Pytest, Vitest | 218 backend birim/entegrasyon testi, 16 frontend testi |
+
+---
+
+## 💻 Yerel Geliştirme ve Çalıştırma
 
 ### Gereksinimler
 - Python 3.11+
@@ -74,9 +95,9 @@ cd custom-search-engine
 
 # Python sanal ortamı oluşturun ve aktif edin
 python -m venv .venv
-.\.venv\Scripts\activate   # Linux/macOS için: source .venv/bin/activate
+.\.venv\Scripts\activate   # Linux/macOS: source .venv/bin/activate
 
-# Bağımlılıkları yükleyin
+# Paketleri kurun
 pip install -e .
 
 # Backend testlerini çalıştırın (218 test)
@@ -88,13 +109,13 @@ python scripts/run_api.py
 
 ### 2. Frontend Kurulumu
 ```bash
-# Frontend dizinine geçin
+# Frontend klasörüne geçin
 cd frontend
 
 # Bağımlılıkları yükleyin
 npm install
 
-# Arayüz testlerini çalıştırın (16 test)
+# Frontend testlerini çalıştırın (16 test)
 npm run test
 
 # Geliştirme sunucusunu başlatın (http://localhost:5173)
@@ -105,23 +126,29 @@ npm run dev
 
 ## 🐳 Docker ile Çalıştırma
 
-Proje, hem React arayüzünü hem de FastAPI backend'ini Nginx arkasında tek bir container içinde çalıştıracak şekilde yapılandırılmıştır:
+Proje, React derleme çıktısını ve FastAPI backend'ini Nginx arkasında tek bir container içinde çalıştıracak çok aşamalı (multi-stage) bir `Dockerfile` içerir:
+
+- **Stage 1 (Frontend Builder):** `node:20-alpine` imajı ile `npm run build` çalıştırılır.
+- **Stage 2 (Runtime):** `python:3.11-slim` imajı üzerine Nginx, PyTorch (CPU-only) ve backend bağımlılıkları kurulur. Model ağırlıkları derleme sırasında imaja gömülür.
 
 ```bash
-# İmajı derleyin ve container'ı başlatın
+# Docker imajını derleyin
 docker build -t custom-search-engine .
+
+# Container'ı başlatın (Host 8080 portunu Container 10000 portuna yönlendirir)
 docker run -p 8080:10000 custom-search-engine
 ```
+
 Tarayıcınızdan `http://localhost:8080` adresine giderek arama motorunu kullanabilirsiniz.
 
 ---
 
-## 📊 Gelişim Aşamaları Özeti
+## 📈 Proje Gelişim Aşamaları Özeti
 
-- **Aşama 1-4:** Tokenizer, Normalizer, Ters Dizin ve Pozisyonel Postings Altyapısı.
-- **Aşama 5-7:** Boolean AST Parser (`AND`/`OR`/`NOT`) ve Öbek Arama Motoru.
-- **Aşama 8-9:** TF-IDF, Okapi BM25 ve Metadata Alan Ağırlıklandırması.
-- **Aşama 10-11:** FastAPI REST API, Swagger Dokümantasyonu ve React 19 Arayüzü.
-- **Aşama 12-15:** Çok Katmanlı Docker Mimarisi, IR Değerlendirme Çerçevesi (MRR, MAP, NDCG) ve Min-Max Skor Füzyonu.
-- **Aşama 16-17:** 301 Dokümanlık Korpus, Yerel Vektörel Arama (`all-MiniLM-L6-v2`), Sorgu Anlama ve Sonuç Açıklanabilirlik Panelleri.
-- **Aşama 18-21:** Uyarlanabilir Sıralama (Adaptive Ranking), Önbellekleme (Caching), Model Ön-Isıtma (Pre-warmup) ve Sıfır Maliyetli Canlı Dağıtım ($0 Render Deployment).
+- **Faz 1-4:** Tokenizer, Normalizer, Ters Dizin (Inverted Index) ve Pozisyonel Postings Altyapısı.
+- **Faz 5-7:** Boolean AST Ayrıştırıcı (`AND`/`OR`/`NOT`) ve Pozisyonel Öbek Arama Motoru.
+- **Faz 8-9:** TF-IDF, Okapi BM25 ve Metadata Alan Ağırlıklandırması (Title/Category Boosting).
+- **Faz 10-11:** FastAPI REST API, Swagger Dokümantasyonu ve React 19 Arayüzü.
+- **Faz 12-15:** Çok Katmanlı Docker Mimarisi, IR Değerlendirme Çerçevesi (MRR, MAP, NDCG) ve Min-Max Skor Füzyonu.
+- **Faz 16-17:** 301 Dokümanlık Korpus, Yerel Vektörel Arama (`all-MiniLM-L6-v2`), Kural Tabanlı Sorgu Anlama ve Sonuç Açıklanabilirlik Panelleri.
+- **Faz 18-21:** Uyarlanabilir Sıralama (Adaptive Ranking), Önbellekleme (Caching), Model Ön-Isıtma (Pre-warmup) ve Render Web Service Canlı Dağıtımı.
