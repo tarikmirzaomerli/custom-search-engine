@@ -5,8 +5,8 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "custom-search-engine"
 version = "0.1.0"
-description = "A ground-up Information Retrieval and Search Engine System for CS learning"
-authors = [{ name = "Antigravity & CS Student" }]
+description = "A ground-up Information Retrieval and Search Engine System"
+authors = [{ name = "Tarık Mirza Ömerli" }]
 requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.110.0",
@@ -15,6 +15,12 @@ dependencies = [
     "numpy>=1.26.0",
     "scikit-learn>=1.4.0",
     "sentence-transformers>=2.5.0"
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=8.0.0",
+    "httpx>=0.27.0"
 ]
 
 [tool.pytest.ini_options]
