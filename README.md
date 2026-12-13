@@ -1,5 +1,4 @@
 # Tarık Search Engine
-[![CI](https://github.com/tarikmirzaomerli/algo-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/tarikmirzaomerli/algo-lab/actions/workflows/ci.yml)
 
 Bilgi Getirimi (Information Retrieval - IR) ve arama motoru mimarilerinin temel prensiplerini incelemek ve uygulamak amacıyla geliştirilmiş bir **arama motoru ve bilgi getirimi projesidir**.
 
