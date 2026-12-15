@@ -1,4 +1,13 @@
-import type { HealthResponse, Ranker, SearchResponse, SuggestionResponse } from '../types/search';
+import type {
+  CreateDocumentRequest,
+  CreateDocumentResponse,
+  DocumentDetailResponse,
+  DocumentStatsResponse,
+  HealthResponse,
+  Ranker,
+  SearchResponse,
+  SuggestionResponse,
+} from '../types/search';
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? '';
 
@@ -102,4 +111,57 @@ export async function search(
     if (error instanceof ApiError) throw error;
     throw new ApiError('Unable to connect to the search server. Please verify backend service is running.', 0);
   }
+}
+
+export async function fetchDocumentStats(): Promise<DocumentStatsResponse> {
+  const response = await fetch(`${API_BASE_URL}/api/documents/stats`, {
+    method: 'GET',
+    headers: { Accept: 'application/json' },
+  });
+  if (!response.ok) {
+    throw new ApiError(`Failed to fetch document stats (${response.status})`, response.status);
+  }
+  return await response.json();
+}
+
+export async function fetchDocumentById(docId: number): Promise<DocumentDetailResponse> {
+  const response = await fetch(`${API_BASE_URL}/api/documents/${docId}`, {
+    method: 'GET',
+    headers: { Accept: 'application/json' },
+  });
+  if (!response.ok) {
+    let detail = `Failed to load document #${docId}`;
+    try {
+      const json = await response.json();
+      if (json?.detail) detail = String(json.detail);
+    } catch {
+      // ignore parse errors
+    }
+    throw new ApiError(detail, response.status);
+  }
+  return await response.json();
+}
+
+export async function createDocument(payload: CreateDocumentRequest): Promise<CreateDocumentResponse> {
+  const response = await fetch(`${API_BASE_URL}/api/documents`, {
+    method: 'POST',
+    headers: {
+      Accept: 'application/json',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(payload),
+  });
+  if (!response.ok) {
+    let detail = `Failed to index document (${response.status})`;
+    try {
+      const json = await response.json();
+      if (json?.detail) {
+        detail = typeof json.detail === 'string' ? json.detail : JSON.stringify(json.detail);
+      }
+    } catch {
+      // ignore parse errors
+    }
+    throw new ApiError(detail, response.status);
+  }
+  return await response.json();
 }

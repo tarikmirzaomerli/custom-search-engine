@@ -36,3 +36,32 @@ class SuggestionResponse(BaseModel):
 class ErrorResponse(BaseModel):
     error: str
     detail: Optional[str] = None
+
+
+class DocumentDetailResponse(BaseModel):
+    doc_id: int = Field(..., description="Document unique ID")
+    title: str = Field(..., description="Full document title")
+    content: str = Field(..., description="Full raw document body")
+    category: str = Field(default="General", description="Document category")
+    word_count: int = Field(..., description="Whitespace word count")
+    metadata: Dict[str, Any] = Field(default_factory=dict, description="Document metadata dictionary")
+
+
+class CreateDocumentRequest(BaseModel):
+    title: str = Field(..., min_length=2, max_length=200, description="Document title")
+    content: str = Field(..., min_length=10, max_length=20000, description="Document text content")
+    category: str = Field(default="Custom", max_length=60, description="Optional category tag")
+
+
+class CreateDocumentResponse(BaseModel):
+    doc_id: int
+    title: str
+    category: str
+    word_count: int
+    total_documents: int
+    message: str
+
+
+class DocumentStatsResponse(BaseModel):
+    total_documents: int
+    categories: List[str] = Field(default_factory=list)

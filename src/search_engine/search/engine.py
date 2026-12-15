@@ -1,9 +1,11 @@
-from typing import Dict, List, Optional, Set, Union
+from typing import Any, Dict, List, Optional, Set, Union
 
 from search_engine.boolean.ast import AndNode, ASTNode, NotNode, OrNode, PhraseNode, TermNode
 from search_engine.boolean.evaluator import BooleanQueryEvaluator
 from search_engine.boolean.parser import BooleanParser, BooleanSyntaxError
+from search_engine.index.index_builder import IndexBuilder
 from search_engine.index.inverted_index import InvertedIndex
+from search_engine.models.document import Document
 from search_engine.models.query import Query
 from search_engine.models.search_result import SearchResult
 from search_engine.query.expansion import QueryExpander
@@ -115,6 +117,61 @@ class SearchEngine:
     def suggest_queries(self, prefix: str, max_results: int = 5) -> List[str]:
         """Returns autocomplete search suggestions for a given prefix."""
         return self.suggestion_engine.suggest(prefix, max_results=max_results)
+
+    def get_document(self, doc_id: int) -> Optional[Document]:
+        """Retrieves a full Document object by doc_id from the DocumentStore."""
+        return self.doc_store.get(doc_id)
+
+    def add_document(
+        self,
+        title: str,
+        content: str,
+        category: str = "General",
+        metadata: Optional[Dict[str, Any]] = None,
+    ) -> Document:
+        """
+        Live-indexes a new Document into DocumentStore, InvertedIndex, VectorStore,
+        and SuggestionEngine, and invalidates cached search results.
+        """
+        clean_title = title.strip()
+        clean_content = content.strip()
+        clean_category = category.strip() if category and category.strip() else "General"
+
+        if not clean_title:
+            raise ValueError("Document title cannot be empty.")
+        if not clean_content:
+            raise ValueError("Document content cannot be empty.")
+
+        existing_ids = [doc.doc_id for doc in self.doc_store.get_all()]
+        next_id = (max(existing_ids) + 1) if existing_ids else 1
+
+        doc_meta: Dict[str, Any] = dict(metadata) if metadata else {}
+        doc_meta["category"] = clean_category
+        doc_meta.setdefault("source", "live-upload")
+
+        doc = Document(
+            doc_id=next_id,
+            title=clean_title,
+            content=clean_content,
+            metadata=doc_meta,
+        )
+
+        # 1. Persist in DocumentStore & index into InvertedIndex
+        self.doc_store.add(doc)
+        IndexBuilder().index_document(self.index, doc)
+
+        # 2. Incrementally embed into VectorStore for Semantic & Hybrid rankers
+        if self.vector_store is not None:
+            try:
+                self.vector_store.add_document(doc)
+            except Exception:
+                pass
+
+        # 3. Refresh autocomplete suggestions & clear cached results
+        self.suggestion_engine = SuggestionEngine(doc_store=self.doc_store)
+        self.result_cache.clear()
+
+        return doc
 
     def _attach_explanations(
         self,

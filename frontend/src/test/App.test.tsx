@@ -100,6 +100,26 @@ describe('Tarık Search Engine Frontend UI', () => {
     vi.mocked(searchApi.fetchHealth).mockResolvedValue(mockHealthSuccess);
     vi.mocked(searchApi.search).mockResolvedValue(mockSearchSuccess);
     vi.mocked(searchApi.fetchSuggestions).mockResolvedValue(mockSuggestions);
+    vi.mocked(searchApi.fetchDocumentStats).mockResolvedValue({
+      total_documents: 301,
+      categories: ['Algorithms', 'Data Structures'],
+    });
+    vi.mocked(searchApi.fetchDocumentById).mockResolvedValue({
+      doc_id: 1,
+      title: 'Binary Search Algorithm',
+      content: 'Full binary search explanation covering O(log n) midpoint halving.',
+      category: 'Algorithms',
+      word_count: 9,
+      metadata: { category: 'Algorithms' },
+    });
+    vi.mocked(searchApi.createDocument).mockResolvedValue({
+      doc_id: 302,
+      title: 'Raft Consensus Notes',
+      category: 'Systems',
+      word_count: 8,
+      total_documents: 302,
+      message: 'Document #302 indexed and ready for search.',
+    });
   });
 
   const findTitleElement = (titleText: string = 'Binary Search Algorithm') =>
@@ -394,5 +414,58 @@ describe('Tarık Search Engine Frontend UI', () => {
       expect(screen.getByText('Virtual Memory Paging')).toBeInTheDocument();
       expect(screen.getByText('Virtual Machine Architecture')).toBeInTheDocument();
     });
+  });
+
+  it('17. opens Document Reader modal with full document content when clicking a search result title', async () => {
+    render(<App />);
+    const input = screen.getByPlaceholderText(/Search algorithms, data structures/i);
+    const button = screen.getByRole('button', { name: /Submit search/i });
+
+    fireEvent.change(input, { target: { value: 'binary search' } });
+    fireEvent.click(button);
+
+    await waitFor(() => {
+      expect(findTitleElement()).toBeInTheDocument();
+    });
+
+    fireEvent.click(findTitleElement());
+
+    await waitFor(() => {
+      expect(searchApi.fetchDocumentById).toHaveBeenCalledWith(1);
+      expect(screen.getByRole('dialog', { name: /Document Reader/i })).toBeInTheDocument();
+      expect(screen.getByText(/midpoint halving/i)).toBeInTheDocument();
+    });
+  });
+
+  it('18. opens Add Document modal, indexes a live document, and updates document count', async () => {
+    render(<App />);
+
+    fireEvent.click(screen.getByRole('button', { name: /Add document/i }));
+    expect(screen.getByRole('dialog', { name: /Add Document to Index/i })).toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText(/Title/i), {
+      target: { value: 'Raft Consensus Notes' },
+    });
+    fireEvent.change(screen.getByLabelText(/Content/i), {
+      target: { value: 'Leader election and log replication for fault tolerant systems.' },
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: /Index Document/i }));
+
+    await waitFor(() => {
+      expect(searchApi.createDocument).toHaveBeenCalledTimes(1);
+      expect(screen.getByText(/Document #302 indexed/i)).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: /Close modal/i }));
+
+    expect(
+      screen.getByText('Search through 302 computer science technical documents')
+    ).toBeInTheDocument();
+  });
+
+  it('19. includes Quality Adaptive (Phase 21) ranker option in RankerSelector', () => {
+    render(<App />);
+    expect(screen.getByText('Quality Adaptive (Phase 21)')).toBeInTheDocument();
   });
 });

@@ -24,6 +24,27 @@ class IndexBuilder:
             normalizer if normalizer is not None else NormalizerPipeline.create_default_pipeline()
         )
 
+    def index_document(self, index: InvertedIndex, doc: Document) -> None:
+        """
+        Indexes a single Document into an existing InvertedIndex.
+        """
+        index.register_document(doc.doc_id)
+
+        if not doc.content or not doc.content.strip():
+            return
+
+        raw_tokens = self.tokenizer.tokenize(doc.content)
+        norm_tokens = self.normalizer.process(raw_tokens)
+
+        index.set_doc_length(doc.doc_id, len(norm_tokens))
+
+        for token in norm_tokens:
+            index.add_term(
+                term=token.text,
+                doc_id=doc.doc_id,
+                position=token.position,
+            )
+
     def build(self, documents: List[Document]) -> InvertedIndex:
         """
         Builds and returns a complete InvertedIndex from a list of Document objects.
@@ -38,28 +59,6 @@ class IndexBuilder:
             return index
 
         for doc in documents:
-            # Register document (raises ValueError if doc_id is duplicated)
-            index.register_document(doc.doc_id)
-
-            if not doc.content or not doc.content.strip():
-                # Empty document registered, skip tokenization
-                continue
-
-            # 1. Tokenize text into raw tokens with original positions & offsets
-            raw_tokens = self.tokenizer.tokenize(doc.content)
-
-            # 2. Process through NormalizerPipeline (lowercasing, stopword filtering)
-            norm_tokens = self.normalizer.process(raw_tokens)
-
-            # Record document normalized token length
-            index.set_doc_length(doc.doc_id, len(norm_tokens))
-
-            # 3. Insert normalized terms into InvertedIndex
-            for token in norm_tokens:
-                index.add_term(
-                    term=token.text,
-                    doc_id=doc.doc_id,
-                    position=token.position,  # Original token position preserved
-                )
+            self.index_document(index, doc)
 
         return index

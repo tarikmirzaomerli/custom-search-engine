@@ -6,9 +6,14 @@ import { ChevronDown, ChevronUp, HelpCircle, CheckCircle2 } from 'lucide-react';
 interface SearchResultItemProps {
   result: SearchResultType;
   query: string;
+  onSelectDocument?: (docId: number) => void;
 }
 
-export const SearchResultItem: React.FC<SearchResultItemProps> = ({ result, query }) => {
+export const SearchResultItem: React.FC<SearchResultItemProps> = ({
+  result,
+  query,
+  onSelectDocument,
+}) => {
   const [showExplanation, setShowExplanation] = useState(false);
   const exp = result.explanation;
 
@@ -16,7 +21,13 @@ export const SearchResultItem: React.FC<SearchResultItemProps> = ({ result, quer
     <article className="search-result-entry">
       <div className="entry-header">
         <h2 className="entry-title">
-          <a href={`#doc-${result.doc_id}`} onClick={(e) => e.preventDefault()}>
+          <a
+            href={`#doc-${result.doc_id}`}
+            onClick={(e) => {
+              e.preventDefault();
+              onSelectDocument?.(result.doc_id);
+            }}
+          >
             {highlightQueryTerms(result.title, query)}
           </a>
         </h2>
@@ -107,13 +118,23 @@ export const SearchResultItem: React.FC<SearchResultItemProps> = ({ result, quer
 interface SearchResultsProps {
   results: SearchResultType[];
   query: string;
+  onSelectDocument?: (docId: number) => void;
 }
 
-export const SearchResults: React.FC<SearchResultsProps> = ({ results, query }) => {
+export const SearchResults: React.FC<SearchResultsProps> = ({
+  results,
+  query,
+  onSelectDocument,
+}) => {
   return (
     <div className="search-results-list" role="feed" aria-label="Search results list">
       {results.map((res) => (
-        <SearchResultItem key={res.doc_id} result={res} query={query} />
+        <SearchResultItem
+          key={res.doc_id}
+          result={res}
+          query={query}
+          onSelectDocument={onSelectDocument}
+        />
       ))}
     </div>
   );

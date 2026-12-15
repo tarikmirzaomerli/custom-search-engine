@@ -1,8 +1,10 @@
 import React from 'react';
+import { PlusCircle } from 'lucide-react';
 
 interface HeaderProps {
   healthStatus: 'online' | 'offline' | 'checking';
   onGoHome?: () => void;
+  onOpenAddDocument?: () => void;
   isCompact?: boolean;
   children?: React.ReactNode;
 }
@@ -10,6 +12,7 @@ interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({
   healthStatus,
   onGoHome,
+  onOpenAddDocument,
   isCompact = false,
   children,
 }) => {
@@ -24,13 +27,27 @@ export const Header: React.FC<HeaderProps> = ({
 
         {children && <div className="header-search-slot">{children}</div>}
 
-        <div className={`health-status-dot status-${healthStatus}`} title={`Search API Status: ${healthStatus}`}>
-          <span className="dot" />
-          <span className="status-text">
-            {healthStatus === 'online' && 'API Online'}
-            {healthStatus === 'offline' && 'API Offline'}
-            {healthStatus === 'checking' && 'Checking...'}
-          </span>
+        <div className="header-right-actions">
+          {onOpenAddDocument && (
+            <button
+              type="button"
+              className="btn-add-document"
+              onClick={onOpenAddDocument}
+              aria-label="Add document"
+            >
+              <PlusCircle size={15} />
+              <span>Add Document</span>
+            </button>
+          )}
+
+          <div className={`health-status-dot status-${healthStatus}`} title={`Search API Status: ${healthStatus}`}>
+            <span className="dot" />
+            <span className="status-text">
+              {healthStatus === 'online' && 'API Online'}
+              {healthStatus === 'offline' && 'API Offline'}
+              {healthStatus === 'checking' && 'Checking...'}
+            </span>
+          </div>
         </div>
       </div>
     </header>

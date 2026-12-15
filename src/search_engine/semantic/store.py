@@ -105,3 +105,21 @@ class VectorStore:
             return None
         idx = self.doc_id_to_idx[doc_id]
         return self.matrix[idx]
+
+    def add_document(self, doc: Document) -> None:
+        """Incrementally embeds and appends a single Document to the in-memory vector matrix."""
+        text = f"{doc.title}. {doc.content}"
+        new_vec = self.embedder.embed_batch([text])
+
+        if self.matrix is None or self.matrix.shape[0] == 0:
+            self.matrix = new_vec
+            self.doc_id_to_idx = {doc.doc_id: 0}
+            self.idx_to_doc_id = {0: doc.doc_id}
+        elif doc.doc_id in self.doc_id_to_idx:
+            idx = self.doc_id_to_idx[doc.doc_id]
+            self.matrix[idx] = new_vec[0]
+        else:
+            new_idx = self.matrix.shape[0]
+            self.matrix = np.vstack([self.matrix, new_vec])
+            self.doc_id_to_idx[doc.doc_id] = new_idx
+            self.idx_to_doc_id[new_idx] = doc.doc_id

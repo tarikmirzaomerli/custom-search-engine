@@ -62,6 +62,35 @@ export interface HealthResponse {
   service: string;
 }
 
+export interface DocumentDetailResponse {
+  doc_id: number;
+  title: string;
+  content: string;
+  category: string;
+  word_count: number;
+  metadata: Record<string, unknown>;
+}
+
+export interface CreateDocumentRequest {
+  title: string;
+  content: string;
+  category: string;
+}
+
+export interface CreateDocumentResponse {
+  doc_id: number;
+  title: string;
+  category: string;
+  word_count: number;
+  total_documents: number;
+  message: string;
+}
+
+export interface DocumentStatsResponse {
+  total_documents: number;
+  categories: string[];
+}
+
 export interface RankerOption {
   value: Ranker;
   label: string;
