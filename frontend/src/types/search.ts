@@ -91,6 +91,27 @@ export interface DocumentStatsResponse {
   categories: string[];
 }
 
+export interface CompareResultItem extends SearchResult {
+  rank_delta?: number | null;
+}
+
+export interface CompareSide {
+  ranker: Ranker;
+  took_ms: number;
+  total_results: number;
+  results: CompareResultItem[];
+}
+
+export interface CompareResponse {
+  query: string;
+  top_k: number;
+  left: CompareSide;
+  right: CompareSide;
+  overlap_count: number;
+  jaccard_at_k: number;
+  shared_doc_ids: number[];
+}
+
 export interface RankerOption {
   value: Ranker;
   label: string;

@@ -988,3 +988,225 @@ mark.search-highlight {
   color: #374151;
   font-size: 0.9rem;
 }
+
+/* Compare Mode Toggle & Split-View Ranker Comparison Lab */
+.btn-compare-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: 9999px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #111827;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.btn-compare-toggle:hover {
+  background: #f3f4f6;
+}
+
+.btn-compare-toggle.active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+.results-page-container.compare-wide {
+  max-width: 1180px;
+}
+
+.compare-lab-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+}
+
+.compare-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+.compare-picker-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.compare-vs-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.compare-summary-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.compare-metric-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  font-size: 0.8rem;
+  color: #374151;
+}
+
+.compare-columns-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+@media (max-width: 820px) {
+  .compare-columns-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.compare-column {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.compare-col-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.compare-col-header h3 {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.compare-col-header span {
+  font-size: 0.78rem;
+  color: #6b7280;
+}
+
+.compare-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.compare-result-card {
+  padding: 0.75rem;
+  border: 1px solid #f3f4f6;
+  border-radius: 10px;
+  background: #fafafa;
+}
+
+.compare-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.35rem;
+}
+
+.compare-rank-badge {
+  font-weight: 800;
+  font-size: 0.78rem;
+  color: #111827;
+}
+
+.compare-score-text {
+  margin-left: auto;
+  font-family: monospace;
+  font-size: 0.76rem;
+  color: #6b7280;
+}
+
+.compare-card-title {
+  margin: 0 0 0.3rem;
+  font-size: 0.92rem;
+}
+
+.compare-card-title a {
+  color: #1d4ed8;
+  text-decoration: none;
+}
+
+.compare-card-title a:hover {
+  text-decoration: underline;
+}
+
+.compare-card-snippet {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #4b5563;
+}
+
+.delta-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0.1rem 0.45rem;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.delta-badge.delta-up {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.delta-badge.delta-down {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.delta-badge.delta-same {
+  background: #f3f4f6;
+  color: #4b5563;
+}
+
+.delta-badge.delta-new {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.compare-loading-text,
+.compare-empty-col {
+  font-size: 0.88rem;
+  color: #6b7280;
+  margin: 0.5rem 0;
+}

@@ -65,3 +65,27 @@ class CreateDocumentResponse(BaseModel):
 class DocumentStatsResponse(BaseModel):
     total_documents: int
     categories: List[str] = Field(default_factory=list)
+
+
+class CompareResultItemResponse(SearchResultItemResponse):
+    rank_delta: Optional[int] = Field(
+        default=None,
+        description="Rank promotion/demotion relative to baseline side (+N moved up, -N moved down, None = new in top_k)",
+    )
+
+
+class CompareSideResponse(BaseModel):
+    ranker: str
+    took_ms: float
+    total_results: int
+    results: List[CompareResultItemResponse] = Field(default_factory=list)
+
+
+class CompareResponse(BaseModel):
+    query: str
+    top_k: int
+    left: CompareSideResponse
+    right: CompareSideResponse
+    overlap_count: int = Field(..., description="Number of documents appearing in both top-K lists")
+    jaccard_at_k: float = Field(..., description="Jaccard similarity |L ∩ R| / |L ∪ R| between top-K lists")
+    shared_doc_ids: List[int] = Field(default_factory=list)

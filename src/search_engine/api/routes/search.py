@@ -3,7 +3,13 @@ from typing import List, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from search_engine.api.dependencies import get_search_engine
-from search_engine.api.models import SearchResponse, SearchResultItemResponse
+from search_engine.api.models import (
+    CompareResponse,
+    CompareResultItemResponse,
+    CompareSideResponse,
+    SearchResponse,
+    SearchResultItemResponse,
+)
 from search_engine.search.engine import SearchEngine
 
 router = APIRouter(prefix="/api", tags=["Search"])
@@ -108,4 +114,93 @@ def search(
         took_ms=took_ms,
         results=item_responses,
         query_analysis=query_analysis.to_dict(),
+    )
+
+
+@router.get("/compare", response_model=CompareResponse, summary="Compare Two Rankers Side-by-Side")
+def compare_rankers(
+    q: Optional[str] = Query(None, description="Search query string"),
+    left: str = Query("bm25", description="Baseline (left) ranking strategy"),
+    right: str = Query("quality_adaptive_ranker", description="Candidate (right) ranking strategy"),
+    top_k: int = Query(10, ge=1, le=50, description="Maximum results per ranker (1-50)"),
+    engine: SearchEngine = Depends(get_search_engine),
+) -> CompareResponse:
+    """
+    Executes the same query against two ranking strategies side-by-side and returns
+    per-ranker latency, rank promotion/demotion deltas, and Jaccard@K overlap.
+    """
+    if q is None or not isinstance(q, str) or not q.strip():
+        raise HTTPException(status_code=400, detail="Query parameter 'q' cannot be empty.")
+
+    clean_q = q.strip()
+    left_key = left.lower().strip()
+    right_key = right.lower().strip()
+
+    if left_key not in ALLOWED_RANKERS:
+        raise HTTPException(status_code=400, detail=f"Invalid left ranker '{left}'.")
+    if right_key not in ALLOWED_RANKERS:
+        raise HTTPException(status_code=400, detail=f"Invalid right ranker '{right}'.")
+
+    canonical_left = ALLOWED_RANKERS[left_key]
+    canonical_right = ALLOWED_RANKERS[right_key]
+
+    t0_left = time.perf_counter()
+    left_raw = engine.search(clean_q, top_k=top_k, ranker=canonical_left)
+    left_ms = round((time.perf_counter() - t0_left) * 1000.0, 4)
+
+    t0_right = time.perf_counter()
+    right_raw = engine.search(clean_q, top_k=top_k, ranker=canonical_right)
+    right_ms = round((time.perf_counter() - t0_right) * 1000.0, 4)
+
+    left_rank_map = {res.doc_id: idx for idx, res in enumerate(left_raw, start=1)}
+
+    def _serialize(results, compute_delta: bool) -> List[CompareResultItemResponse]:
+        items: List[CompareResultItemResponse] = []
+        for idx, res in enumerate(results, start=1):
+            cat = "N/A"
+            if res.metadata and isinstance(res.metadata, dict):
+                cat = str(res.metadata.get("category", "N/A"))
+            snip = res.snippet[:200] if res.snippet else ""
+            delta = (left_rank_map[res.doc_id] - idx) if (compute_delta and res.doc_id in left_rank_map) else None
+            items.append(
+                CompareResultItemResponse(
+                    rank=idx,
+                    doc_id=res.doc_id,
+                    title=res.title,
+                    score=round(res.score, 4),
+                    category=cat,
+                    snippet=snip,
+                    explanation=res.explanation,
+                    rank_delta=delta,
+                )
+            )
+        return items
+
+    left_items = _serialize(left_raw, compute_delta=False)
+    right_items = _serialize(right_raw, compute_delta=True)
+
+    left_ids = {item.doc_id for item in left_items}
+    right_ids = {item.doc_id for item in right_items}
+    shared_ids = sorted(left_ids & right_ids)
+    union_count = len(left_ids | right_ids)
+    jaccard = round(len(shared_ids) / union_count, 4) if union_count > 0 else 0.0
+
+    return CompareResponse(
+        query=clean_q,
+        top_k=top_k,
+        left=CompareSideResponse(
+            ranker=canonical_left,
+            took_ms=left_ms,
+            total_results=len(left_items),
+            results=left_items,
+        ),
+        right=CompareSideResponse(
+            ranker=canonical_right,
+            took_ms=right_ms,
+            total_results=len(right_items),
+            results=right_items,
+        ),
+        overlap_count=len(shared_ids),
+        jaccard_at_k=jaccard,
+        shared_doc_ids=shared_ids,
     )

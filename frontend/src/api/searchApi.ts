@@ -1,4 +1,5 @@
 import type {
+  CompareResponse,
   CreateDocumentRequest,
   CreateDocumentResponse,
   DocumentDetailResponse,
@@ -158,6 +159,39 @@ export async function createDocument(payload: CreateDocumentRequest): Promise<Cr
       if (json?.detail) {
         detail = typeof json.detail === 'string' ? json.detail : JSON.stringify(json.detail);
       }
+    } catch {
+      // ignore parse errors
+    }
+    throw new ApiError(detail, response.status);
+  }
+  return await response.json();
+}
+
+export async function compareRankers(
+  query: string,
+  left: Ranker = 'bm25',
+  right: Ranker = 'quality_adaptive_ranker',
+  topK: number = 10
+): Promise<CompareResponse> {
+  const cleanQuery = query.trim();
+  if (!cleanQuery) {
+    throw new ApiError('Query cannot be empty.', 400);
+  }
+  const params = new URLSearchParams({
+    q: cleanQuery,
+    left,
+    right,
+    top_k: topK.toString(),
+  });
+  const response = await fetch(`${API_BASE_URL}/api/compare?${params.toString()}`, {
+    method: 'GET',
+    headers: { Accept: 'application/json' },
+  });
+  if (!response.ok) {
+    let detail = `Comparison failed (${response.status})`;
+    try {
+      const json = await response.json();
+      if (json?.detail) detail = String(json.detail);
     } catch {
       // ignore parse errors
     }

@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { AlertCircle } from 'lucide-react';
 import { AddDocumentModal } from './components/AddDocumentModal';
+import { CompareView } from './components/CompareView';
 import { DocumentModal } from './components/DocumentModal';
 import { EmptyState } from './components/EmptyState';
 import { ErrorState } from './components/ErrorState';
@@ -11,9 +12,14 @@ import { RankerSelector } from './components/RankerSelector';
 import { SearchBar } from './components/SearchBar';
 import { SearchResults } from './components/SearchResult';
 import { SearchStats } from './components/SearchStats';
-import { fetchDocumentById, fetchDocumentStats } from './api/searchApi';
+import { compareRankers, fetchDocumentById, fetchDocumentStats } from './api/searchApi';
 import { useSearch } from './hooks/useSearch';
-import type { CreateDocumentResponse, DocumentDetailResponse } from './types/search';
+import type {
+  CompareResponse,
+  CreateDocumentResponse,
+  DocumentDetailResponse,
+  Ranker,
+} from './types/search';
 import './styles/global.css';
 
 export const App: React.FC = () => {
@@ -43,6 +49,63 @@ export const App: React.FC = () => {
   const [docLoading, setDocLoading] = useState<boolean>(false);
   const [docError, setDocError] = useState<string | null>(null);
   const [activeDocument, setActiveDocument] = useState<DocumentDetailResponse | null>(null);
+
+  // Side-by-side Compare Lab states
+  const [isCompareMode, setIsCompareMode] = useState<boolean>(false);
+  const [leftRanker, setLeftRanker] = useState<Ranker>('bm25');
+  const [rightRanker, setRightRanker] = useState<Ranker>('quality_adaptive_ranker');
+  const [compareResponse, setCompareResponse] = useState<CompareResponse | null>(null);
+  const [compareLoading, setCompareLoading] = useState<boolean>(false);
+  const [compareError, setCompareError] = useState<string | null>(null);
+
+  const runComparison = useCallback(
+    async (q: string, left: Ranker, right: Ranker, k: number) => {
+      const clean = q.trim();
+      if (!clean) return;
+      setCompareLoading(true);
+      setCompareError(null);
+      try {
+        const res = await compareRankers(clean, left, right, k);
+        setCompareResponse(res);
+      } catch (err) {
+        setCompareError(err instanceof Error ? err.message : 'Comparison failed.');
+      } finally {
+        setCompareLoading(false);
+      }
+    },
+    []
+  );
+
+  const handleToggleCompareMode = () => {
+    setIsCompareMode((prev) => {
+      const next = !prev;
+      const activeQ = (searchResponse?.query || query).trim();
+      if (next && activeQ) {
+        runComparison(activeQ, leftRanker, rightRanker, topK);
+      }
+      return next;
+    });
+  };
+
+  const handleRunQuery = (q?: string) => {
+    const targetQuery = q ?? query;
+    if (isCompareMode) {
+      runComparison(targetQuery, leftRanker, rightRanker, topK);
+    }
+    executeSearch(targetQuery, ranker, topK);
+  };
+
+  const handleChangeLeftRanker = (newLeft: Ranker) => {
+    setLeftRanker(newLeft);
+    const activeQ = (compareResponse?.query || searchResponse?.query || query).trim();
+    if (activeQ) runComparison(activeQ, newLeft, rightRanker, topK);
+  };
+
+  const handleChangeRightRanker = (newRight: Ranker) => {
+    setRightRanker(newRight);
+    const activeQ = (compareResponse?.query || searchResponse?.query || query).trim();
+    if (activeQ) runComparison(activeQ, leftRanker, newRight, topK);
+  };
 
   useEffect(() => {
     let active = true;
@@ -82,10 +145,15 @@ export const App: React.FC = () => {
 
   const handleSelectExample = (q: string) => {
     setQuery(q);
-    executeSearch(q, ranker, topK);
+    handleRunQuery(q);
   };
 
-  const isSearchResultsView = hasSearched || loading || error || (searchResponse && searchResponse.results.length > 0);
+  const isSearchResultsView =
+    hasSearched ||
+    loading ||
+    error ||
+    (searchResponse && searchResponse.results.length > 0) ||
+    (isCompareMode && (compareLoading || compareResponse !== null));
   const feedbackMsg = searchResponse?.query_analysis?.feedback_message;
 
   return (
@@ -97,6 +165,8 @@ export const App: React.FC = () => {
             healthStatus={healthStatus}
             onGoHome={clearSearch}
             onOpenAddDocument={() => setIsAddModalOpen(true)}
+            isCompareMode={isCompareMode}
+            onToggleCompareMode={handleToggleCompareMode}
           />
           <main className="main-content-area">
             <div className="homepage-landing">
@@ -111,7 +181,7 @@ export const App: React.FC = () => {
                 <SearchBar
                   query={query}
                   setQuery={setQuery}
-                  onSearch={(q) => executeSearch(q, ranker, topK)}
+                  onSearch={handleRunQuery}
                   onClear={clearSearch}
                   loading={loading}
                   history={history}
@@ -138,14 +208,20 @@ export const App: React.FC = () => {
             healthStatus={healthStatus}
             onGoHome={clearSearch}
             onOpenAddDocument={() => setIsAddModalOpen(true)}
+            isCompareMode={isCompareMode}
+            onToggleCompareMode={handleToggleCompareMode}
             isCompact
           >
             <SearchBar
               query={query}
               setQuery={setQuery}
-              onSearch={(q) => executeSearch(q, ranker, topK)}
-              onClear={clearSearch}
-              loading={loading}
+              onSearch={handleRunQuery}
+              onClear={() => {
+                setCompareResponse(null);
+                setCompareError(null);
+                clearSearch();
+              }}
+              loading={loading || compareLoading}
               history={history}
               clearHistory={clearHistory}
               isCompact
@@ -153,43 +229,58 @@ export const App: React.FC = () => {
           </Header>
 
           <main className="main-content-area">
-            <div className="results-page-container">
-              <RankerSelector
-                ranker={ranker}
-                setRanker={setRanker}
-                topK={topK}
-                setTopK={setTopK}
-                disabled={loading}
-              />
-
-              {feedbackMsg && (
-                <div className="query-feedback-banner" role="alert">
-                  <AlertCircle size={16} className="icon-feedback" />
-                  <span>{feedbackMsg}</span>
-                </div>
-              )}
-
-              {loading && <LoadingState />}
-
-              {!loading && error && <ErrorState message={error} onRetry={retrySearch} />}
-
-              {!loading && !error && searchResponse && searchResponse.results.length > 0 && (
+            <div className={`results-page-container ${isCompareMode ? 'compare-wide' : ''}`}>
+              {isCompareMode ? (
+                <CompareView
+                  compareResponse={compareResponse}
+                  loading={compareLoading}
+                  error={compareError}
+                  leftRanker={leftRanker}
+                  rightRanker={rightRanker}
+                  onChangeLeftRanker={handleChangeLeftRanker}
+                  onChangeRightRanker={handleChangeRightRanker}
+                  onSelectDocument={handleOpenDocument}
+                />
+              ) : (
                 <>
-                  <SearchStats
-                    totalResults={searchResponse.total_results}
-                    tookMs={searchResponse.took_ms}
-                    ranker={searchResponse.ranker}
+                  <RankerSelector
+                    ranker={ranker}
+                    setRanker={setRanker}
+                    topK={topK}
+                    setTopK={setTopK}
+                    disabled={loading}
                   />
-                  <SearchResults
-                    results={searchResponse.results}
-                    query={searchResponse.query}
-                    onSelectDocument={handleOpenDocument}
-                  />
-                </>
-              )}
 
-              {!loading && !error && hasSearched && searchResponse && searchResponse.results.length === 0 && (
-                <NoResultsState query={query} />
+                  {feedbackMsg && (
+                    <div className="query-feedback-banner" role="alert">
+                      <AlertCircle size={16} className="icon-feedback" />
+                      <span>{feedbackMsg}</span>
+                    </div>
+                  )}
+
+                  {loading && <LoadingState />}
+
+                  {!loading && error && <ErrorState message={error} onRetry={retrySearch} />}
+
+                  {!loading && !error && searchResponse && searchResponse.results.length > 0 && (
+                    <>
+                      <SearchStats
+                        totalResults={searchResponse.total_results}
+                        tookMs={searchResponse.took_ms}
+                        ranker={searchResponse.ranker}
+                      />
+                      <SearchResults
+                        results={searchResponse.results}
+                        query={searchResponse.query}
+                        onSelectDocument={handleOpenDocument}
+                      />
+                    </>
+                  )}
+
+                  {!loading && !error && hasSearched && searchResponse && searchResponse.results.length === 0 && (
+                    <NoResultsState query={query} />
+                  )}
+                </>
               )}
             </div>
           </main>

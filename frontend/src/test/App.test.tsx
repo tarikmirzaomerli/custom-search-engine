@@ -120,6 +120,53 @@ describe('Tarık Search Engine Frontend UI', () => {
       total_documents: 302,
       message: 'Document #302 indexed and ready for search.',
     });
+    vi.mocked(searchApi.compareRankers).mockResolvedValue({
+      query: 'binary search',
+      top_k: 10,
+      overlap_count: 1,
+      jaccard_at_k: 0.5,
+      shared_doc_ids: [1],
+      left: {
+        ranker: 'bm25',
+        took_ms: 1.4,
+        total_results: 1,
+        results: [
+          {
+            rank: 1,
+            doc_id: 1,
+            title: 'Binary Search Algorithm',
+            score: 12.4,
+            category: 'Algorithms',
+            snippet: 'Classic BM25 match.',
+          },
+        ],
+      },
+      right: {
+        ranker: 'quality_adaptive_ranker',
+        took_ms: 4.1,
+        total_results: 2,
+        results: [
+          {
+            rank: 1,
+            doc_id: 2,
+            title: 'Binary Search Trees Overview',
+            score: 0.91,
+            category: 'Data Structures',
+            snippet: 'Semantic top match.',
+            rank_delta: null,
+          },
+          {
+            rank: 2,
+            doc_id: 1,
+            title: 'Binary Search Algorithm',
+            score: 0.87,
+            category: 'Algorithms',
+            snippet: 'Promoted/demoted rank comparison.',
+            rank_delta: -1,
+          },
+        ],
+      },
+    });
   });
 
   const findTitleElement = (titleText: string = 'Binary Search Algorithm') =>
@@ -467,5 +514,32 @@ describe('Tarık Search Engine Frontend UI', () => {
   it('19. includes Quality Adaptive (Phase 21) ranker option in RankerSelector', () => {
     render(<App />);
     expect(screen.getByText('Quality Adaptive (Phase 21)')).toBeInTheDocument();
+  });
+
+  it('20. toggles Compare Rankers split-view with Jaccard@K metrics and rank delta badges', async () => {
+    render(<App />);
+    const input = screen.getByPlaceholderText(/Search algorithms, data structures/i);
+    const button = screen.getByRole('button', { name: /Submit search/i });
+
+    fireEvent.change(input, { target: { value: 'binary search' } });
+    fireEvent.click(button);
+
+    await waitFor(() => {
+      expect(findTitleElement()).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: /Compare rankers/i }));
+
+    await waitFor(() => {
+      expect(searchApi.compareRankers).toHaveBeenCalledWith(
+        'binary search',
+        'bm25',
+        'quality_adaptive_ranker',
+        10
+      );
+      expect(screen.getByTestId('compare-summary-strip')).toBeInTheDocument();
+      expect(screen.getByText(/50\.0%/)).toBeInTheDocument();
+      expect(screen.getByText('NEW')).toBeInTheDocument();
+    });
   });
 });

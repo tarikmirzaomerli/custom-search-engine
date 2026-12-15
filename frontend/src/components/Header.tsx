@@ -1,10 +1,12 @@
 import React from 'react';
-import { PlusCircle } from 'lucide-react';
+import { Columns2, PlusCircle } from 'lucide-react';
 
 interface HeaderProps {
   healthStatus: 'online' | 'offline' | 'checking';
   onGoHome?: () => void;
   onOpenAddDocument?: () => void;
+  isCompareMode?: boolean;
+  onToggleCompareMode?: () => void;
   isCompact?: boolean;
   children?: React.ReactNode;
 }
@@ -13,6 +15,8 @@ export const Header: React.FC<HeaderProps> = ({
   healthStatus,
   onGoHome,
   onOpenAddDocument,
+  isCompareMode = false,
+  onToggleCompareMode,
   isCompact = false,
   children,
 }) => {
@@ -28,6 +32,19 @@ export const Header: React.FC<HeaderProps> = ({
         {children && <div className="header-search-slot">{children}</div>}
 
         <div className="header-right-actions">
+          {onToggleCompareMode && (
+            <button
+              type="button"
+              className={`btn-compare-toggle ${isCompareMode ? 'active' : ''}`}
+              onClick={onToggleCompareMode}
+              aria-pressed={isCompareMode}
+              aria-label="Compare rankers"
+            >
+              <Columns2 size={15} />
+              <span>Compare Rankers</span>
+            </button>
+          )}
+
           {onOpenAddDocument && (
             <button
               type="button"
